@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Coach — ten looks</title>
+<meta name="claude:search" content="A style gallery showing the same childrens reading app skinned ten different ways, from a soft daylight valley to a neon arcade, an underwater reef, outer space and a campfire dusk. Each option shows a home screen and a teaching screen side by side with a short note on how it feels and the hex colours behind it. A palette comparison board for picking a direction.">
+<style>
+@font-face { font-family:'Andika'; font-weight:400; font-display:swap; src:url('../fonts/andika-400.woff2') format('woff2'); }
+@font-face { font-family:'Andika'; font-weight:700; font-display:swap; src:url('../fonts/andika-700.woff2') format('woff2'); }
+@font-face { font-family:'Nunito'; font-weight:300 900; font-display:swap; src:url('../fonts/nunito-var.woff2') format('woff2-variations'), url('../fonts/nunito-var.woff2') format('woff2'); }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 40px 28px 80px;
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: #15171C; color: #E8E6E1;
+}
+.head { max-width: 920px; margin: 0 auto 40px; }
+h1 { font-size: 30px; margin: 0 0 10px; letter-spacing: -.4px; }
+.lede { font-size: 15px; line-height: 1.6; color: #A7A49D; max-width: 680px; margin: 0 0 14px; }
+.lede b { color: #E8E6E1; font-weight: 700; }
+
+.theme { max-width: 920px; margin: 0 auto 46px; }
+.theme-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.num {
+  font-size: 12px; font-weight: 800; letter-spacing: .1em;
+  background: #2C3038; color: #9BA2AE; padding: 4px 9px; border-radius: 6px;
+}
+h2 { font-size: 21px; margin: 0; letter-spacing: -.2px; }
+.blurb { font-size: 14px; line-height: 1.55; color: #9B988F; margin: 0 0 14px; max-width: 760px; }
+.blurb .tag { color: #6FD3A8; font-weight: 700; }
+.blurb .warn { color: #E2A33E; font-weight: 700; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
+
+/* ---- a mini screen -------------------------------------------------- */
+.mini {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45); isolation: isolate;
+}
+.mini svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.mini .ui {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 5.5% 6%; gap: 3.2%;
+  container-type: inline-size;
+}
+.mini * { font-family: 'Nunito', sans-serif; }
+
+/* everything sized in cqw so the tile scales cleanly */
+.ttl   { font-size: 7.4cqw; font-weight: 800; color: var(--title); letter-spacing: -.02em; }
+.sub   { font-size: 3.3cqw; color: var(--title-soft); margin-top: -1.4cqw; }
+.kids  { display: flex; gap: 2.6cqw; margin-top: .6cqw; }
+.kid   {
+  width: 13cqw; height: 13cqw; border-radius: var(--kid-radius, 50%);
+  background: var(--card); border: .7cqw solid var(--card-edge);
+  display: grid; place-items: center; font-size: 6cqw;
+}
+.kid.on { border-color: var(--accent); box-shadow: 0 0 0 .8cqw var(--accent-glow); }
+
+.panel {
+  width: 100%; background: var(--card); border: var(--card-border);
+  border-radius: var(--radius); padding: 4cqw 4.5cqw;
+  box-shadow: var(--card-shadow); display: grid; gap: 2.4cqw; justify-items: center;
+}
+.ring { width: 17cqw; height: 17cqw; }
+.ring circle { fill: none; stroke-width: 10; }
+.panelhead { font-size: 3.9cqw; font-weight: 800; color: var(--ink); text-align: center; line-height: 1.25; }
+.cta {
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 4.1cqw; font-weight: 800; padding: 3cqw 7cqw;
+  border-radius: var(--btn-radius); box-shadow: var(--btn-shadow); border: var(--btn-border);
+}
+
+/* lesson side */
+.dots { display: flex; gap: 1.5cqw; align-self: flex-start; }
+.dots i { width: 2cqw; height: 2cqw; border-radius: 50%; background: var(--dot); display: block; }
+.dots i.on { background: var(--accent); }
+.stage {
+  width: 100%; background: var(--paper); border: var(--card-border); border-radius: var(--radius);
+  padding: 5cqw 4cqw 4cqw; box-shadow: var(--card-shadow); text-align: center;
+}
+.glyph { font-family: 'Andika', sans-serif !important; font-size: 15cqw; color: var(--letters); line-height: 1; letter-spacing: .02em; }
+.rail { height: .9cqw; background: var(--rail); border-radius: 1cqw; margin: 2.6cqw 6cqw 0; }
+.script {
+  width: 100%; background: var(--card); border: var(--card-border); border-radius: var(--radius);
+  padding: 3cqw 3.6cqw; box-shadow: var(--card-shadow); display: grid; gap: 1.4cqw;
+}
+.ln { font-size: 3.1cqw; line-height: 1.35; }
+.ln b { font-size: 2.5cqw; letter-spacing: .09em; text-transform: uppercase; }
+.ln.a b { color: var(--voice-adult); } .ln.a span { color: var(--ink); }
+.ln.c b { color: var(--voice-child); } .ln.c span { color: var(--voice-child); font-weight: 800; }
+.btns { display: flex; gap: 2.6cqw; }
+.btn {
+  font-size: 3.6cqw; font-weight: 800; padding: 2.6cqw 6cqw;
+  border-radius: var(--btn-radius); box-shadow: var(--btn-shadow);
+}
+.btn.good { background: var(--good); color: var(--good-ink); border: var(--btn-border); }
+.btn.again { background: var(--card); color: var(--voice-child); border: .6cqw solid var(--voice-child); }
+
+.specs { font-size: 12px; color: #6E6B65; margin-top: 10px; font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Ten looks for Reading Coach</h1>
+  <p class="lede">
+    Same app, same screens, ten different skins. Left tile is the home screen,
+    right tile is a teaching screen — so you can see what each one does to the part
+    that matters.
+  </p>
+  <p class="lede">
+    <b>On brightness:</b> bright isn't the thing that hurts eyes — glare and low contrast are.
+    Every option below keeps the letters near-black on a warm off-white at 12:1 or better,
+    which is the only rule I won't bend. The dark themes aren't "safer", they're just
+    easier at night. Pick on feel.
+  </p>
+  <p class="lede">
+    <b>On the plain teaching card:</b> in every option the card holding the letters stays
+    calm, because decoration inside that frame measurably costs a three-year-old
+    accuracy. The excitement goes <i>around</i> it, and into the reward screens — which is
+    also how the games you're thinking of actually work.
+  </p>
+</div>
+
+<div id="out"></div>
+
+<script>
+/* ------------------------------------------------------------------ *
+ * Scenes. Each returns an SVG string on a 100x75 viewBox.             *
+ * ------------------------------------------------------------------ */
+var S = {};
+
+S.hills = function (t) {
+  return sky(t) +
+    sun(t, 80, 14, 7) +
+    cloud(t, 20, 15, 11) + cloud(t, 58, 10, 8) +
+    '<path d="M0 46 q18 -8 34 -2 q16 7 30 -2 q18 -9 36 -2 V75 H0z" fill="' + t.h1 + '" opacity=".9"/>' +
+    '<path d="M0 55 q22 -7 42 -1 q20 7 34 -3 q14 -6 24 -2 V75 H0z" fill="' + t.h2 + '" opacity=".95"/>' +
+    '<path d="M0 64 q26 -6 48 -1 q24 5 52 -3 V75 H0z" fill="' + t.h3 + '"/>';
+};
+
+S.savanna = function (t) {
+  var s = sky(t) + '<circle cx="50" cy="30" r="15" fill="' + t.sun + '" opacity=".95"/>' +
+    '<path d="M0 52 q25 -5 50 -1 q25 4 50 -2 V75 H0z" fill="' + t.h2 + '"/>' +
+    '<path d="M0 62 q30 -5 55 0 q25 4 45 -2 V75 H0z" fill="' + t.h3 + '"/>';
+  [14, 30, 76, 90].forEach(function (x, i) {
+    var h = 13 + (i % 2) * 5, y = 56;
+    s += '<path d="M' + x + ' ' + y + ' L' + x + ' ' + (y - h) + '" stroke="' + t.tree + '" stroke-width="1.5"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y - h - 1.5) + '" rx="' + (6 + i % 2) + '" ry="2.6" fill="' + t.tree + '"/>';
+  });
+  return s;
+};
+
+S.sea = function (t) {
+  var s = sky(t);
+  for (var i = 0; i < 22; i++) {
+    var x = (i * 37) % 100, y = 8 + (i * 29) % 60, r = .5 + (i % 3) * .45;
+    s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + t.spark + '" opacity="' + (.2 + (i % 4) * .14) + '"/>';
+  }
+  s += '<path d="M0 44 q14 -5 26 0 t26 0 t26 0 t26 0 V75 H0z" fill="' + t.h1 + '" opacity=".5"/>' +
+    '<path d="M0 56 q16 -5 30 0 t30 0 t30 0 V75 H0z" fill="' + t.h2 + '" opacity=".7"/>';
+  /* seaweed + a fish */
+  [8, 18, 86, 95].forEach(function (x, i) {
+    s += '<path d="M' + x + ' 75 q' + (i % 2 ? 4 : -4) + ' -8 0 -14" stroke="' + t.h3 + '" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  });
+  s += '<g opacity=".85"><ellipse cx="68" cy="30" rx="5" ry="3.2" fill="' + t.accent + '"/>' +
+    '<path d="M73 30 l4 -3 v6 z" fill="' + t.accent + '"/>' +
+    '<circle cx="66" cy="29" r=".8" fill="#0C1A22"/></g>';
+  return s;
+};
+
+S.space = function (t) {
+  var s = sky(t);
+  for (var i = 0; i < 34; i++) {
+    var x = (i * 137) % 100, y = (i * 61) % 68, r = .25 + (i % 3) * .22;
+    s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + t.spark + '" opacity="' + (.35 + (i % 4) * .16) + '"/>';
+  }
+  s += '<circle cx="22" cy="18" r="9" fill="' + t.accent + '" opacity=".9"/>' +
+    '<ellipse cx="22" cy="18" rx="15" ry="3.4" fill="none" stroke="' + t.spark + '" stroke-width="1.1" opacity=".75" transform="rotate(-18 22 18)"/>' +
+    '<circle cx="84" cy="12" r="4.5" fill="' + t.sun + '" opacity=".9"/>' +
+    '<path d="M0 60 q24 -10 50 -3 q26 7 50 -4 V75 H0z" fill="' + t.h2 + '"/>' +
+    '<path d="M0 68 q28 -7 52 -1 q24 5 48 -3 V75 H0z" fill="' + t.h3 + '"/>';
+  return s;
+};
+
+S.jungle = function (t) {
+  var s = sky(t) + sun(t, 78, 13, 8) +
+    '<path d="M0 50 q20 -9 38 -2 q18 7 32 -3 q16 -7 30 -1 V75 H0z" fill="' + t.h1 + '"/>' +
+    '<path d="M0 60 q24 -8 46 -1 q22 6 54 -4 V75 H0z" fill="' + t.h2 + '"/>';
+  /* big leaves in the corners */
+  s += '<g fill="' + t.h3 + '">' +
+    '<path d="M-4 0 q22 4 26 24 q-22 -2 -26 -24z"/>' +
+    '<path d="M104 2 q-24 5 -27 26 q24 -3 27 -26z"/>' +
+    '<path d="M-3 75 q16 -22 36 -20 q-10 20 -36 20z"/></g>';
+  s += '<circle cx="63" cy="22" r="2.6" fill="' + t.accent + '"/>' +
+    '<circle cx="70" cy="27" r="1.8" fill="' + t.sun + '"/>';
+  return s;
+};
+
+S.arcade = function (t) {
+  var s = sky(t);
+  /* perspective grid */
+  for (var i = -6; i <= 16; i++) {
+    s += '<line x1="' + (50 + i * 5) + '" y1="48" x2="' + (50 + i * 34) + '" y2="75" stroke="' + t.spark + '" stroke-width=".5" opacity=".5"/>';
+  }
+  for (var j = 0; j < 7; j++) {
+    var y = 48 + Math.pow(j, 1.8) * 1.3;
+    if (y > 75) break;
+    s += '<line x1="0" y1="' + y + '" x2="100" y2="' + y + '" stroke="' + t.spark + '" stroke-width=".5" opacity=".5"/>';
+  }
+  s += '<line x1="0" y1="48" x2="100" y2="48" stroke="' + t.accent + '" stroke-width="1" opacity=".9"/>' +
+    '<circle cx="50" cy="48" r="18" fill="' + t.sun + '" opacity=".55"/>' +
+    '<circle cx="50" cy="48" r="10" fill="' + t.accent + '" opacity=".5"/>';
+  for (var k = 0; k < 16; k++) {
+    s += '<circle cx="' + ((k * 53) % 100) + '" cy="' + ((k * 23) % 40) + '" r=".5" fill="' + t.spark + '" opacity=".6"/>';
+  }
+  return s;
+};
+
+S.paper = function (t) {
+  var s = '<rect width="100" height="75" fill="' + t.sky1 + '"/>';
+  s += '<path d="M0 50 q18 -7 34 -2 q16 6 30 -2 q18 -8 36 -2 V75 H0z" fill="none" stroke="' + t.h2 + '" stroke-width=".8"/>' +
+    '<path d="M0 59 q22 -6 42 -1 q20 6 34 -3 q14 -5 24 -2 V75 H0z" fill="' + t.h1 + '" opacity=".5"/>' +
+    '<path d="M0 67 q26 -5 48 -1 q24 4 52 -2 V75 H0z" fill="' + t.h3 + '" opacity=".4"/>' +
+    '<circle cx="80" cy="15" r="6.5" fill="none" stroke="' + t.h2 + '" stroke-width=".8"/>';
+  [16, 26, 84].forEach(function (x, i) {
+    var h = 9 + (i % 2) * 3;
+    s += '<path d="M' + x + ' 62 L' + x + ' ' + (62 - h) + '" stroke="' + t.h3 + '" stroke-width=".8"/>' +
+      '<path d="M' + (x - 4) + ' ' + (62 - h * .5) + ' L' + x + ' ' + (62 - h - 5) + ' L' + (x + 4) + ' ' + (62 - h * .5) + 'z" fill="none" stroke="' + t.h3 + '" stroke-width=".8"/>';
+  });
+  return s;
+};
+
+S.confetti = function (t) {
+  var s = '<rect width="100" height="75" fill="' + t.sky1 + '"/>';
+  var cols = [t.accent, t.sun, t.h1, t.h2, t.h3];
+  for (var i = 0; i < 40; i++) {
+    var x = (i * 61) % 100, y = (i * 37) % 75, c = cols[i % 5], r = 1 + (i % 3) * .7;
+    if (i % 3 === 0) s += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '" opacity=".85"/>';
+    else if (i % 3 === 1) s += '<rect x="' + x + '" y="' + y + '" width="' + (r * 2) + '" height="' + (r * 1.1) + '" rx=".5" fill="' + c + '" opacity=".8" transform="rotate(' + (i * 23 % 90) + ' ' + x + ' ' + y + ')"/>';
+    else s += '<path d="M' + x + ' ' + y + ' l' + r + ' ' + (r * 2) + ' l' + (-r * 2) + ' 0z" fill="' + c + '" opacity=".75"/>';
+  }
+  return s;
+};
+
+S.dusk = function (t) {
+  var s = sky(t) + '<circle cx="78" cy="16" r="8" fill="' + t.sun + '" opacity=".95"/>';
+  for (var i = 0; i < 16; i++) {
+    s += '<circle cx="' + ((i * 97) % 100) + '" cy="' + ((i * 41) % 36) + '" r="' + (.3 + (i % 2) * .25) + '" fill="' + t.spark + '" opacity=".6"/>';
+  }
+  s += cloud(t, 24, 18, 13) + cloud(t, 62, 11, 9) +
+    '<path d="M0 48 q18 -8 34 -2 q16 7 30 -2 q18 -9 36 -2 V75 H0z" fill="' + t.h1 + '"/>' +
+    '<path d="M0 57 q22 -7 42 -1 q20 7 34 -3 q14 -6 24 -2 V75 H0z" fill="' + t.h2 + '"/>' +
+    '<path d="M0 66 q26 -6 48 -1 q24 5 52 -3 V75 H0z" fill="' + t.h3 + '"/>';
+  return s;
+};
+
+function sky(t) {
+  return '<defs><linearGradient id="g' + t.id + '" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="' + t.sky1 + '"/><stop offset="1" stop-color="' + t.sky2 + '"/>' +
+    '</linearGradient></defs><rect width="100" height="75" fill="url(#g' + t.id + ')"/>';
+}
+function sun(t, x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + t.sun + '" opacity=".88"/>'; }
+function cloud(t, x, y, w) {
+  return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + w + '" ry="' + (w * .4) + '" fill="' + t.cloud + '" opacity=".6"/>' +
+    '<ellipse cx="' + (x + w * .6) + '" cy="' + (y - w * .25) + '" rx="' + (w * .62) + '" ry="' + (w * .32) + '" fill="' + t.cloud + '" opacity=".5"/>';
+}
+
+/* ------------------------------------------------------------------ *
+ * The ten themes.                                                      *
+ * ------------------------------------------------------------------ */
+var THEMES = [
+  {
+    id: 'meadow', name: 'Meadow (what you have now)', scene: 'hills',
+    blurb: 'The baseline. Soft daylight valley, muted greens, teal and burnt-orange voices. ' +
+      '<span class="tag">Calmest</span> — and, to your point, the dullest.',
+    sky1: '#CDE8F0', sky2: '#EDF5E6', sun: '#FDE9A8', cloud: '#ffffff',
+    h1: '#9FC3A8', h2: '#74A585', h3: '#4E8468',
+    v: {
+      title: '#1C2127', titlesoft: '#5A6472', card: '#FFFDF7', paper: '#FFFDF7',
+      edge: '#EFE7D6', ink: '#1C2127', letters: '#1C2127',
+      adult: '#0E5C6B', child: '#A9500C', accent: '#0E5C6B', accentInk: '#fff',
+      good: '#35774F', goodInk: '#fff', rail: '#E3DCCB', dot: 'rgba(28,33,39,.2)',
+      radius: '16px', btnRadius: '999px', shadow: '0 .8cqw 2.4cqw rgba(28,33,39,.12)',
+      btnShadow: '0 .6cqw 1.6cqw rgba(14,92,107,.3)'
+    }
+  },
+  {
+    id: 'sunrise', name: 'Sunrise Valley', scene: 'hills',
+    blurb: 'The same valley at 7am. Peach-and-gold sky, warmer greens, a coral accent. ' +
+      'Nothing structural changes — it just stops feeling like a weather app. ' +
+      '<span class="tag">Smallest change from today.</span>',
+    sky1: '#FFD9A8', sky2: '#FFF1DC', sun: '#FFC247', cloud: '#FFF6E8',
+    h1: '#A8C98C', h2: '#78A96E', h3: '#4F8355',
+    v: {
+      title: '#3A2418', titlesoft: '#8A6A52', card: '#FFFCF4', paper: '#FFFCF4',
+      edge: '#F2E2C9', ink: '#2B1C12', letters: '#2B1C12',
+      adult: '#16626E', child: '#C2410C', accent: '#E8622A', accentInk: '#fff',
+      good: '#2F7A52', goodInk: '#fff', rail: '#EBDCC2', dot: 'rgba(58,36,24,.2)',
+      radius: '18px', btnRadius: '999px', shadow: '0 1cqw 2.6cqw rgba(90,50,20,.16)',
+      btnShadow: '0 .8cqw 1.8cqw rgba(232,98,42,.36)'
+    }
+  },
+  {
+    id: 'candy', name: 'Candy Pop', scene: 'confetti',
+    blurb: 'High-chroma pastels on white — mint, coral, lilac, butter — with fat rounded cards ' +
+      'and a chunky drop-shadow button. This is the Duolingo register. ' +
+      '<span class="tag">Most instantly "fun"</span> to a three-year-old.',
+    sky1: '#FFFFFF', sky2: '#FFFFFF', sun: '#FFD84D', cloud: '#fff',
+    h1: '#7EE0C2', h2: '#FF9AA2', h3: '#B39DFF', accent: '#FF7A8A',
+    v: {
+      title: '#2B2140', titlesoft: '#7A6E96', card: '#FFFFFF', paper: '#FFFFFF',
+      edge: '#EFE9FB', ink: '#2B2140', letters: '#1E1830',
+      adult: '#0E8A9E', child: '#E0456A', accent: '#FF5C77', accentInk: '#fff',
+      good: '#2EC08B', goodInk: '#fff', rail: '#EDE7FA', dot: 'rgba(43,33,64,.16)',
+      radius: '22px', btnRadius: '999px', shadow: '0 1.2cqw 0 rgba(43,33,64,.1)',
+      btnShadow: '0 1.2cqw 0 #D8405A', kidRadius: '26%'
+    }
+  },
+  {
+    id: 'arcade', name: 'Arcade', scene: 'arcade',
+    blurb: 'Deep indigo, neon grid horizon, cyan and magenta accents, cards that glow. ' +
+      'Reads as a <i>game</i> immediately. Dark, so it is gentle at night. ' +
+      '<span class="warn">The one risk:</span> neon can feel over-stimulating right before bed.',
+    sky1: '#140E2E', sky2: '#2A1250', sun: '#FF3DB0', cloud: '#fff', spark: '#5BE9FF',
+    h1: '#2A1250', h2: '#1B0F3A', h3: '#120A28', accent: '#5BE9FF',
+    v: {
+      title: '#F2EDFF', titlesoft: '#A79CD4', card: '#FFFCF2', paper: '#FFFCF2',
+      edge: '#5BE9FF', ink: '#1A1430', letters: '#140E2E',
+      adult: '#0B6E8C', child: '#B32E72', accent: '#FF3DB0', accentInk: '#fff',
+      good: '#17B894', goodInk: '#06201B', rail: '#DCD6EA', dot: 'rgba(242,237,255,.25)',
+      radius: '14px', btnRadius: '10px',
+      shadow: '0 0 3cqw rgba(91,233,255,.35), 0 1cqw 2cqw rgba(0,0,0,.5)',
+      btnShadow: '0 0 3cqw rgba(255,61,176,.6)', cardBorder: '.5cqw solid rgba(91,233,255,.45)'
+    }
+  },
+  {
+    id: 'savanna', name: 'Safari Sunset', scene: 'savanna',
+    blurb: 'Terracotta and ochre sky, acacia silhouettes, a deep teal accent. Warm and rich ' +
+      'without being sugary. Pairs naturally with animal stickers — lion, elephant, giraffe — ' +
+      'instead of the current woodland set.',
+    sky1: '#FFB36B', sky2: '#FFE2B0', sun: '#FF7D45', cloud: '#FFE9CE',
+    h1: '#C98A4B', h2: '#A9703E', h3: '#7D5230', tree: '#4A3220',
+    v: {
+      title: '#3B2112', titlesoft: '#8A6246', card: '#FFF8EC', paper: '#FFF8EC',
+      edge: '#EBD3B4', ink: '#2E1A0E', letters: '#2E1A0E',
+      adult: '#0F6B6B', child: '#B33C12', accent: '#0F6B6B', accentInk: '#fff',
+      good: '#3C7A3C', goodInk: '#fff', rail: '#E8D4B8', dot: 'rgba(59,33,18,.22)',
+      radius: '18px', btnRadius: '999px', shadow: '0 1cqw 2.6cqw rgba(70,40,15,.2)',
+      btnShadow: '0 .8cqw 1.8cqw rgba(15,107,107,.35)'
+    }
+  },
+  {
+    id: 'reef', name: 'Deep Reef', scene: 'sea',
+    blurb: 'Underwater. Teal to navy, drifting bubbles, a bright coral fish. Dark, calm and ' +
+      'genuinely magical-looking. <span class="tag">Best dark option for a calm child.</span> ' +
+      'Stickers become sea creatures.',
+    sky1: '#0E4A63', sky2: '#06293C', sun: '#fff', cloud: '#fff', spark: '#9FE8FF',
+    h1: '#0B5F7A', h2: '#073F55', h3: '#15887A', accent: '#FF8A5B',
+    v: {
+      title: '#E6F7FF', titlesoft: '#8FBDD0', card: '#FFFCF4', paper: '#FFFCF4',
+      edge: '#CFE6EE', ink: '#0B2029', letters: '#0B2029',
+      adult: '#0A6E88', child: '#C25018', accent: '#FF8A5B', accentInk: '#2A1105',
+      good: '#13A08C', goodInk: '#032320', rail: '#DCE9EE', dot: 'rgba(230,247,255,.3)',
+      radius: '18px', btnRadius: '999px', shadow: '0 1.2cqw 3cqw rgba(0,20,30,.5)',
+      btnShadow: '0 .9cqw 2cqw rgba(255,138,91,.4)'
+    }
+  },
+  {
+    id: 'space', name: 'Space Explorer', scene: 'space',
+    blurb: 'Near-black navy, stars, a ringed planet. Every level is a planet she lands on; ' +
+      'every sticker is a crew member. <span class="tag">Strongest "progress through a world" story</span> ' +
+      'of the ten, and the easiest to make feel like a mission.',
+    sky1: '#0A0E24', sky2: '#1B1140', sun: '#FFD36B', cloud: '#fff', spark: '#FFFFFF',
+    h1: '#241A52', h2: '#2E2063', h3: '#19123C', accent: '#7C6BFF',
+    v: {
+      title: '#F3F0FF', titlesoft: '#A49BD4', card: '#FFFDF6', paper: '#FFFDF6',
+      edge: '#DED6F2', ink: '#14102E', letters: '#14102E',
+      adult: '#2E4FA8', child: '#C04A14', accent: '#7C6BFF', accentInk: '#fff',
+      good: '#2FA06E', goodInk: '#fff', rail: '#E0DAF0', dot: 'rgba(243,240,255,.28)',
+      radius: '16px', btnRadius: '999px', shadow: '0 1.2cqw 3cqw rgba(0,0,20,.55)',
+      btnShadow: '0 .9cqw 2.2cqw rgba(124,107,255,.5)'
+    }
+  },
+  {
+    id: 'jungle', name: 'Jungle', scene: 'jungle',
+    blurb: 'Saturated greens, oversized leaves creeping in from the corners, parrot-bright ' +
+      'accents. Lush and busy at the edges, calm in the middle. Feels like a storybook ' +
+      'rainforest rather than a UI.',
+    sky1: '#BDEBD2', sky2: '#E9F7DC', sun: '#FFD24D', cloud: '#fff',
+    h1: '#5EA76B', h2: '#3C8457', h3: '#246342', accent: '#FF6B4A',
+    v: {
+      title: '#14321F', titlesoft: '#4F7357', card: '#FFFDF2', paper: '#FFFDF2',
+      edge: '#DDE9CF', ink: '#14281A', letters: '#14281A',
+      adult: '#0E6E6E', child: '#C4441F', accent: '#FF6B4A', accentInk: '#fff',
+      good: '#2E8B52', goodInk: '#fff', rail: '#DFE8D2', dot: 'rgba(20,50,31,.2)',
+      radius: '20px', btnRadius: '999px', shadow: '0 1cqw 2.6cqw rgba(16,50,30,.18)',
+      btnShadow: '0 .8cqw 1.8cqw rgba(255,107,74,.38)'
+    }
+  },
+  {
+    id: 'storybook', name: 'Storybook', scene: 'paper',
+    blurb: 'Cream paper, fine ink line-work, muted watercolour washes. The quietest and the ' +
+      'most grown-up-looking of the ten. <span class="tag">The one a parent would call beautiful</span> — ' +
+      'but the least likely to make a three-year-old squeal.',
+    sky1: '#FBF6E9', sky2: '#FBF6E9', sun: '#C9A24A', cloud: '#fff',
+    h1: '#C9D6B8', h2: '#9A8F76', h3: '#7F9478', accent: '#8A5A3C',
+    v: {
+      title: '#2E2820', titlesoft: '#7A7265', card: '#FFFDF6', paper: '#FFFDF6',
+      edge: '#E4DAC4', ink: '#2E2820', letters: '#231E18',
+      adult: '#2F5D63', child: '#9A4A20', accent: '#8A5A3C', accentInk: '#FFF8EC',
+      good: '#4A7355', goodInk: '#fff', rail: '#E6DCC6', dot: 'rgba(46,40,32,.2)',
+      radius: '10px', btnRadius: '8px', shadow: '0 .6cqw 1.8cqw rgba(60,50,30,.1)',
+      btnShadow: 'none', cardBorder: '.5cqw solid #E4DAC4'
+    }
+  },
+  {
+    id: 'dusk', name: 'Campfire Dusk', scene: 'dusk',
+    blurb: 'Purple-to-amber evening sky, first stars out, lamp-warm cards. Designed for the ' +
+      'time of day the lesson actually happens. <span class="tag">Gentlest on the eyes</span> ' +
+      'of the ten while still feeling special.',
+    sky1: '#4A3A72', sky2: '#E8956B', sun: '#FFC46B', cloud: '#B98FA8', spark: '#FFF3C4',
+    h1: '#6B5284', h2: '#4A3A62', h3: '#2F2642',
+    v: {
+      title: '#FFF2E2', titlesoft: '#D2B6C4', card: '#FFF9EE', paper: '#FFF9EE',
+      edge: '#E8D5BE', ink: '#2A1F2E', letters: '#241A28',
+      adult: '#1B6B7A', child: '#B5461C', accent: '#F2913F', accentInk: '#3A1C06',
+      good: '#3C8A68', goodInk: '#fff', rail: '#E6D6C0', dot: 'rgba(255,242,226,.3)',
+      radius: '18px', btnRadius: '999px', shadow: '0 1.2cqw 3cqw rgba(30,15,40,.4)',
+      btnShadow: '0 .9cqw 2cqw rgba(242,145,63,.45)'
+    }
+  }
+];
+
+/* ------------------------------------------------------------------ */
+function vars(v) {
+  return [
+    '--title:' + v.title, '--title-soft:' + v.titlesoft, '--card:' + v.card,
+    '--paper:' + v.paper, '--card-edge:' + v.edge, '--ink:' + v.ink,
+    '--letters:' + v.letters, '--voice-adult:' + v.adult, '--voice-child:' + v.child,
+    '--accent:' + v.accent, '--accent-ink:' + v.accentInk,
+    '--accent-glow:' + v.accent + '44',
+    '--good:' + v.good, '--good-ink:' + v.goodInk, '--rail:' + v.rail, '--dot:' + v.dot,
+    '--radius:' + v.radius, '--btn-radius:' + v.btnRadius,
+    '--card-shadow:' + v.shadow, '--btn-shadow:' + v.btnShadow,
+    '--card-border:' + (v.cardBorder || '.4cqw solid ' + v.edge),
+    '--btn-border:' + (v.btnBorder || 'none'),
+    '--kid-radius:' + (v.kidRadius || '50%')
+  ].join(';');
+}
+
+function home(t) {
+  return '<div class="mini" style="' + vars(t.v) + '">' +
+    '<svg class="bg" viewBox="0 0 100 75" preserveAspectRatio="none">' + S[t.scene](t) + '</svg>' +
+    '<div class="ui">' +
+      '<div class="ttl">Reading Coach</div>' +
+      '<div class="sub">Level 4 of 15</div>' +
+      '<div class="kids"><div class="kid">&#128048;</div><div class="kid on">&#129418;</div><div class="kid">+</div></div>' +
+      '<div class="panel">' +
+        '<svg class="ring" viewBox="0 0 132 132">' +
+          '<circle cx="66" cy="66" r="56" stroke="' + t.v.rail + '"/>' +
+          '<circle cx="66" cy="66" r="56" stroke="' + t.v.accent + '" stroke-linecap="round" ' +
+            'stroke-dasharray="352" stroke-dashoffset="130" transform="rotate(-90 66 66)"/>' +
+        '</svg>' +
+        '<div class="panelhead">39 sounds solid</div>' +
+        '<div class="cta">Start today’s lesson</div>' +
+      '</div>' +
+    '</div></div>';
+}
+
+function lesson(t) {
+  var dots = '';
+  for (var i = 0; i < 9; i++) dots += '<i class="' + (i < 5 ? 'on' : '') + '"></i>';
+  return '<div class="mini" style="' + vars(t.v) + '">' +
+    '<svg class="bg" viewBox="0 0 100 75" preserveAspectRatio="none">' + S[t.scene](t) + '</svg>' +
+    '<div class="ui">' +
+      '<div class="dots">' + dots + '</div>' +
+      '<div class="stage"><div class="glyph">ship</div><div class="rail"></div></div>' +
+      '<div class="script">' +
+        '<div class="ln a"><b>You say</b> <span>“Read this word.”</span></div>' +
+        '<div class="ln c"><b>She says</b> <span>“ship”</span></div>' +
+      '</div>' +
+      '<div class="btns"><div class="btn good">Got it</div><div class="btn again">Try again</div></div>' +
+    '</div></div>';
+}
+
+document.getElementById('out').innerHTML = THEMES.map(function (t, i) {
+  return '<section class="theme" id="' + t.id + '">' +
+    '<div class="theme-head"><span class="num">' + (i + 1) + '</span><h2>' + t.name + '</h2></div>' +
+    '<p class="blurb">' + t.blurb + '</p>' +
+    '<div class="pair">' + home(t) + lesson(t) + '</div>' +
+    '<p class="specs">' + t.id + ' &middot; sky ' + t.sky1 + ' → ' + t.sky2 +
+      ' &middot; accent ' + t.v.accent + ' &middot; adult ' + t.v.adult +
+      ' &middot; child ' + t.v.child + '</p>' +
+    '</section>';
+}).join('');
+</script>
+</body>
+</html>
