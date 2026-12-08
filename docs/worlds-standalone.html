@@ -332,14 +332,14 @@ h2 { font-size: 22px; margin: 0; letter-spacing: -.2px; }
     id: 'river',
     name: 'The Long River',
     who: 'The adventure one',
-    blurb: 'A spring in the hills all the way down to the sea, in a little boat. ' +
-      'Fifteen bends, and every one of them somewhere new — waterfall, rapids, a pond, ' +
-      'a harbour, open water. A whale at the end.',
+    blurb: 'An expedition up the river, from the open sea to the spring it starts from. ' +
+      'Fifteen bends, every one of them somewhere new — harbour, marsh, rapids, the ' +
+      'waterfall she has to get past — and snow on the peaks at the top.',
     swatch: ['#1D6E7A', '#3FA3A8', '#E2702F', '#2E4A3C', '#FFFCF2'],
-    stops: ['The Spring', 'The Trickle', 'The Stepping Stones', 'The Waterfall',
-      'The Plunge Pool', 'The Rapids', 'The Reed Bend', 'The Otter Bank',
-      'The Old Bridge', 'The Wide Water', 'The Heron Marsh', 'The Mill',
-      'The Harbour', 'The River Mouth', 'The Open Sea'],
+    stops: ['The Open Sea', 'The River Mouth', 'The Harbour', 'The Mill',
+      'The Heron Marsh', 'The Wide Water', 'The Old Bridge', 'The Otter Bank',
+      'The Reed Bend', 'The Rapids', 'The Plunge Pool', 'The Waterfall',
+      'The Stepping Stones', 'The Trickle', 'The Spring'],
     swatchNote: 'teal and ember',
     vars: {
       title: '#0F2630', titleSoft: '#4E6B74', card: '#FFFCF2', paper: '#FFFCF2',
@@ -350,12 +350,15 @@ h2 { font-size: 22px; margin: 0; letter-spacing: -.2px; }
       path: '#3FA3A8', pathDone: '#E2702F', node: '#FFFCF2', locked: '#9FBFB4'
     },
     /* Hand-placed rather than generated: a sine wave either bunches the first
-       bends together or flattens the middle, and a river wants even spacing
-       with a proper swing to it. Spring top right, sea bottom centre. */
+       bends together or flattens the middle, and a river wants even spacing with
+       a proper swing to it. Listed from the spring down, then reversed, because
+       every world in the app climbs: stop one at the bottom of the map, stop
+       fifteen at the top. So she travels UP the river, sea to source. */
     nodes: function () {
       return [[74, 18], [66, 28], [71, 39], [63, 49], [50, 56], [36, 61], [27, 71],
               [32, 82], [45, 88], [57, 95], [62, 106], [54, 117], [40, 125],
-              [34, 137], [46, 151]].map(function (p) { return { x: p[0], y: p[1] }; });
+              [34, 137], [46, 151]]
+        .map(function (p) { return { x: p[0], y: p[1] }; }).reverse();
     },
     sky: function () {
       var s = '<defs>' + grad('rvsky', '#BCE0E8', '#EDF2DC') + '</defs>' +
@@ -385,9 +388,9 @@ h2 { font-size: 22px; margin: 0; letter-spacing: -.2px; }
           '<path d="M' + (p[0] - 4.5) + ' ' + (p[1] - h * .5) + ' L' + p[0] + ' ' + (p[1] - h - 5) +
           ' L' + (p[0] + 4.5) + ' ' + (p[1] - h * .5) + 'z" fill="#356B4A"/>';
       });
-      /* the waterfall, at stop four */
-      var wf = nodes[3];
-      s += '<rect x="' + (wf.x - 4) + '" y="' + wf.y + '" width="8" height="12" fill="#CFEFF2" opacity=".75" rx="2"/>';
+      /* the waterfall sits where the land steepens, not at a stop index */
+      s += '<rect x="59" y="49" width="8" height="12" fill="#CFEFF2" opacity=".75" rx="2"/>' +
+        '<ellipse cx="63" cy="62" rx="5.5" ry="2" fill="#CFEFF2" opacity=".55"/>';
       /* a whale at the sea */
       s += '<g opacity=".92"><ellipse cx="76" cy="150" rx="10" ry="3.8" fill="#17525E"/>' +
         '<path d="M86 150 l5.5 -4.5 v9z" fill="#17525E"/>' +
@@ -419,7 +422,7 @@ h2 { font-size: 22px; margin: 0; letter-spacing: -.2px; }
     stops: ['The Field', 'Over the Rooftops', 'The Church Tower', 'Over the Orchard',
       'The Hedgerows', 'The Low Hills', 'The Kite Line', 'The Swifts',
       'The First Cloud', 'Inside the Cloud', 'Above the Cloud', 'The Long Light',
-      'The Cold Air', 'The First Star', 'The Quiet Dark'],
+      'The Cold Air', 'The First Star', 'Among the Stars'],
     vars: {
       title: '#FFF1E6', titleSoft: '#D3BCC9', card: '#FFFBF4', paper: '#FFFBF4',
       edge: '#EEDDCB', ink: '#2A2038', letters: '#241B30',
