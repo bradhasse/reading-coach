@@ -1,0 +1,152 @@
+# Reading Coach
+
+A free, parent-led phonics programme. **The app is the script. You are the teacher.**
+
+Every screen tells you exactly what to say. You tap "Got it" or "Try again". The app
+decides what comes next, remembers what she missed, and brings it back at the right
+time. No training, no planning, no prep. A babysitter or a ten-year-old sibling can
+pick it up mid-lesson and carry on.
+
+Ten to fifteen minutes a day. Fifteen levels, from the sound `a` to words like
+*question* and *picture*.
+
+---
+
+## How to use it
+
+1. Open it on an iPad. Tap **Share → Add to Home Screen** so it opens full-screen.
+2. Tap **Add another reader** and type your child's name.
+3. Tap **Start today's lesson**.
+4. **Read the blue lines out loud.** The orange lines are what she says back.
+5. Tap **Got it** if she got it. Tap **Try again** if she didn't — the app will show
+   you the exact words to fix it.
+6. When it says the lesson is done, **stop**, even if she wants more. Finishing while
+   she still wants another go is what makes her ask for it tomorrow.
+
+That is the whole thing. You never have to decide what to teach.
+
+### The three rules that matter
+
+- **Sounds, never letter names.** `m` is "mmm", not "em". If she learns the names
+  first you will spend a year undoing it.
+- **No "uh" on the end.** It is "mmm", not "muh"; "t", not "tuh". *c-a-t* blends into
+  *cat*. *cuh-a-tuh* blends into nothing. This is the single most important habit in
+  the programme — the Sound guide shows you how to say each one.
+- **Stop before she wants to.** Ten good minutes beat twenty-five bad ones, and the
+  difference compounds over a year.
+
+### If she is struggling
+
+Tap **Try again**. The app gives you the correction script: you say the answer, you
+say it *with* her, then she says it alone, then you come back to it a moment later.
+That four-step pattern is the whole of good teaching, and the app will prompt you
+through it every time.
+
+If a whole session is going badly, shorten it. The level will wait.
+
+---
+
+## Record the sounds in your own voice (recommended)
+
+Computer voices cannot say phonemes. They say "muh" and "duh", which is exactly the
+habit you are trying to prevent. So the app does not use one for sounds.
+
+Open **Sound guide** → tap any letter → **Record this sound**. It takes about ten
+minutes to do the first two levels. Your recordings stay on that device and are never
+uploaded anywhere. Text-to-speech is used only for whole words, where it is safe.
+
+(Recording needs a microphone, so it works in Safari/Chrome on your own device but not
+inside an embedded preview link.)
+
+---
+
+## Several children
+
+Add as many readers as you like on the home screen. Each one keeps their own progress,
+their own stickers, and their own place in the sequence.
+
+To move a child to another iPad: **Settings → Export progress**, send yourself the
+file, then **Import a file** on the other device. Recorded sounds stay on the device
+they were made on.
+
+Everything is stored in your browser on your device. There is no account, no server,
+and nothing leaves the iPad.
+
+---
+
+## The fifteen levels
+
+| | Level | What she learns | Milestone |
+|---|---|---|---|
+| 1 | First Sounds | `a m t s i f d r` — and blending | **Blends her first word** |
+| 2 | All the Letters | the other eighteen | **Reads her first sentence** |
+| 3 | Double Letters | `ff ll ss zz`, s saying "zzz" | |
+| 4 | Two Letters, One Sound | `sh ch th wh ck ng` | **Reads her first little story** |
+| 5 | Sounds in a Row | blends: *stop*, *lamp*, *drink* | |
+| 6 | The Sneaky e | `a_e i_e o_e u_e` | **Reads simple books on her own** |
+| 7 | Longer Words | `-ed -ing -es`, two-syllable words | |
+| 8 | Word Endings | `-tch -dge -le`, y as a vowel | **Not scared of long words** |
+| 9 | Bossy r | `ar or er ir ur` | |
+| 10 | Vowel Teams | `ee ea ai ay oa ow igh` | **Reads most picture books** |
+| 11 | The oo Family | `oo ew ue ui au aw` | |
+| 12 | Noisy Vowels | `oi oy ou ow` | |
+| 13 | Sleeping Letters | `kn wr mb gn ph`, soft c and g | **Decodes like a 2nd grader** |
+| 14 | Word Builders | prefixes and suffixes | |
+| 15 | The Last Chunks | `-tion -sion -ture`, `eigh`, `ough` | **Finished the code** |
+
+Along the way: 1,025 decodable words, 206 sentences and 24 little stories — every one
+of them checked by a script so that **no word is ever put in front of her containing a
+sound she has not been taught.** 104 irregular words are flagged as "tricky" and taught
+explicitly as exceptions, so she never learns to guess.
+
+## How long it takes
+
+At one lesson a day, most children reach the end of Level 6 — reading simple books on
+their own — somewhere between lesson 75 and lesson 140. That is four to seven months.
+The full fifteen levels take roughly nine to fourteen months.
+
+The honest version: the range is wide because children differ, and the single biggest
+variable is not the child, it is whether the lesson happens most days. Five days a
+week beats seven days a week for three weeks and then nothing.
+
+---
+
+## For the curious
+
+[`docs/method.md`](docs/method.md) explains why the letters come in the order they do,
+why blending is taught as a separate skill, what was taken from Engelmann's
+*Teach Your Child to Read in 100 Easy Lessons*, and what was deliberately not.
+
+## Running your own copy
+
+It is a static site — HTML, CSS and plain JavaScript, no build step, no dependencies,
+no backend.
+
+```bash
+git clone <this repo> && cd reading-coach && python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+To publish it free: push to GitHub, then **Settings → Pages → Deploy from branch →
+main / (root)**. The `.nojekyll` file is already there. It works offline once loaded,
+and installs to the iPad home screen as a full-screen app.
+
+```
+index.html              the shell
+css/app.css             every colour and size, as CSS variables
+js/data/phonemes.js     the 99 graphemes, their order, and the word splitter
+js/data/levels.js       the words, sentences and stories, by level
+js/engine.js            mastery tracking and the lesson builder
+js/screens.js           every screen, and the adult/child script on it
+js/app.js               routing and the lesson loop
+js/art.js               the animals and the backdrops
+tools/validate.js       checks nothing is shown before it is taught
+```
+
+Run `node tools/validate.js` after editing any word list.
+
+Fonts are [Andika](https://software.sil.org/andika/), Nunito and Quicksand, all under
+the SIL Open Font License. Everything else is original.
+
+MIT licensed. Fork it, change the words, change the colours, use it with your own kids.

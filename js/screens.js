@@ -1,0 +1,612 @@
+/* Reading Coach — screens.
+ *
+ * The interface has one governing rule: at any moment, an adult who has never
+ * seen this app must be able to look at the screen and know
+ *
+ *     what to say        (the blue line)
+ *     what to listen for (the orange line)
+ *     what to tap        (two big buttons)
+ *
+ * No training, no manual, no "set-up". A babysitter can take over mid-lesson.
+ */
+(function (RC) {
+  'use strict';
+
+  var ph = RC.phonemes, lv = RC.levels, eng = RC.engine, art = RC.art, store = RC.store;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function adult(text) {
+    return '<div class="line line-adult"><span class="line-who">You say</span>' +
+      '<span class="line-what">' + text + '</span></div>';
+  }
+  function child(text) {
+    return '<div class="line line-child"><span class="line-who">She says</span>' +
+      '<span class="line-what">' + text + '</span></div>';
+  }
+  function tip(head, body, cls) {
+    return '<div class="tip ' + (cls || '') + '"><span class="tip-head">' + esc(head) + '</span>' + body + '</div>';
+  }
+  function q(s) { return '<q>' + s + '</q>'; }
+
+  var UI = { state: {} };
+
+  /* =================================================================== */
+  /* HOME                                                                */
+  /* =================================================================== */
+  UI.home = function () {
+    var profiles = store.all();
+    var p = store.active();
+
+    if (!profiles.length) {
+      return '<div class="wrap-narrow screen" style="gap:26px">' +
+        '<div class="brand"><h1>Reading Coach</h1>' +
+        '<p class="tagline">Ten minutes a day. You are the teacher; the app is the script.</p></div>' +
+        '<div class="card" style="text-align:left;display:grid;gap:14px">' +
+        '<h2 style="font-size:var(--step-2)">How this works</h2>' +
+        '<p>Sit beside your child with the iPad between you. The app shows you exactly what to say, ' +
+        'in <b style="color:var(--voice-adult)">blue</b>, and what to listen for, in ' +
+        '<b style="color:var(--voice-child)">orange</b>. You tap <b>Got it</b> or <b>Try again</b>. ' +
+        'It keeps track of every sound and decides what comes next.</p>' +
+        '<p>Fifteen levels, from the first eight sounds to the kind of words a seven-year-old reads. ' +
+        'Ten to fifteen minutes a day gets most children there in nine to twelve months.</p>' +
+        '<p class="note">Nothing is uploaded. Progress is saved on this device, and you can export it ' +
+        'to move it to another one.</p>' +
+        '</div>' +
+        addKidForm() +
+        '</div>';
+    }
+
+    var pr = eng.progress(p);
+    var L = lv.get(p.level);
+    var world = art.world(L.world);
+    var resumable = p.session && p.session.i < p.session.acts.length - 1;
+
+    return '<div class="wrap screen" style="gap:24px">' +
+      '<div class="brand"><h1>Reading Coach</h1>' +
+      '<p class="tagline">' + esc(world.label) + ' &middot; Level ' + p.level + ' of 15</p></div>' +
+
+      '<div class="kids">' + profiles.map(function (k) {
+        var kp = eng.progress(k);
+        return '<button class="kid" data-act="pick" data-id="' + k.id + '" aria-current="' +
+          (k.id === p.id) + '">' + art.animal(k.avatar) +
+          '<span class="kid-name">' + esc(k.name) + '</span>' +
+          '<span class="kid-meta">Level ' + k.level + ' &middot; ' + kp.lessons + ' lesson' +
+          (kp.lessons === 1 ? '' : 's') + '</span></button>';
+      }).join('') +
+      '<button class="kid" data-act="newkid" style="justify-content:center">' +
+      '<span style="font-size:3rem;line-height:1;color:var(--ink-soft)">+</span>' +
+      '<span class="kid-name">Add</span><span class="kid-meta">another reader</span></button>' +
+      '</div>' +
+
+      '<div class="card today">' +
+      art.ring(pr.fraction, pr.mastered + '/' + pr.totalSounds, 'sounds solid') +
+      '<div class="next-up">' +
+      '<span class="eyebrow">' + esc(L.title) + '</span>' +
+      '<h2>' + esc(L.goal) + '</h2>' +
+      '<p>' + esc(pr.wordsKnown) + ' words read so far. Next up: <b>' +
+      esc(pr.nextMilestone.label.toLowerCase()) + '</b>.</p>' +
+      '</div>' +
+      '<button class="btn btn-primary btn-big" data-act="start">' +
+      (resumable ? 'Carry on with today' : "Start today's lesson") + '</button>' +
+      (resumable ? '<button class="btn btn-plain" data-act="restart">Start a fresh lesson instead</button>' : '') +
+      '</div>' +
+
+      '<div class="row">' +
+      '<button class="btn" data-act="go" data-to="map">Progress map</button>' +
+      '<button class="btn" data-act="go" data-to="sounds">Sound guide</button>' +
+      '<button class="btn" data-act="go" data-to="settings">Settings</button>' +
+      '</div>' +
+      '</div>';
+  };
+
+  function addKidForm() {
+    return '<form class="card" data-act="addkid" style="display:grid;gap:16px;text-align:left">' +
+      '<h2 style="font-size:var(--step-2)">Who is reading?</h2>' +
+      '<div class="field"><label for="kid-name">First name</label>' +
+      '<input id="kid-name" name="name" maxlength="24" required placeholder="Chloe" autocomplete="off"></div>' +
+      '<div class="field"><label>Pick an animal</label>' +
+      '<div class="seg" role="radiogroup">' + art.animals.map(function (a, i) {
+        return '<button type="button" class="seg-animal" data-animal="' + a + '" aria-pressed="' +
+          (i === 0) + '" style="padding:8px;min-width:68px">' +
+          '<span style="display:block;width:46px;height:46px">' + art.animal(a) + '</span></button>';
+      }).join('') + '</div></div>' +
+      '<input type="hidden" name="avatar" value="rabbit">' +
+      '<button class="btn btn-primary btn-big" type="submit">Start</button>' +
+      '</form>';
+  }
+  UI.addKidForm = addKidForm;
+
+  /* =================================================================== */
+  /* LESSON                                                              */
+  /* =================================================================== */
+  UI.lesson = function () {
+    var p = store.active(), s = p.session;
+    if (!s) return '<div class="wrap">Nothing in progress. <button class="btn" data-act="go" data-to="home">Home</button></div>';
+    var act = s.acts[s.i];
+    if (!act) return UI.renderDone(p, s);
+
+    var dots = s.acts.map(function (a, i) {
+      return '<span class="dot' + (i < s.i ? ' done' : (i === s.i ? ' now' : '')) + '"></span>';
+    }).join('');
+
+    var body = ({
+      'sound': rSound, 'sound-new': rSoundNew, 'contrast': rContrast, 'concept': rConcept,
+      'blend': rBlend, 'word': rWord, 'tricky': rTricky, 'sentence': rSentence,
+      'story': rStory, 'fluency': rFluency, 'done': rDone
+    }[act.type] || rSound)(p, act, s);
+
+    return '<div class="wrap screen" style="gap:18px">' +
+      '<div class="lesson-top"><div class="dots">' + dots + '</div>' +
+      '<button class="btn btn-plain" data-act="pause">Pause</button></div>' +
+      body +
+      (s.fixing ? correction(p, act) : '') +
+      '</div>';
+  };
+
+  /* ---- the correction script ---------------------------------------- */
+  /* Straight from Engelmann: model it, say it together, let her do it alone,
+     then bring the item back later in the same lesson. Never "no". */
+  function correction(p, act) {
+    var what = act.type === 'blend' || act.type === 'word' ? esc(act.word)
+      : act.type === 'sound' || act.type === 'sound-new' ? (ph.get(act.id) || {}).say
+        : act.type === 'tricky' ? esc(act.word) : 'it';
+    return tip('What to do now',
+      '<ol>' +
+      '<li><b>My turn.</b> Say ' + q(what) + ' yourself, clearly, once.</li>' +
+      '<li><b>Together.</b> ' + q('Say it with me') + ' — then both say it.</li>' +
+      '<li><b>Your turn.</b> ' + q('Now you') + ' — let her do it alone.</li>' +
+      '<li>If she gets it, say <b>yes, that is it</b> and carry on. This one will come back later today.</li>' +
+      '</ol>' +
+      '<div class="actions" style="margin-top:14px;justify-content:flex-start">' +
+      '<button class="btn btn-good" data-act="fixed">Done, carry on</button></div>', 'fix');
+  }
+
+  function buttons(extra) {
+    return '<div class="actions">' + (extra || '') +
+      '<button class="btn btn-good" data-act="yes">Got it</button>' +
+      '<button class="btn btn-retry" data-act="no">Try again</button></div>';
+  }
+
+  /* ---- sounds -------------------------------------------------------- */
+  function soundHelp(g) {
+    return '<details class="tip" style="cursor:pointer">' +
+      '<summary class="tip-head" style="cursor:pointer">How to say ' + esc(g.display) + '</summary>' +
+      '<p style="margin-top:8px">' + g.how + '</p>' +
+      '<p style="margin-top:8px"><b>Watch out:</b> ' + g.watch + '</p>' +
+      '<p class="note" style="margin-top:8px">You hear it in: ' + esc(g.examples) + '</p>' +
+      '</details>';
+  }
+
+  function playBtn(id) {
+    return RC.audio.hasSound(id)
+      ? '<button class="btn btn-plain" data-act="playsound" data-id="' + id + '">Play my recording</button>' : '';
+  }
+
+  function rSound(p, act) {
+    var g = ph.get(act.id);
+    return '<span class="task-label">Sounds</span>' +
+      '<div class="stage"><span class="glyph">' + esc(g.display) + '</span></div>' +
+      '<div class="card wrap-narrow">' +
+      adult('Point at it. ' + q('What sound?')) +
+      child(q(g.say)) +
+      soundHelp(g) +
+      '</div>' + buttons(playBtn(act.id));
+  }
+
+  function rSoundNew(p, act) {
+    var g = ph.get(act.id);
+    return '<span class="task-label">A new sound</span>' +
+      '<div class="stage"><span class="glyph">' + esc(g.display) + '</span></div>' +
+      '<div class="card wrap-narrow">' +
+      adult('This sound is ' + q(g.say) + '. My turn: ' + q(g.say) + '. Now you.') +
+      child(q(g.say)) +
+      tip('How to say it', '<p>' + g.how + '</p><p style="margin-top:8px"><b>Watch out:</b> ' + g.watch + '</p>') +
+      (g.stop ? tip('This is a stop sound',
+        '<p>It cannot be held. Say it <b>once, crisply</b> — and never add ' + q('uh') +
+        ' on the end. When you blend it later, keep it short and get to the next sound fast.</p>') : '') +
+      '</div>' + buttons(playBtn(act.id));
+  }
+
+  function rContrast(p, act) {
+    var a = ph.get(act.id), b = ph.get(act.other);
+    return '<span class="task-label">Two that get mixed up</span>' +
+      '<div class="stage"><div style="display:flex;gap:min(14vw,90px);align-items:flex-end">' +
+      '<span class="glyph">' + esc(b.display) + '</span>' +
+      '<span class="glyph">' + esc(a.display) + '</span></div></div>' +
+      '<div class="card wrap-narrow">' +
+      adult('Point to the one that says ' + q(a.say) + '. Now point to ' + q(b.say) + '.') +
+      child('Points at each one.') +
+      tip('Why this screen exists',
+        '<p>' + esc(a.display) + ' and ' + esc(b.display) + ' are the pair children swap most often. ' +
+        'Putting them side by side on purpose, early, stops the habit forming. Go slowly and ' +
+        'swap the order a few times.</p>') +
+      '</div>' + buttons();
+  }
+
+  /* ---- concepts ------------------------------------------------------ */
+  function rConcept(p, act) {
+    var L = lv.get(act.level) || lv.get(p.level);
+    var c = L.concepts.filter(function (x) { return x.id === act.id; })[0];
+    if (!c) return rSound(p, { id: 'a' });
+    return '<span class="task-label">Something new to try</span>' +
+      '<div class="card wrap-narrow" style="text-align:left;display:grid;gap:4px">' +
+      '<h2 style="font-size:var(--step-3);color:var(--plum)">' + esc(c.title) + '</h2>' +
+      tip('What to do', '<p>' + c.how + '</p>') +
+      tip('What to expect', '<p>' + c.watch + '</p>') +
+      '</div>' +
+      '<div class="actions"><button class="btn btn-good btn-big" data-act="yes">Ready</button></div>';
+  }
+
+  /* ---- blending ------------------------------------------------------ */
+  function wordHTML(word, seg, cls) {
+    var units = ph.split(word, seg);
+    var tied = units.some(function (u) { return u.silent && u.link; });
+    var html = units.map(function (u, i) {
+      return '<span class="u' + (u.silent ? ' silent' : '') + '" data-i="' + i + '">' +
+        esc(u.letters) + '</span>';
+    }).join('');
+    return '<div class="word ' + (cls || '') + (tied ? ' tied' : '') + '" data-word="' + esc(word) + '">' +
+      html + (tied ? '<span class="tie"></span>' : '') + '</div>';
+  }
+
+  function rBlend(p, act) {
+    var w = lv.wordIndex[act.word] || { word: act.word, seg: null };
+    return '<span class="task-label">Blending</span>' +
+      '<div class="stage">' + wordHTML(w.word, w.seg) +
+      '<div class="track" id="track"><div class="track-rail"></div><div class="track-dot"></div></div>' +
+      '<div class="say-fast" id="sayfast">' + esc(w.word) + '</div></div>' +
+      '<div class="card wrap-narrow">' +
+      adult('Slide your finger under the letters. ' + q('Hold each sound \u2014 do not stop.') +
+        ' Then ' + q('say it fast!')) +
+      child(q(stretched(w)) + ' &rarr; ' + q(w.word + '!')) +
+      '</div>' +
+      buttons('<button class="btn" data-act="soundout">Sound it out</button>' +
+        '<button class="btn" data-act="fast">Say it fast</button>');
+  }
+
+  function stretched(w) {
+    var units = ph.split(w.word, w.seg);
+    return units.filter(function (u) { return !u.silent; }).map(function (u) {
+      return u.g ? u.g.stretch : u.letters;
+    }).join('');
+  }
+
+  function rWord(p, act) {
+    var w = lv.wordIndex[act.word] || { word: act.word, seg: null };
+    return '<span class="task-label">Reading words</span>' +
+      '<div class="stage">' + wordHTML(w.word, w.seg) +
+      '<div class="track" id="track"><div class="track-rail"></div><div class="track-dot"></div></div>' +
+      '<div class="say-fast" id="sayfast">' + esc(w.word) + '</div></div>' +
+      '<div class="card wrap-narrow">' +
+      adult(q('Read this word.')) +
+      child(q(w.word)) +
+      tip('If she stalls', '<p>Do not say the word for her. Tap <b>Sound it out</b> and slide ' +
+        'your finger — she almost always gets there. Then have her read it again, whole, from the top.</p>') +
+      '</div>' +
+      buttons('<button class="btn" data-act="soundout">Sound it out</button>' +
+        (RC.audio.canSpeak ? '<button class="btn btn-plain" data-act="say" data-word="' +
+          esc(w.word) + '">Hear the word</button>' : ''));
+  }
+
+  function rTricky(p, act) {
+    var t = lv.trickyIndex[act.word] || { word: act.word, note: '' };
+    return '<span class="task-label">A tricky word</span>' +
+      '<div class="stage"><div class="word"><span class="u" style="background:linear-gradient(transparent 62%,color-mix(in srgb,var(--star) 50%,transparent) 62%)">' +
+      esc(t.word) + '</span></div></div>' +
+      '<div class="card wrap-narrow">' +
+      adult('This one is tricky — the letters do not play fair. It says ' + q(t.word) + '.') +
+      child(q(t.word)) +
+      tip('Tell her this', '<p>' + esc(t.note) + '</p>' +
+        '<p style="margin-top:8px">Say plainly: <b>this word breaks the rules, so we just learn it.</b> ' +
+        'Knowing that the rules normally hold is what keeps her trusting them.</p>') +
+      '</div>' + buttons();
+  }
+
+  /* ---- text ---------------------------------------------------------- */
+  function sentenceHTML(text, cls) {
+    return '<div class="sentence ' + (cls || '') + '">' + lv.tokenize(text).map(function (t) {
+      return '<span class="w' + (t.tricky ? ' is-tricky' : '') + '">' + esc(t.raw) + '</span>';
+    }).join('') + '</div>';
+  }
+
+  function rSentence(p, act) {
+    return '<span class="task-label">Reading a sentence</span>' +
+      '<div class="stage">' + sentenceHTML(act.text) + '</div>' +
+      '<div class="card wrap-narrow">' +
+      adult(q('Your turn. Read it to me.')) +
+      child('Reads the whole line.') +
+      tip('Then do this', '<p>When she gets it, say <b>again, a little faster</b> and have her read it ' +
+        'twice more. Sounding a word out is not reading it; reading is knowing it on sight, and that ' +
+        'only comes from repeats.</p>' +
+        '<p style="margin-top:8px">Words with a <span class="chip chip-tricky">yellow</span> line under ' +
+        'them are tricky words — just tell her those.</p>') +
+      '</div>' + buttons();
+  }
+
+  function rStory(p, act, s) {
+    var st = act.story, i = s.line || 0;
+    var L = lv.get(st.level) || lv.get(1);
+    var animal = art.world(L.world).animal;
+
+    if (i === 0) {
+      return '<span class="task-label">A story</span>' +
+        '<div class="card wrap-narrow" style="display:grid;gap:14px;justify-items:center;text-align:center">' +
+        '<div style="width:120px;height:120px">' + art.animal(animal) + '</div>' +
+        '<h2 style="font-size:var(--step-3);font-family:var(--child-font);font-weight:400">' + esc(st.title) + '</h2>' +
+        '<p class="note">' + st.lines.length + ' lines, all in sounds she knows.</p>' +
+        '</div>' +
+        '<div class="actions"><button class="btn btn-primary btn-big" data-act="storynext">Begin</button></div>';
+    }
+    var line = st.lines[i - 1];
+    var last = i >= st.lines.length;
+    return '<span class="task-label">' + esc(st.title) + ' &middot; line ' + i + ' of ' + st.lines.length + '</span>' +
+      '<div class="stage">' + sentenceHTML(line, 'story-line') + '</div>' +
+      '<div class="card wrap-narrow">' +
+      adult(i === 1 ? q('Read the first line.') : q('And the next one.')) +
+      child('Reads the line.') +
+      (last ? tip('At the end', '<p>Ask her one question about it — ' + q('why did the hen keep going?') +
+        ' Decoding is only half of reading; the other half is caring what happened.</p>') : '') +
+      '</div>' +
+      '<div class="actions">' +
+      (last ? '<button class="btn btn-good btn-big" data-act="yes">Finished the story</button>'
+        : '<button class="btn btn-primary" data-act="storynext">Next line</button>') +
+      '<button class="btn btn-retry" data-act="no">That line was hard</button>' +
+      '</div>';
+  }
+
+  /* ---- fluency ------------------------------------------------------- */
+  function rFluency(p, act, s) {
+    var running = !!s.flStart;
+    return '<span class="task-label">Fast reading</span>' +
+      '<div class="stage"><div class="fluency-grid">' + act.words.map(function (w) {
+        return '<span>' + esc(w) + '</span>';
+      }).join('') + '</div></div>' +
+      '<div class="card wrap-narrow">' +
+      adult(q('Read these as fast as you can. Ready? Go.')) +
+      child('Reads down the list.') +
+      (running
+        ? '<p class="timer" id="fl-timer" style="margin-top:12px">0.0s</p>'
+        : tip('Why speed matters', '<p>A child who still sounds out every word has no attention left over ' +
+          'to follow a story. The goal by the end of second grade is about <b>90 words a minute</b> read ' +
+          'correctly. This drill, once a week, is how you get there — and it is the part children ' +
+          'enjoy most, because they can feel themselves getting faster.</p>')) +
+      '</div>' +
+      '<div class="actions">' +
+      (running
+        ? '<button class="btn btn-good btn-big" data-act="flstop">Done</button>'
+        : '<button class="btn btn-primary btn-big" data-act="flstart">Start the clock</button>' +
+          '<button class="btn btn-plain" data-act="yes">Skip this today</button>') +
+      '</div>';
+  }
+
+  /* ---- done ---------------------------------------------------------- */
+  function rDone(p, act, s) { return UI.renderDone(p, s); }
+
+  UI.renderDone = function (p, s) {
+    var right = s.right || 0, wrong = s.wrong || 0;
+    var total = right + wrong;
+    var score = total ? right / total : 1;
+    var stars = score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1;
+    var L = lv.get(p.level), world = art.world(L.world);
+    var levelled = s.levelledUp;
+    var newSticker = s.newSticker;
+
+    return '<div class="wrap-narrow screen" style="gap:22px">' +
+      '<div class="reward">' +
+      '<div class="stars">' + [0, 1, 2].map(function (i) {
+        return '<span class="' + (i < stars ? 'pop' : '') + '">' + art.star(i < stars) + '</span>';
+      }).join('') + '</div>' +
+      '<h1 style="font-size:var(--step-3)">' +
+      (levelled ? 'You finished ' + esc(lv.get(Math.max(1, p.level - 1)).title) + '!' : 'Lesson done') +
+      '</h1>' +
+      (newSticker
+        ? '<div class="sticker-box">' + art.animal(newSticker) + '</div>' +
+          '<p><b>' + esc(art.world(L.world).label) + '</b> — a new friend for the shelf.</p>'
+        : '<div class="sticker-box">' + art.animal(world.animal) + '</div>') +
+      '<p class="note">' + right + ' right out of ' + total + ' &middot; Level ' + p.level +
+      ' &middot; ' + p.lessonNo + ' lesson' + (p.lessonNo === 1 ? '' : 's') + ' done</p>' +
+      (p.stickers.length ? '<div class="sticker-shelf">' + art.animals.map(function (a) {
+        return '<span class="' + (p.stickers.indexOf(a) === -1 ? 'locked' : '') + '">' + art.animal(a) + '</span>';
+      }).join('') + '</div>' : '') +
+      '<div class="row">' +
+      '<button class="btn btn-primary btn-big" data-act="go" data-to="home">Finish</button>' +
+      '<button class="btn" data-act="go" data-to="map">See the map</button>' +
+      '</div>' +
+      '<p class="note" style="max-width:40ch">Stop here even if she wants more. Finishing while she ' +
+      'still wants another go is what makes her ask for it tomorrow.</p>' +
+      '</div></div>';
+  };
+
+  /* =================================================================== */
+  /* MAP                                                                 */
+  /* =================================================================== */
+  UI.map = function () {
+    var p = store.active(), pr = eng.progress(p);
+    var byLevel = {};
+    lv.milestones.forEach(function (m) { byLevel[m.level] = m; });
+
+    return '<div class="wrap screen" style="gap:18px">' +
+      '<div class="brand"><h1 style="font-size:var(--step-3)">The valley</h1>' +
+      '<p class="tagline">' + esc(p.name) + ' is on Level ' + p.level + ' of 15</p></div>' +
+
+      '<div class="card" style="text-align:left;display:grid;gap:12px">' +
+      '<div class="milestone">' + art.star(true) +
+      '<span><b>Next: ' + esc(pr.nextMilestone.label) + '</b>' +
+      '<span>' + esc(pr.nextMilestone.detail) + '</span></span></div>' +
+      '<p class="note">At one lesson a day, children usually reach this between lesson ' +
+      pr.nextMilestone.sessions[0] + ' and ' + pr.nextMilestone.sessions[1] +
+      '. ' + esc(p.name) + ' has done ' + p.lessonNo + '.</p>' +
+      '</div>' +
+
+      '<div class="card map">' + lv.all.map(function (L) {
+        var cls = L.n < p.level ? 'done' : (L.n === p.level ? 'now' : 'locked');
+        var m = byLevel[L.n];
+        return '<div class="stop ' + cls + '">' +
+          '<div class="stop-node">' + (L.n < p.level ? '&#10003;' : L.n) + '</div>' +
+          '<div class="stop-body"><h3>' + esc(L.title) + '</h3>' +
+          '<p>' + esc(L.goal) + '</p>' +
+          (m ? '<p style="color:var(--star);font-weight:800;margin-top:4px">&#9733; ' + esc(m.label) + '</p>' : '') +
+          '</div></div>';
+      }).join('') + '</div>' +
+
+      '<div class="card" style="text-align:left;display:grid;gap:10px">' +
+      '<h2 style="font-size:var(--step-1)">Where the time goes</h2>' +
+      '<p class="note">Levels 1 and 2 are the slow ones — blending is the hardest thing she will ever ' +
+      'do in reading, and everything after it is easier. Level 5 (four sounds in a row) is the other ' +
+      'place children stall. If a level takes three weeks, that is normal and it is not a problem.</p>' +
+      '</div>' +
+      '<button class="btn" data-act="go" data-to="home">Back</button>' +
+      '</div>';
+  };
+
+  /* =================================================================== */
+  /* SOUND GUIDE                                                         */
+  /* =================================================================== */
+  UI.sounds = function () {
+    var p = store.active();
+    var sel = UI.state.sound;
+    var g = sel ? ph.get(sel) : null;
+
+    var detail = '';
+    if (g) {
+      var has = RC.audio.hasSound(g.id);
+      detail = '<div class="card wrap-narrow" style="text-align:left;display:grid;gap:12px">' +
+        '<div style="display:flex;align-items:center;gap:18px">' +
+        '<span class="glyph" style="font-size:var(--step-4);padding:0;border:0">' + esc(g.display) + '</span>' +
+        '<div><b style="font-size:var(--step-2);color:var(--voice-child);font-family:var(--child-font)">' +
+        esc(g.say) + '</b>' +
+        '<p class="note">' + (g.continuous ? 'You can hold this one' : 'A stop sound — say it once, quickly') +
+        ' &middot; Level ' + g.level + '</p></div></div>' +
+        tip('How to say it', '<p>' + g.how + '</p>') +
+        tip('Watch out', '<p>' + g.watch + '</p>') +
+        '<p class="note">You hear it in: ' + esc(g.examples) + '</p>' +
+        '<div class="row" style="justify-content:flex-start">' +
+        (has ? '<button class="btn" data-act="playsound" data-id="' + g.id + '">Play</button>' : '') +
+        (RC.audio.canRecord
+          ? '<button class="btn btn-primary" data-act="rec" data-id="' + g.id + '">' +
+            (has ? 'Record again' : 'Record this sound') + '</button>'
+          : '') +
+        (has ? '<button class="btn btn-plain" data-act="delsound" data-id="' + g.id + '">Delete</button>' : '') +
+        '<button class="btn btn-plain" data-act="closesound">Close</button>' +
+        '</div></div>';
+    }
+
+    var groups = '';
+    for (var n = 1; n <= 15; n++) {
+      var gs = ph.forLevel(n);
+      if (!gs.length) continue;
+      var L = lv.get(n);
+      groups += '<div style="display:grid;gap:10px;text-align:left">' +
+        '<span class="eyebrow">Level ' + n + ' &middot; ' + esc(L.title) + '</span>' +
+        '<div class="sound-grid">' + gs.map(function (x) {
+          var known = eng.seen(p, 's:' + x.id);
+          return '<button class="sound-tile' + (RC.audio.hasSound(x.id) ? ' has-audio' : '') +
+            (known ? '' : ' not-yet') + '" data-act="opensound" data-id="' + x.id + '">' +
+            '<span class="g">' + esc(x.display) + '</span>' +
+            '<span class="s">' + esc(x.say) + '</span>' +
+            '<span class="lvl">' + (known ? 'taught' : 'later') + '</span></button>';
+        }).join('') + '</div></div>';
+    }
+
+    return '<div class="wrap screen" style="gap:18px">' +
+      '<div class="brand"><h1 style="font-size:var(--step-3)">Sound guide</h1>' +
+      '<p class="tagline">Every sound, how to say it, and the mistake to avoid</p></div>' +
+      detail +
+      '<div class="card" style="text-align:left">' +
+      (RC.audio.canRecord
+        ? '<p>Tap any sound to see how to say it, and record it in your own voice. Recordings are stored ' +
+          'on this device only. <b>Pure sounds matter:</b> say ' + q('mmm') + ', never ' + q('muh') + '.</p>'
+        : '<p>Tap any sound to see how to say it and what to avoid. ' +
+          '<b>Recording is not available on this shared link</b> — browsers block microphone access in an ' +
+          'embedded page. Open the app from its own address (or a copy of the files) if you want to record ' +
+          'your voice. You are saying the sounds out loud either way, so nothing is lost from the lesson.</p>') +
+      '</div>' +
+      '<div style="display:grid;gap:22px;width:100%">' + groups + '</div>' +
+      '<button class="btn" data-act="go" data-to="home">Back</button>' +
+      '</div>';
+  };
+
+  /* =================================================================== */
+  /* SETTINGS                                                            */
+  /* =================================================================== */
+  UI.settings = function () {
+    var p = store.active(), prefs = store.prefs();
+    var mins = [8, 12, 18];
+    return '<div class="wrap-narrow screen" style="gap:18px">' +
+      '<div class="brand"><h1 style="font-size:var(--step-3)">Settings</h1></div>' +
+
+      '<div class="card" style="display:grid;gap:18px;text-align:left">' +
+      '<h2 style="font-size:var(--step-1)">' + esc(p.name) + '</h2>' +
+      '<div class="field"><label for="rename">Name</label>' +
+      '<input id="rename" value="' + esc(p.name) + '" maxlength="24" data-act="rename"></div>' +
+      '<div class="field"><label>Animal</label><div class="seg">' + art.animals.map(function (a) {
+        return '<button type="button" data-act="avatar" data-animal="' + a + '" aria-pressed="' +
+          (p.avatar === a) + '" style="padding:8px;min-width:68px">' +
+          '<span style="display:block;width:46px;height:46px">' + art.animal(a) + '</span></button>';
+      }).join('') + '</div></div>' +
+      '<div class="field"><label>Lesson length</label><div class="seg">' + mins.map(function (m) {
+        return '<button type="button" data-act="minutes" data-m="' + m + '" aria-pressed="' +
+          (prefs.minutes === m) + '">' + m + ' min</button>';
+      }).join('') + '</div></div>' +
+      '</div>' +
+
+      '<div class="card" style="display:grid;gap:18px;text-align:left">' +
+      '<h2 style="font-size:var(--step-1)">How it looks</h2>' +
+      '<div class="field"><label>Letter shapes</label><div class="seg">' +
+      '<button type="button" data-act="font" data-f="andika" aria-pressed="' + (prefs.font === 'andika') + '">' +
+      '<span style="font-family:\'Andika\',sans-serif">a g</span> &nbsp;Clearest</button>' +
+      '<button type="button" data-act="font" data-f="quicksand" aria-pressed="' + (prefs.font === 'quicksand') + '">' +
+      '<span style="font-family:\'Quicksand\',sans-serif">a g</span> &nbsp;Matches handwriting</button>' +
+      '</div>' +
+      '<p class="note">Andika is built for literacy learners: its l, I and 1 cannot be confused and b/d ' +
+      'are clearly different. Quicksand uses the single-storey <b>a</b> and <b>g</b> that most ' +
+      'handwriting programmes teach. Pick whichever matches what she writes.</p></div>' +
+      '<div class="field"><label>Evening</label><div class="seg">' +
+      '<button type="button" data-act="evening" data-v="off" aria-pressed="' + (prefs.evening !== 'on') + '">Daylight</button>' +
+      '<button type="button" data-act="evening" data-v="on" aria-pressed="' + (prefs.evening === 'on') + '">Dimmed</button>' +
+      '</div></div>' +
+      '</div>' +
+
+      '<div class="card" style="display:grid;gap:14px;text-align:left">' +
+      '<h2 style="font-size:var(--step-1)">Move progress to another device</h2>' +
+      '<p class="note">Progress lives in this browser only. Export it to a file, open the app on the ' +
+      'other iPad, and import it there. Recorded sounds stay on the device they were made on.</p>' +
+      '<div class="row" style="justify-content:flex-start">' +
+      '<button class="btn" data-act="export">Export progress</button>' +
+      '<button class="btn" data-act="copy">Copy to clipboard</button>' +
+      '<label class="btn" style="cursor:pointer">Import a file' +
+      '<input type="file" accept="application/json,.json" data-act="import" style="display:none"></label>' +
+      '<button class="btn btn-plain" data-act="pasteopen">Paste a backup</button>' +
+      '</div>' +
+      '<p class="note" id="io-msg" aria-live="polite"></p>' +
+      '</div>' +
+
+      '<div class="card" style="display:grid;gap:12px;text-align:left">' +
+      '<h2 style="font-size:var(--step-1)">The method, in one minute</h2>' +
+      '<p class="note">Sounds, never letter names. Pure sounds with no ' + q('uh') + ' on the end. ' +
+      'Continuous sounds (m, s, f, a) first, because they can be held while blending; stop sounds ' +
+      '(t, p, b) later. Look-alike letters kept far apart — <b>d</b> is the seventh sound and ' +
+      '<b>b</b> the fifteenth, on purpose. Blending taught as its own skill before any word reading. ' +
+      'Nothing new while three things are still shaky. Every sound comes back after a gap, and ' +
+      'anything she misses comes back sooner.</p>' +
+      '<p class="note">The sequence follows Carnine’s Direct Instruction order for the letters, ' +
+      'and the standard structured-literacy progression after that. The correction script — model, ' +
+      'together, your turn — is Engelmann’s.</p>' +
+      '</div>' +
+
+      '<div class="card" style="display:grid;gap:12px;text-align:left">' +
+      '<button class="btn btn-retry" data-act="delete">Delete ' + esc(p.name) + '’s progress</button>' +
+      '</div>' +
+      '<button class="btn" data-act="go" data-to="home">Back</button>' +
+      '</div>';
+  };
+
+  UI.esc = esc;
+  UI.wordHTML = wordHTML;
+  UI.sentenceHTML = sentenceHTML;
+  RC.ui = UI;
+})(window.RC = window.RC || {});
