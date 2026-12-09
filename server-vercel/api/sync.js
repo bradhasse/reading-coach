@@ -20,8 +20,10 @@ const MAX_BODY = 512 * 1024;
 let client = null;
 function db() {
   if (client) return client;
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_KEY;
+  /* Trimmed: a key pasted from a dashboard often brings a newline with
+     it, and the failure that causes is deeply unobvious. */
+  const url = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  const key = (process.env.SUPABASE_SERVICE_KEY || "").trim();
   if (!url || !key) return null;
   client = createClient(url, key, { auth: { persistSession: false } });
   return client;
@@ -83,7 +85,18 @@ export default async function handler(req, res) {
     }
   } catch (err) {
     /* Every failure is "no sync this time". The app carries on from local
-       storage, so a bad day here never costs a lesson. */
+       storage, so a bad day here never costs a lesson.
+
+       The client is told nothing but "server", because error text is a
+       fine way to leak a schema. The Vercel log gets the detail — without
+       it, a misconfigured setup is undiagnosable, which I learnt the
+       tedious way. */
+    console.error("sync failed:", {
+      code: err && err.code,
+      message: err && err.message,
+      hint: err && err.hint,
+      details: err && err.details
+    });
     return res.status(500).json({ error: "server" });
   }
 
