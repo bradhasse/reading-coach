@@ -22,7 +22,7 @@
 
   /* ================================================================== */
   L({
-    n: 1, title: 'First Sounds', world: 'meadow',
+    n: 1, title: 'First Sounds',
     goal: 'Eight sounds, and the one skill everything rests on: blending.',
     teach: 'This level is 90% blending. Knowing the sounds is easy; pushing them together without stopping is the whole ballgame. Expect to spend two to four weeks here, and do not move on until she can blend a new three-sound word she has never seen.',
     concepts: [{
@@ -37,7 +37,7 @@
 
   /* ================================================================== */
   L({
-    n: 2, title: 'All the Letters', world: 'meadow',
+    n: 2, title: 'All the Letters',
     goal: 'Every single letter, and her first real sentences.',
     teach: 'Twenty-six sounds is a lot, but blending is already in place, so this level moves faster than Level 1. Keep the daily session at 10–15 minutes even when it is going well — stopping while she still wants more is what makes her come back tomorrow.',
     tricky: ['a', 'I', 'the', 'is'],
@@ -68,7 +68,7 @@
 
   /* ================================================================== */
   L({
-    n: 3, title: 'Double Letters', world: 'woodland',
+    n: 3, title: 'Double Letters',
     goal: 'ff, ll, ss, zz — and the day s decides to say "zzz".',
     teach: 'Nothing new to say out loud here, so this level is a breather. Use it to get her reading <b>fluently</b>: go back through Level 2 words until she reads them without sounding out. Speed matters — a child who sounds out every word has no attention left for meaning.',
     tricky: ['his', 'has', 'as'],
@@ -98,7 +98,7 @@
 
   /* ================================================================== */
   L({
-    n: 4, title: 'Two Letters, One Sound', world: 'woodland',
+    n: 4, title: 'Two Letters, One Sound',
     goal: 'sh, ch, th, wh, ck, ng — and the first properly useful sentences.',
     teach: 'Digraphs are the first time two letters team up, and children take to it quickly if you are consistent: always point at <b>both</b> letters at once and never let her sound them separately. This level unlocks <b>the</b>, <b>this</b>, <b>that</b>, <b>with</b> — suddenly real sentences are possible.',
     tricky: ['to', 'was', 'of', 'said', 'do', 'my', 'wash'],
@@ -128,7 +128,7 @@
 
   /* ================================================================== */
   L({
-    n: 5, title: 'Sounds in a Row', world: 'river',
+    n: 5, title: 'Sounds in a Row',
     goal: 'No new sounds — four and five sounds in one word. stop, frog, mask, stump.',
     teach: 'No new letters this whole level. The difficulty is purely memory: she has to hold four sounds in her head while she blends them. This is where children look like they have gone backwards. They have not — the task got harder. Slow the slider down, do fewer words, stay warm.',
     concepts: [{
@@ -159,7 +159,7 @@
 
   /* ================================================================== */
   L({
-    n: 6, title: 'The Sneaky e', world: 'river',
+    n: 6, title: 'The Sneaky e',
     goal: 'Silent e, and five long vowels. cake, kite, home, cute.',
     teach: 'The first big "aha" of English. One script, used every single time: point at the e, say "this e is silent — and it reaches back and makes the a say its <b>name</b>." Then read the word without the e (<b>cap</b>), add the e, read it again (<b>cape</b>). Do that pair trick with ten words and she will own it.',
     tricky: ['go', 'no', 'so', 'he', 'me', 'we', 'be', 'she', 'have', 'come', 'some', 'one', 'give', 'live', 'gone'],
@@ -199,7 +199,7 @@
 
   /* ================================================================== */
   L({
-    n: 7, title: 'Longer Words', world: 'forest',
+    n: 7, title: 'Longer Words',
     goal: '-ed, -ing, -es, and words with two parts. rabbit, sunset, jumping.',
     teach: 'Two new tools, and they work together. First: a word ending is a <b>chunk</b>, never letters — cover it with your thumb, read the base word, then uncover it. Second: a long word is two short words — put your thumb between <b>rab</b> and <b>bit</b>. Children who learn to chunk stop being afraid of long words, and that fear is what stalls most readers.',
     tricky: ['they', 'are', 'you', 'your', 'what', 'want', 'who', 'there', 'does', 'from', 'were', 'something'],
@@ -251,7 +251,7 @@
 
   /* ================================================================== */
   L({
-    n: 8, title: 'Word Endings', world: 'forest',
+    n: 8, title: 'Word Endings',
     goal: 'tch, dge, -le, y saying "eye" and "ee", and cold / find / most.',
     teach: 'A clean-up level. The patterns here are all about the <b>ends</b> of words, plus the small family where a vowel says its name with no silent e to explain it (<b>cold</b>, <b>find</b>, <b>most</b>). Teach that family as a group of five rimes and let her collect them like stickers.',
     tricky: ['because', 'could', 'would', 'should', 'other', 'mother', 'father', 'brother', 'here', 'both'],
@@ -291,7 +291,7 @@
 
   /* ================================================================== */
   L({
-    n: 9, title: 'Bossy r', world: 'mountain',
+    n: 9, title: 'Bossy r',
     goal: 'ar, or, er, ir, ur. car, fork, her, bird, turn.',
     teach: 'When r follows a vowel it takes over, and the vowel gives up its own sound. Say that out loud: "the r is bossy." The gift of this level is that <b>er</b>, <b>ir</b> and <b>ur</b> all say the same thing — tell her so plainly, it is three spellings for one sound and she only has to learn one.',
     tricky: ['their', 'where', 'people', 'water', 'very', 'many', 'any', 'every', 'work', 'warm', 'walk'],
@@ -333,7 +333,7 @@
 
   /* ================================================================== */
   L({
-    n: 10, title: 'Vowel Teams', world: 'mountain',
+    n: 10, title: 'Vowel Teams',
     goal: 'ee, ea, ai, ay, oa, ow, igh. see, team, rain, play, boat, snow, night.',
     teach: 'Two vowels walking together. The old rhyme ("when two vowels go walking, the first one does the talking") is right about half the time, which makes it a bad rule and a useful hint. Better: teach each team as its own chunk, and teach her to <b>flex</b> — try one sound, and if the word is not a word she knows, try the other.',
     tricky: ['been', 'again', 'eye', 'great', 'break', 'head', 'bread', 'ready', 'air', 'own', 'hear', 'today'],
@@ -383,7 +383,7 @@
 
   /* ================================================================== */
   L({
-    n: 11, title: 'The oo Family', world: 'coast',
+    n: 11, title: 'The oo Family',
     goal: 'oo (moon and book), ew, ue, ui, au, aw, augh.',
     teach: 'Six spellings, two sounds, and one of them has a twin. Lean hard on flexing here: <b>oo</b> is the first spelling she meets that genuinely has two jobs, and the strategy "try one, then the other, keep the one that is a word" will carry her through the rest of English.',
     tricky: ['two', 'four', 'once', 'only', 'put', 'push', 'full', 'pull', 'shoes'],
@@ -425,7 +425,7 @@
 
   /* ================================================================== */
   L({
-    n: 12, title: 'Noisy Vowels', world: 'coast',
+    n: 12, title: 'Noisy Vowels',
     goal: 'oi, oy, ou, ow. coin, boy, cloud, cow.',
     teach: 'These two are the sounds you make when you drop something (<b>ow!</b>) and when you are pleased (<b>oy!</b>). Act them out — they are the easiest sounds in English to remember because they are the sounds people actually make. Then put <b>snow</b> and <b>cow</b> side by side and flex between them.',
     tricky: ['about', 'our', 'young', 'enough', 'country', 'touch'],
@@ -471,7 +471,7 @@
 
   /* ================================================================== */
   L({
-    n: 13, title: 'Sleeping Letters', world: 'night',
+    n: 13, title: 'Sleeping Letters',
     goal: 'kn, wr, mb, gn, ph — and the day c and g go soft.',
     teach: 'Two different ideas. The silent letters are simple: tell her the letter is asleep and move on, there is no rule worth learning. Soft c and g are better: "c before e, i or y says sss" is nearly always true, and it is her first taste of a <b>rule</b> that pays off.',
     tricky: ['friend', 'door', 'floor', 'answer', 'island'],
@@ -515,7 +515,7 @@
 
   /* ================================================================== */
   L({
-    n: 14, title: 'Word Builders', world: 'night',
+    n: 14, title: 'Word Builders',
     goal: 'un-, re-, dis-, mis-, -er, -est, -ly, -ful — and how to break a long word.',
     teach: 'Now the long words fall over. The strategy is always the same and she should be able to say it herself: <b>take off the front, take off the end, read what is left, put it back together.</b> Do it out loud with your thumbs over each piece. A child who owns this can read words she has never met, which is the whole point.',
     tricky: ['laugh', 'busy', 'half', 'minute', 'build'],
@@ -566,7 +566,7 @@
 
   /* ================================================================== */
   L({
-    n: 15, title: 'The Last Chunks', world: 'night',
+    n: 15, title: 'The Last Chunks',
     goal: '-tion, -sion, -ture, eigh, ei, ough. The words that look impossible.',
     teach: 'The finish line. These are shapes, not rules — teach them as whole chunks and say so: "English is being silly here, so we just learn the picture." Then the only thing left is mileage: real books, every day, out loud, for the rest of her childhood.',
     tricky: ['ocean', 'special', 'thought', 'also', 'sure'],
