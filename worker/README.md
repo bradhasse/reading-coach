@@ -31,19 +31,46 @@ Paste the printed `https://…workers.dev` address into the app's
 
 ## Option B — Vercel + Supabase
 
-Use this if you already have both, as the Passing Notes scheduler does.
-It is the same pattern: a serverless function holding the service key,
-never the browser.
+Use this if you already have both. Same pattern as any other Vercel +
+Supabase app: a serverless function holds the service key, the browser
+never sees it. No command line needed — all of it is in the two
+dashboards.
 
-1. Run [`../server-vercel/schema.sql`](../server-vercel/schema.sql) in the
-   Supabase SQL editor. The table is prefixed `reading_coach_` so it cannot
-   collide with anything already in the project.
-2. Copy [`../server-vercel/api/sync.js`](../server-vercel/api/sync.js) into
-   your Vercel project's `api/` folder.
-3. Set `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` in the Vercel project's
-   environment variables, then deploy.
-4. The server address is `https://your-app.vercel.app/api/sync` — the app
-   recognises that shape and calls it correctly.
+**1. Make the table.** In the Supabase dashboard pick your project, open
+**SQL Editor → New query**, paste all of
+[`../server-vercel/schema.sql`](../server-vercel/schema.sql), and run it.
+The table is prefixed `reading_coach_` so it cannot collide with anything
+already in that project, and it is safe to run twice.
+
+**2. Make the Vercel project.** In Vercel, **Add New → Project**, import
+this repository, and before deploying open **Root Directory** and set it to
+`server-vercel`. That is the one setting that matters — it tells Vercel to
+deploy this folder rather than the whole app, which belongs on GitHub Pages.
+Framework preset: Other.
+
+**3. Give it the two keys.** Still on that screen, under **Environment
+Variables**, add `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`. Both are in the
+Supabase dashboard under **Settings → API** — the service key is the
+`service_role` one, not `anon`. It bypasses row-level security, so it lives
+here and goes nowhere near the app. Then **Deploy**.
+
+**4. Point the app at it.** The address is
+`https://whatever-you-called-it.vercel.app/api/sync`. Paste that into
+**Settings → Sync between iPads → Server address**, tap **Make a code**,
+and tap **Sync now**.
+
+Pushing to the repository redeploys it. Nothing in `server-vercel/` changes
+when the app does, so in practice it deploys once and is then left alone.
+
+### Checking the function before you trust it
+
+```bash
+cd server-vercel && npm install && npm test
+```
+
+Fifteen checks against a stand-in database — both routes, all three shapes
+Vercel might hand the body over in, bad ids, empty and oversized bodies. It
+touches no real database and needs no keys.
 
 **About the pausing, which matters less than it sounds.** Supabase pauses a
 free project after a week with too little *database* activity, and a paused
