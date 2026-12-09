@@ -20,7 +20,8 @@
   var warned = false;
 
   function blank() {
-    return { profiles: [], activeId: null, prefs: { font: 'andika', evening: 'off', minutes: 12, lastBackup: 0 } };
+    return { profiles: [], activeId: null, prefs: { font: 'andika', evening: 'off', minutes: 12, lastBackup: 0,
+      celebrate: 'on', sfx: 'on' } };
   }
 
   function read() {

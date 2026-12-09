@@ -79,6 +79,11 @@ inside an embedded preview link.)
 Add as many readers as you like on the home screen. Each one keeps their own progress,
 their own stickers, and their own place in the sequence.
 
+Finishing a lesson is the one moment anything moves: a creature runs across, a few
+leaves fall, three rising notes. The teaching screens never move, which is deliberate —
+[docs/method.md](docs/method.md) sets out the research both halves of that rule come
+from. Both can be turned off in Settings.
+
 ---
 
 ## Where progress lives (read this bit)
@@ -100,6 +105,11 @@ is added. Recorded sounds stay on the device they were made on.
 
 Adding the app to the home screen also helps: iOS treats an installed app's storage
 more carefully than a tab you visited once.
+
+**Keep what it holds boring.** A first name, a level number, a list of which letters are
+solid. That is all it should ever hold — no surname, no school, no birthday, no photo.
+Real sync to a server is designed but not built; the plan, and the privacy rules that
+come with it, are in [docs/sync.md](docs/sync.md).
 
 Levels are never locked. **The map → tap any of the fifteen numbers** to read what
 that level teaches, and start there if you want to — to show your child what is

@@ -99,6 +99,19 @@
   /* things that need the DOM measured ---------------------------------- */
   function afterRender() {
     placeTie();
+    /* The one place anything is allowed to move. Fired from here rather than
+       from the renderer so that re-rendering the same reward screen (coming
+       back from the map, say) does not set it off again. */
+    var p = store.active(), s = p && p.session;
+    if (screen === 'lesson' && s && s.finished && !s.cheered && view.querySelector('.reward')) {
+      s.cheered = true;
+      store.save();
+      RC.fx.celebrate(RC.worlds.get(p.world), {
+        levelled: !!s.levelledUp, sticker: s.newSticker || null
+      });
+    } else if (screen !== 'lesson') {
+      RC.fx.clear();
+    }
     if (view.querySelector('#fl-timer')) startFlTicker(); else stopFlTicker();
   }
 
@@ -457,6 +470,15 @@
         store.setPref('font', t.getAttribute('data-f')); render(); break;
       case 'evening':
         store.setPref('evening', t.getAttribute('data-v')); render(); break;
+      case 'celebrate':
+        store.setPref('celebrate', t.getAttribute('data-v')); render(); break;
+      case 'sfx': {
+        var sv = t.getAttribute('data-v');
+        store.setPref('sfx', sv);
+        render();
+        if (sv === 'on') RC.fx.chime(false);   // so you hear what you just picked
+        break;
+      }
 
       case 'export': exportFile(); store.markBackedUp(); break;
       case 'copy': copyProgress(); store.markBackedUp(); break;
@@ -471,6 +493,14 @@
         UI.state.mapLevel = parseInt(t.getAttribute('data-level'), 10) || 1;
         render();
         break;
+      case 'leveldone': {
+        var lvlN = parseInt(t.getAttribute('data-level'), 10) || 1;
+        var pk = store.active();
+        if (pk) { eng.setLevelDone(pk, lvlN, !!t.checked); store.save(); }
+        UI.state.mapLevel = lvlN;
+        render();
+        break;
+      }
       case 'jump': {
         var to = parseInt(t.getAttribute('data-level'), 10) || 1;
         var pj = store.active();

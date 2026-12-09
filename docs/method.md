@@ -189,7 +189,34 @@ So the app is split into two zones:
   to collect, a path that fills in as they go.
 
 The reward comes at the end of the lesson, not during it, so it never competes with the
-letters for their attention.
+letters for their attention. When a lesson finishes, one of that world's creatures runs
+across the bottom of the screen, a few leaves fall, and three rising notes play. Then it
+stops.
+
+That line — motion at the end, never during — is where the evidence actually falls, and
+it is worth being precise about, because "make it more fun" and "help them learn" point
+in different directions here.
+
+- Mayer's **coherence principle** finds that extraneous words, pictures and sounds added
+  to instruction *reduce* learning, and that the effect is largest for learners with the
+  least prior knowledge. A three-year-old meeting their first letter is the most
+  vulnerable case there is. So the teaching screen stays still.
+- Takacs, Swart and Bus (2015) — a meta-analysis of 43 studies and 2,147 children — found
+  that multimedia which *depicts the content* helped (g+ = .17 for comprehension, .20 for
+  vocabulary), while interactive hotspots and games did not help at all, and were
+  actively harmful for the children with the least support at home. So animation is
+  allowed when it shows something that genuinely happened, and never as ornament.
+- The **overjustification effect**: expected, completion-contingent rewards are the ones
+  that erode the motivation they are meant to build; unexpected, process-focused ones
+  largely do not. So nothing is promised in advance. No streaks, no countdown to a prize,
+  no "two more and you get a badge".
+- **Process praise** — naming what was done rather than what the child is — predicts
+  persistence better than person praise. So the reward screen says *"Today they met a new
+  sound, sounded out five words and read one more on sight"* rather than "clever girl".
+  It is a description, not a prize, which is also why it cannot backfire.
+
+Both the motion and the sound can be switched off in Settings, and both defer to the
+system's reduce-motion setting without being asked.
 
 Supporting choices: Andika, SIL's literacy typeface, drawn so `b/d/p/q` cannot be
 confused and lowercase `l` cannot be mistaken for `I` or `1`. Tap targets of at least

@@ -144,7 +144,10 @@
     return '<form class="card" data-act="addkid" style="display:grid;gap:16px;text-align:left">' +
       '<h2 style="font-size:var(--step-2)">Who is reading?</h2>' +
       '<div class="field"><label for="kid-name">First name</label>' +
-      '<input id="kid-name" name="name" maxlength="24" required autocomplete="off"></div>' +
+      '<input id="kid-name" name="name" maxlength="24" required autocomplete="off">' +
+      '<p class="note">A first name or a nickname is all this needs \u2014 it is only used ' +
+      'to label the lesson script. Please do not add a surname, a school or a birthday. ' +
+      'The less this app knows, the less there is to lose.</p></div>' +
       '<div class="field"><label>Pick an animal</label>' +
       '<div class="seg" role="radiogroup">' + art.animals.map(function (a, i) {
         return '<button type="button" class="seg-animal" data-animal="' + a + '" aria-pressed="' +
@@ -435,6 +438,29 @@
   /* This screen is the only one with three things to offer at once, and at
      620px the row of buttons came two pixels short of fitting. It gets the
      wider column; everything inside it has its own measure anyway. */
+  /* What they actually did, in their own terms.
+   *
+   * Process praise \u2014 naming the thing that was done \u2014 predicts persistence
+   * better than praising the child does ("you sounded out six words" beats
+   * "clever girl"), and it is the half of a reward screen that cannot
+   * backfire: it is a description, not a prize. */
+  function didWhat(s) {
+    var n = { 'sound-new': 0, blend: 0, word: 0, sentence: 0, story: 0, tricky: 0 };
+    (s.acts || []).forEach(function (a, i) {
+      if (i < s.i && n[a.type] !== undefined) n[a.type]++;
+    });
+    var bits = [];
+    if (n['sound-new']) bits.push('met ' + (n['sound-new'] === 1 ? 'a new sound' : n['sound-new'] + ' new sounds'));
+    if (n.blend) bits.push('sounded out ' + n.blend + ' word' + (n.blend === 1 ? '' : 's'));
+    if (n.word) bits.push('read ' + n.word + ' more on sight');
+    if (n.tricky) bits.push('learned a tricky word');
+    if (n.sentence) bits.push('read ' + n.sentence + ' sentence' + (n.sentence === 1 ? '' : 's'));
+    if (n.story) bits.push('read a whole story');
+    if (!bits.length) return 'Good work today.';
+    var last = bits.pop();
+    return 'Today they ' + (bits.length ? bits.join(', ') + ' and ' + last : last) + '.';
+  }
+
   UI.renderDone = function (p, s) {
     var right = s.right || 0, wrong = s.wrong || 0;
     var total = right + wrong;
@@ -457,6 +483,7 @@
           '<p>A new friend for the shelf, from <b>' + esc(w.name) + '</b>.</p>'
         : '<div class="sticker-box">' +
           art.animal(w.creatures[(p.level - 1) % w.creatures.length]) + '</div>') +
+      '<p class="did">' + didWhat(s) + '</p>' +
       '<p class="note">' + right + ' right out of ' + total + ' &middot; Level ' + p.level +
       ' &middot; ' + p.lessonNo + ' lesson' + (p.lessonNo === 1 ? '' : 's') + ' done</p>' +
       (p.stickers.length ? '<div class="sticker-shelf">' + art.animals.map(function (a) {
@@ -513,7 +540,7 @@
     /* the plain-English 'why this level is here', written for the method
        screen; the level's own teach note is adult HTML and belongs there */
     var mw = (RC.method && RC.method.levels || []).filter(function (x) { return x.n === sel; })[0];
-    var state = sel < p.level ? 'done' : (sel === p.level ? 'now' : 'ahead');
+    var state = sel === p.level ? 'now' : (eng.levelDone(p, sel) ? 'done' : 'ahead');
 
     /* The map climbs and a list reads downwards, so the two disagree about
        which way is forward. A row of numbers left to right agrees with
@@ -521,12 +548,12 @@
        arguing with the picture beside it. */
     var strip = '<div class="levelstrip" role="tablist" aria-label="The fifteen levels">' +
       lv.all.map(function (x) {
-        var cls = x.n < p.level ? 'done' : (x.n === p.level ? 'now' : 'ahead');
+        var cls = x.n === p.level ? 'now' : (eng.levelDone(p, x.n) ? 'done' : 'ahead');
         return '<button class="lvchip ' + cls + (x.n === sel ? ' sel' : '') + '"' +
           ' role="tab" aria-selected="' + (x.n === sel) + '"' +
           ' data-act="pick-level" data-level="' + x.n + '"' +
           ' title="' + esc(x.title) + '">' +
-          (x.n < p.level ? '&#10003;' : x.n) +
+          (cls === 'done' ? '&#10003;' : x.n) +
           (byLevel[x.n] ? '<i class="lvstar">&#9733;</i>' : '') +
           '</button>';
       }).join('') + '</div>';
@@ -534,7 +561,20 @@
     var jump = sel === p.level
       ? '<p class="note lv-onnow">' + esc(p.name) + ' is here now.</p>'
       : '<button class="btn btn-good" data-act="jump" data-level="' + sel + '">' +
-        (sel < p.level ? 'Go back to level ' + sel : 'Start at level ' + sel) + '</button>';
+        (state === 'done' ? 'Go back to level ' + sel : 'Start at level ' + sel) + '</button>';
+
+    /* Nobody is marking this work, so the family gets to say what has
+       already been done. Ticking skips a level's teaching; unticking
+       forgets it so it is taught again from the beginning. */
+    var ticked = state === 'done';
+    var tick = '<label class="lvtick' + (ticked ? ' on' : '') + '">' +
+      '<input type="checkbox" data-act="leveldone" data-level="' + sel + '"' +
+      (ticked ? ' checked' : '') + '>' +
+      '<span><b>' + (ticked ? 'Already done' : 'We have already done this') + '</b>' +
+      '<span class="note">' + (ticked
+        ? 'Untick to teach level ' + sel + ' again from the start. What was learned here is forgotten, so the sounds come back as new.'
+        : 'Tick if ' + esc(p.name) + ' already knows this. Its sounds count as known and the lessons move on.') +
+      '</span></span></label>';
 
     return '<div class="wrap screen" style="gap:18px">' +
       '<div class="brand"><h1 style="font-size:var(--step-3)">' + esc(w.name) + '</h1>' +
@@ -573,7 +613,7 @@
       (m ? '<p class="lvdetail-star">&#9733; ' + esc(m.label) + '</p>' : '') +
       '<p class="note">' + esc(mw ? mw.why : '') + '</p>' +
       (mw && mw.adds ? '<p class="lvdetail-adds">' + esc(mw.adds) + '</p>' : '') +
-      jump +
+      jump + tick +
       '</div>' +
       '</div>' +
 
@@ -749,6 +789,22 @@
       '</div>' +
       '<p class="note">Dimmed is the same world after dark — for a lesson at bedtime, ' +
       'or a lamp-lit room.</p></div>' +
+
+      '<div class="field"><label>At the end of a lesson</label><div class="seg">' +
+      '<button type="button" data-act="celebrate" data-v="on" aria-pressed="' + (prefs.celebrate !== 'off') + '">Celebrate</button>' +
+      '<button type="button" data-act="celebrate" data-v="off" aria-pressed="' + (prefs.celebrate === 'off') + '">Still</button>' +
+      '</div>' +
+      '<p class="note">A creature runs across and the stars pop, once, when a lesson is ' +
+      'finished. Nothing moves while anything is being taught \u2014 that is deliberate. Extra ' +
+      'motion during instruction measurably reduces how much is learned, and most of all for ' +
+      'the children who know least to begin with.</p></div>' +
+
+      '<div class="field"><label>Sound</label><div class="seg">' +
+      '<button type="button" data-act="sfx" data-v="on" aria-pressed="' + (prefs.sfx !== 'off') + '">On</button>' +
+      '<button type="button" data-act="sfx" data-v="off" aria-pressed="' + (prefs.sfx === 'off') + '">Off</button>' +
+      '</div>' +
+      '<p class="note">Three rising notes at the end of a lesson, under half a second. There is ' +
+      'no other sound in the app: the voice a child needs to hear is yours.</p></div>' +
       '</div>' +
 
       '<div class="card" style="display:grid;gap:14px;text-align:left">' +
@@ -771,6 +827,11 @@
       'and no server &mdash; that is what makes this free and private, and it is the price. ' +
       'A cleared browser, a replaced iPad, or iOS reclaiming space after a few unused weeks ' +
       'will take it. Save a backup and that stops being true.</p>' +
+      '<p class="note"><b>Keep it boring on purpose.</b> This app holds a first name, a level '
+      + 'number and a list of which letters are solid. That is all it should ever hold. If a '
+      + 'future version offers to sync to a server, treat anything that leaves this iPad as '
+      + 'readable by a stranger: invent a sign-in, use a password you use nowhere else, and '
+      + 'still put nothing private in.</p>' +
       '<p class="note">The file goes wherever you keep files &mdash; put it in iCloud Drive and ' +
       'the other iPad can open it from there. Importing merges: the same child is updated, ' +
       'a new one is added. Recorded sounds stay on the device they were made on.</p>' +

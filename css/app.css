@@ -780,3 +780,86 @@ html:not([data-screen='home']):not([data-screen='lesson']) .app { padding-top: 4
   .levelstrip { grid-template-columns: repeat(8, 1fr); }
   [data-screen='lesson'] .lesson-top { padding-left: 136px; }
 }
+
+/* --- ticking a level off by hand ------------------------------------ */
+.lvtick {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  margin-top: 4px;
+  padding: 11px 13px;
+  border-radius: var(--r-sm);
+  border: 2px dashed var(--paper-edge);
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  cursor: pointer;
+  text-align: left;
+}
+.lvtick.on { border-style: solid; border-color: var(--good); }
+.lvtick input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--good); cursor: pointer; }
+.lvtick > span { display: grid; gap: 3px; }
+.lvtick b { font-size: var(--step--1); }
+.lvtick .note { margin: 0; }
+
+/* ===================================================================
+   The celebration. Read the header of js/fx.js before adding to this:
+   motion lives at the END of a lesson and nowhere else, on purpose.
+   =================================================================== */
+
+#fx {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* the creature crosses the way the map climbs: left to right */
+.fx-runner {
+  position: absolute;
+  bottom: 6vh;
+  left: 0;
+  width: 84px;
+  height: 84px;
+  animation: fx-cross 3.4s cubic-bezier(.35, 0, .65, 1) forwards;
+}
+.fx-hop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: fx-hop .42s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / .18));
+}
+@keyframes fx-cross {
+  from { transform: translateX(-20vw); }
+  to   { transform: translateX(108vw); }
+}
+@keyframes fx-hop {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-20px) rotate(3deg); }
+}
+
+.fx-mote {
+  position: absolute;
+  top: -20px;
+  color: var(--accent);
+  animation: fx-fall linear forwards;
+}
+@keyframes fx-fall {
+  from { transform: translateY(-10px) rotate(0deg); }
+  to   { transform: translateY(104vh) rotate(260deg); }
+}
+
+/* what they actually did, which is the praise that cannot backfire */
+.did {
+  font-weight: 700;
+  font-size: var(--step-0);
+  color: var(--ink);
+  max-width: 34ch;
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-runner, .fx-hop, .fx-mote { animation: none !important; display: none !important; }
+}

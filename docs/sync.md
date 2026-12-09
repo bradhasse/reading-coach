@@ -1,0 +1,178 @@
+# Cross-device sync: what it would take
+
+Written December 2026, after the question "can two iPads share a child's progress?"
+
+Today the answer is a backup file. This is the plan for making it automatic,
+costed and designed, so it can be built whenever it is wanted.
+
+---
+
+## Read this before anything else
+
+**Assume everything that goes to a server can be read by someone else.**
+
+The design below encrypts on the device and the server stores only ciphertext,
+which is real protection and worth having. But a design document is a promise,
+not a guarantee: it can have a bug, a free tier can be misconfigured, and a
+hosted database can be copied. So the rule that actually protects a child is
+the one that does not depend on any of that being right.
+
+**Put nothing in this app you would mind a stranger seeing.**
+
+- A **first name or a nickname** is all a profile needs. Not a surname, not a
+  school, not a birthday, not a photograph.
+- If sync ever asks for a sign-in, invent one. A made-up name plus a few
+  digits, and **a password you use nowhere else** — never an email password,
+  never a bank password, never anything reused. If it leaks, it should cost
+  you nothing but the two minutes it takes to pick another.
+- The family code in the design below exists partly to avoid this problem
+  altogether: it is generated for you, it is not reused anywhere, and there is
+  nothing to remember or recycle.
+
+The app holds a first name, a level number and a list of which letters are
+solid. There is no reason for it ever to hold more, and no feature is worth
+adding that changes that.
+
+---
+
+## The recommendation, in one line
+
+**A Cloudflare Worker in front of a D1 database, addressed by a family code,
+holding nothing but encrypted blobs.** Free at this scale with a lot of room,
+no account for parents, and nothing readable on the server.
+
+---
+
+## Why not the obvious ones
+
+| Option | Why not |
+|---|---|
+| **Supabase** | Free projects are **paused after one week of inactivity** and must be restored by hand from the dashboard. A family that skips a holiday fortnight comes back to broken sync. That alone rules it out for this. |
+| **Cloudflare KV** | Free tier allows **1,000 writes a day** across the whole account. Fine for one family, uncomfortable for a repo other people fork and share. |
+| **Firebase** | Works, but drags in a Google project, a larger SDK, and a config block of API keys in a repo meant to be read by parents. |
+| **Cloudflare D1** | **5 million rows read and 100,000 written a day, 5 GB.** No inactivity pause. A family writing once per lesson per child uses perhaps 10 writes a day. |
+
+D1's free limits are **account-wide**, not per database, and queries fail once
+a cap is hit rather than silently billing. At this scale that is not a risk;
+it is worth knowing before putting something busier on the same account.
+
+---
+
+## The design
+
+**No accounts.** The app generates a 12-character family code the first time
+sync is turned on. You type it into the other iPad once. That is the whole
+setup. Treat it like a password, because it is one.
+
+**The server never sees the code, or the data.**
+
+```
+rowId  = SHA-256(code)                    → what the server stores it under
+key    = PBKDF2(code, salt = rowId, 200k) → AES-GCM key, never leaves the device
+body   = AES-GCM(key, progress JSON)      → what the server receives
+```
+
+The Worker stores `rowId → (ciphertext, updatedAt)`. A copy of the whole
+database tells an attacker how many families exist and nothing else — no
+names, no ages, no progress. This matters more than usual: the payload has a
+child's first name in it.
+
+**Merging, not overwriting.** On sync the client pulls, merges per child by
+taking whichever copy has the higher `lessonNo`, then pushes the merged
+result — the same rule `importJSON` already uses. Two iPads used on the same
+day converge instead of clobbering each other.
+
+**Offline stays the default.** Sync is an extra: a push after each finished
+lesson and a pull on open. Every failure is silent and the app carries on
+from local storage, exactly as it does now.
+
+---
+
+## The Worker
+
+Two routes, no dependencies.
+
+```js
+// worker.js — deploy with: npx wrangler deploy
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET,PUT,OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type'
+};
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const id = url.pathname.slice(1);                 // the SHA-256 hex
+    if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    if (!/^[a-f0-9]{64}$/.test(id)) return json({ error: 'bad id' }, 400);
+
+    if (request.method === 'GET') {
+      const row = await env.DB
+        .prepare('SELECT body, updated FROM blobs WHERE id = ?')
+        .bind(id).first();
+      return row ? json(row) : json({ body: null, updated: 0 });
+    }
+
+    if (request.method === 'PUT') {
+      const body = await request.text();
+      if (body.length > 512 * 1024) return json({ error: 'too big' }, 413);
+      await env.DB.prepare(
+        'INSERT INTO blobs (id, body, updated) VALUES (?, ?, ?) ' +
+        'ON CONFLICT(id) DO UPDATE SET body = excluded.body, updated = excluded.updated'
+      ).bind(id, body, Date.now()).run();
+      return json({ ok: true });
+    }
+    return json({ error: 'method' }, 405);
+  }
+};
+
+const json = (o, status = 200) =>
+  new Response(JSON.stringify(o), {
+    status, headers: { ...CORS, 'Content-Type': 'application/json' }
+  });
+```
+
+```sql
+CREATE TABLE blobs (
+  id      TEXT PRIMARY KEY,
+  body    TEXT NOT NULL,
+  updated INTEGER NOT NULL
+);
+```
+
+---
+
+## What it costs to set up
+
+Roughly fifteen minutes, once, and it needs **your** Cloudflare account —
+nobody else can create it for you.
+
+1. Make a free Cloudflare account.
+2. `npx wrangler d1 create reading-coach` and paste the binding into
+   `wrangler.toml`.
+3. `npx wrangler d1 execute reading-coach --file schema.sql`
+4. `npx wrangler deploy`
+5. Put the resulting `https://…workers.dev` URL into the app's Settings.
+
+A fork can either point at the same Worker — the codes keep families apart —
+or run their own by repeating the five steps.
+
+---
+
+## What this does not fix
+
+Recorded sounds. They are audio blobs in IndexedDB, far bigger than progress,
+and pushing them through a free tier is a different problem. They stay on the
+device they were recorded on, and re-recording eight sounds takes two minutes.
+
+---
+
+## The honest summary
+
+It is about 150 lines of client code, 40 lines of Worker, and one table. The
+real cost is not the code — it is that the project stops being "a folder of
+files on GitHub Pages that will still work in ten years" and starts being
+something with a service behind it that can go down, change its free tier, or
+need a migration. That is a genuine trade, and it is worth making only once
+the backup file has actually proved annoying in practice.

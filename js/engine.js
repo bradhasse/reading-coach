@@ -362,6 +362,58 @@
   }
 
   /* ---- level advance ------------------------------------------------- */
+  /* ---- ticking a level off by hand ---------------------------------
+   *
+   * An honour system, on purpose. A family arriving with a child who
+   * already knows their letters should not have to sit through six weeks
+   * of lessons to prove it, and a family who feels a level did not stick
+   * should be able to put it back. Nobody is being graded, so there is
+   * nothing here to cheat.
+   *
+   * Ticking marks this level's sounds, ideas and tricky words as known.
+   * Unticking FORGETS them, rather than merely marking them shaky, so the
+   * level is taught again properly from its first screen — which is what
+   * "we should do this again" means. */
+  function levelKeys(n) {
+    var L = lv.get(n), keys = [];
+    if (!L) return keys;
+    ph.all.forEach(function (g) { if (g.level === n) keys.push('s:' + g.id); });
+    L.concepts.forEach(function (c) { keys.push('c:' + c.id); });
+    (L.tricky || []).forEach(function (w) { keys.push('t:' + w); });
+    return keys;
+  }
+
+  /** Has this level been covered — by working through it, or by hand? */
+  function levelDone(p, n) {
+    if (n < p.level) return true;
+    if (n > p.level) {
+      var ks = levelKeys(n).filter(function (k) { return k.indexOf('s:') === 0; });
+      return ks.length > 0 && ks.every(function (k) { return solid(p, k); });
+    }
+    return false;
+  }
+
+  /** Tick a level off, or put it back. Returns how many items moved. */
+  function setLevelDone(p, n, done) {
+    var keys = levelKeys(n), moved = 0;
+    keys.forEach(function (k) {
+      if (done) {
+        var it = p.items[k] || blankItem();
+        it.b = 5; it.m = 1;
+        it.d = p.lessonNo + INTERVAL[5];
+        p.items[k] = it;
+      } else if (p.items[k]) {
+        delete p.items[k];
+      }
+      moved++;
+    });
+    /* Where the child is standing has to follow, or the home screen would
+       offer a level they have just said they already know. */
+    if (done && p.level <= n) { p.level = Math.min(15, n + 1); p.levelSince = p.lessonNo; p.session = null; }
+    if (!done && p.level > n) { p.level = n; p.levelSince = p.lessonNo; p.session = null; }
+    return moved;
+  }
+
   function levelComplete(p) {
     var L = lv.get(p.level);
     if (!L) return false;
@@ -432,6 +484,7 @@
     readableWords: readableWords, readableSentences: readableSentences,
     readableStories: readableStories, canRead: canRead,
     buildLesson: buildLesson, maybeAdvance: maybeAdvance, levelComplete: levelComplete,
+    levelDone: levelDone, setLevelDone: setLevelDone, levelKeys: levelKeys,
     progress: progress
   };
 })(window.RC = window.RC || {});
