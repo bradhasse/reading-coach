@@ -7,8 +7,8 @@ decides what comes next, remembers what they missed, and brings it back at the r
 time. No training, no planning, no prep. A babysitter or a ten-year-old sibling can
 pick it up mid-lesson and carry on.
 
-Ten to fifteen minutes a day. Fifteen levels, from the sound `a` to words like
-*question* and *picture*.
+One short lesson a day — eight, twelve or eighteen minutes, whichever you set.
+Fifteen levels, from the sound `a` to words like *question* and *picture*.
 
 ### 👉 [Open Reading Coach](https://bradhasse.github.io/reading-coach/)
 
@@ -98,10 +98,9 @@ from the other on the next open.
 **On its own it is not permanent.** A cleared browser, a replaced machine, or the
 browser reclaiming space after a few unused weeks will take it with no warning.
 
-Turning on syncing fixes that for good, and is the answer for almost everybody — see
-below. A backup file does the same job by hand, and lives in the fold at the bottom of
-the sync card: **Save a backup**, then **Import a file** anywhere else. Importing
-merges, so the same child is updated and a new one is added.
+Turning on syncing fixes that for good, and is the only answer the app offers — see
+below. There is deliberately no backup file: it was a chore nobody did, and a copy
+that lives in Files is a copy that is out of date the next time anybody reads a word.
 
 Adding the app to the home screen also helps: iOS treats an installed app's storage
 more carefully than a tab you visited once.

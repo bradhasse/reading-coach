@@ -39,7 +39,7 @@
   L({
     n: 2, title: 'The Remaining Letters',
     goal: 'Every single letter, and the first real sentences.',
-    teach: 'Twenty-six sounds is a lot, but blending is already in place, so this level moves faster than Level 1. Keep the daily session at 10–15 minutes even when it is going well — stopping while they still want more is what makes them come back tomorrow.',
+    teach: 'Twenty-six sounds is a lot, but blending is already in place, so this level moves faster than Level 1. Keep the daily session short even when it is going well — stopping while they still want more is what makes them come back tomorrow.',
     tricky: ['a', 'I', 'the', 'is'],
     words: 'on hot dot got not rod rot top hop mop pop pot pod job jog log dog fog cot cop cod box fox ox nod lot mob rob sob ' +
       'up us mug mud bug bud but bun bus cut cup cub gum gun hug hut hum jug rug run rub sun sum nut tub tug dug fun ' +

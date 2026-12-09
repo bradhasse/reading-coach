@@ -35,7 +35,7 @@
         body: 'mmm, not "muh". sss, not "suh". The extra sound is the single ' +
           'commonest reason a child who knows every letter still cannot read a word.' },
       { head: 'Stop before they want to',
-        body: 'Ten minutes, finished while they are still enjoying it. Finishing ' +
+        body: 'One short lesson, finished while they are still enjoying it. Finishing ' +
           'early is what makes them ask for it tomorrow. This matters more than ' +
           'any part of the sequence below.' }
     ],

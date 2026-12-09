@@ -73,17 +73,18 @@
     if (!profiles.length) {
       return '<div class="wrap-narrow screen" style="gap:26px">' +
         '<div class="brand"><h1>Reading Coach</h1>' +
-        '<p class="tagline">Ten minutes a day. You are the teacher; the app is the script.</p></div>' +
+        '<p class="tagline">One short lesson a day. You are the teacher; the app is the script.</p></div>' +
         '<div class="card" style="text-align:left;display:grid;gap:14px">' +
         '<h2 style="font-size:var(--step-2)">How this works</h2>' +
         '<p>Sit beside your child with the screen between you. The app shows you exactly what to say, ' +
         'in <b style="color:var(--voice-adult)">blue</b>, and what to listen for, in ' +
         '<b style="color:var(--voice-child)">orange</b>. You tap <b>Got it</b> or <b>Try again</b>. ' +
         'It keeps track of every sound and decides what comes next.</p>' +
-        '<p>Fifteen levels, from the first eight sounds to the kind of words a seven-year-old reads. ' +
-        'Ten to fifteen minutes a day gets most children there in nine to twelve months.</p>' +
-        '<p class="note">Nothing is uploaded. Progress is saved on this device, and you can export it ' +
-        'to move it to another one.</p>' +
+        '<p>Fifteen levels, from the first eight sounds to the kind of words a seven-year-old ' +
+        'reads. Lessons are short on purpose \u2014 stopping while they still want more is what ' +
+        'makes them ask again tomorrow.</p>' +
+        '<p>Progress is saved on this device as you go. Settings can turn on syncing, which ' +
+        'carries it to any other device you use.</p>' +
         '</div>' +
         addKidForm() +
         '</div>';
@@ -960,9 +961,6 @@
           'is not permission to erase theirs. If you want a genuinely clean slate, ' +
           'start over on each one.</p>'
         : '') +
-
-      '<p class="note">If you only want to keep the progress, <b>save a backup first</b> ' +
-      '— the file survives this and can be imported afterwards.</p>' +
 
       '<div class="row" style="justify-content:flex-start">' +
       '<button class="btn btn-retry" data-act="wipeconfirm">Yes, erase everything</button>' +
