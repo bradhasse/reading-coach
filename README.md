@@ -10,6 +10,14 @@ pick it up mid-lesson and carry on.
 Ten to fifteen minutes a day. Fifteen levels, from the sound `a` to words like
 *question* and *picture*.
 
+### 👉 [Open Reading Coach](https://bradhasse.github.io/reading-coach/)
+
+Free, no account, nothing to install. On an iPad, open that link in Safari and tap
+**Share → Add to Home Screen** — it then runs full screen like an app and works with
+no signal at all. Progress is saved on the device; nothing is ever uploaded.
+
+Fork it, change it, use it with your own children. It is MIT licensed.
+
 ---
 
 ## How to use it
@@ -165,9 +173,13 @@ git clone <this repo> && cd reading-coach && python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-To publish it free: push to GitHub, then **Settings → Pages → Deploy from branch →
-main / (root)**. The `.nojekyll` file is already there. It works offline once loaded,
-and installs to the iPad home screen as a full-screen app.
+To publish your own copy free: push to GitHub, then **Settings → Pages → Deploy from
+branch → main / (root)**. The `.nojekyll` file is already there. It works offline once
+loaded, and installs to the iPad home screen as a full-screen app.
+
+Recording sounds in your own voice needs the microphone, which browsers only allow on
+a real `https://` address — so it works on a Pages site like the one above, but not
+from a file opened off your disk.
 
 ```
 index.html              the shell
