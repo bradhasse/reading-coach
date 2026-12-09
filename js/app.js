@@ -78,7 +78,7 @@
     /* Arriving at a screen starts at the top. Redrawing the screen you
        are already on must not move you: tapping Dimmed halfway down
        Settings rebuilds the page, and throwing the reader back to the top
-       for it makes the app feel like it lost their place \u2014 which it
+       for it makes the app feel like it lost their place — which it
        did. */
     var sameScreen = screen === lastScreen;
     var keepAt = sameScreen ? (window.pageYOffset || document.documentElement.scrollTop || 0) : 0;
@@ -91,7 +91,16 @@
     paintBack();
     afterRender();
 
-    window.scrollTo(0, keepAt);
+    /* A nav button may name the card it meant, not just the screen:
+       Settings is six cards long and syncing is the fourth of them. */
+    var want = UI.state.focus ? view.querySelector('#' + UI.state.focus) : null;
+    UI.state.focus = null;
+    if (want) {
+      want.scrollIntoView({ block: 'start' });
+      window.scrollBy(0, -12);   /* so the card is not flush to the edge */
+    } else {
+      window.scrollTo(0, keepAt);
+    }
     lastScreen = screen;
   }
 
@@ -110,13 +119,14 @@
     backEl.className = 'backfab' + (inLesson ? ' backfab-lesson' : '');
   }
 
-  function go(name) {
+  function go(name, focus) {
     /* Leaving a screen disarms whatever was armed on it: the red confirm
        card and the one-off sync message both belong to the visit that
        raised them, not to the next one. Clearing these in render() would
        wipe them before they were ever shown. */
     UI.state.confirmWipe = false;
     UI.state.syncMsg = null;
+    UI.state.focus = focus || null;
     screen = SCREENS[name] ? name : 'home';
     if (location.hash !== '#' + screen) {
       try { location.hash = screen; } catch (e) { }
@@ -372,7 +382,7 @@
     var p = store.active();
 
     switch (act) {
-      case 'go': go(t.getAttribute('data-to')); break;
+      case 'go': go(t.getAttribute('data-to'), t.getAttribute('data-focus')); break;
       case 'pick': store.setActive(t.getAttribute('data-id')); go('home'); break;
       case 'newkid': view.innerHTML = '<div class="wrap-narrow screen">' + UI.addKidForm() +
         '<button class="btn btn-plain" data-act="go" data-to="home">Cancel</button></div>'; break;

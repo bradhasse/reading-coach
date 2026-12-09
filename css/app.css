@@ -438,6 +438,18 @@ details.tip[open] > summary::after { transform: rotate(-135deg) translate(-2px, 
 
 .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
+/* The five places off the home screen. A flex row wrapped them 4 + 1 and
+   left Settings stranded on a line of its own, which reads as a mistake.
+   A grid wraps them into equal cells instead, so whatever the width, each
+   row of buttons looks deliberate. */
+.nav-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.nav-row .btn { width: 100%; justify-content: center; }
+
 /* ===================================================================== */
 /* the valley map                                                        */
 /* ===================================================================== */

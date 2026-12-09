@@ -132,10 +132,13 @@
 
       backupNudge() +
 
-      '<div class="row">' +
-      '<button class="btn" data-act="go" data-to="map">The map</button>' +
-      '<button class="btn" data-act="go" data-to="sounds">Sound guide</button>' +
-      '<button class="btn" data-act="go" data-to="method">The method</button>' +
+      /* Five across, so each label has to hold one line. "The map" and
+         "The method" read better in prose, but here they wrapped. */
+      '<div class="row nav-row">' +
+      '<button class="btn" data-act="go" data-to="map">Map</button>' +
+      '<button class="btn" data-act="go" data-to="sounds">Sounds</button>' +
+      '<button class="btn" data-act="go" data-to="method">Method</button>' +
+      '<button class="btn" data-act="go" data-to="settings" data-focus="sync">Sync</button>' +
       '<button class="btn" data-act="go" data-to="settings">Settings</button>' +
       '</div>' +
       '</div>';
@@ -758,7 +761,7 @@
                  String(prefs.syncUrl).trim() !== S.DEFAULT_URL;
 
     if (!S.available()) {
-      return '<div class="card" style="display:grid;gap:10px;text-align:left">' +
+      return '<div class="card" id="sync" style="display:grid;gap:10px;text-align:left">' +
         '<h2 style="font-size:var(--step-1)">Same child, any device</h2>' +
         '<p class="note">Not available here. Syncing scrambles everything on the device ' +
         'before it is sent, and browsers only allow that over https \u2014 which the live ' +
@@ -812,7 +815,7 @@
         '<button class="btn" data-act="usecode">I already have a code</button>' +
         '</div>';
 
-    return '<div class="card" style="display:grid;gap:14px;text-align:left">' +
+    return '<div class="card" id="sync" style="display:grid;gap:14px;text-align:left">' +
       '<h2 style="font-size:var(--step-1)">Same child, any device</h2>' +
       body +
 
@@ -864,6 +867,11 @@
       }).join('') + '</div></div>' +
       '</div>' +
 
+      /* Second, above the cosmetic settings. It used to sit fourth of six,
+         which is a long way down a screen called Settings for the one thing
+         a second person in the house needs on their first day. */
+      syncCard(prefs) +
+
       '<div class="card" style="display:grid;gap:18px;text-align:left">' +
       '<h2 style="font-size:var(--step-1)">How it looks</h2>' +
       '<div class="field"><label>Letter shapes</label><div class="seg">' +
@@ -908,8 +916,6 @@
       '<p class="note">Progress is kept per level, not per world, so changing this ' +
       'loses nothing: they arrive at the same stop on the new map.</p>' +
       '</div>' +
-
-      syncCard(prefs) +
 
       '<div class="card" style="display:grid;gap:12px;text-align:left">' +
       '<button class="btn btn-retry" data-act="delete">Delete ' + esc(p.name) + '’s progress</button>' +
