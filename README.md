@@ -3,7 +3,7 @@
 A free, parent-led phonics programme. **The app is the script. You are the teacher.**
 
 Every screen tells you exactly what to say. You tap "Got it" or "Try again". The app
-decides what comes next, remembers what she missed, and brings it back at the right
+decides what comes next, remembers what they missed, and brings it back at the right
 time. No training, no planning, no prep. A babysitter or a ten-year-old sibling can
 pick it up mid-lesson and carry on.
 
@@ -25,33 +25,33 @@ Fork it, change it, use it with your own children. It is MIT licensed.
 1. Open it on an iPad. Tap **Share → Add to Home Screen** so it opens full-screen.
 2. Tap **Add another reader** and type your child's name.
 3. Tap **Start lesson 1**.
-4. **Read the blue lines out loud.** The orange lines are what she says back.
-5. Tap **Got it** if she got it. Tap **Try again** if she didn't — the app will show
+4. **Read the blue lines out loud.** The orange lines are what your child says back.
+5. Tap **Got it** if they got it. Tap **Try again** if they didn't — the app will show
    you the exact words to fix it.
-6. When the lesson ends, tap **Finish for now** — or **Another lesson** if she is
-   still keen. There is no daily limit. But stopping while she still wants another go
-   is what makes her ask for it tomorrow, so the default is to stop.
+6. When the lesson ends, tap **Finish for now** — or **Another lesson** if they are
+   still keen. There is no daily limit. But stopping while they still want another go
+   is what makes them ask for it tomorrow, so the default is to stop.
 
 The button on the home screen always names the next lesson — *Start lesson 12* — so
-you can see the count move. Levels come up on their own, once she is solid on
-everything in the one she is on.
+you can see the count move. Levels come up on their own, once your child is solid on
+everything in the one they are on.
 
 That is the whole thing. You never have to decide what to teach.
 
 ### The three rules that matter
 
-- **Sounds, never letter names.** `m` is "mmm", not "em". If she learns the names
+- **Sounds, never letter names.** `m` is "mmm", not "em". If they learn the names
   first you will spend a year undoing it.
 - **No "uh" on the end.** It is "mmm", not "muh"; "t", not "tuh". *c-a-t* blends into
   *cat*. *cuh-a-tuh* blends into nothing. This is the single most important habit in
   the programme — the Sound guide shows you how to say each one.
-- **Stop before she wants to.** Ten good minutes beat twenty-five bad ones, and the
+- **Stop before they want to.** Ten good minutes beat twenty-five bad ones, and the
   difference compounds over a year.
 
-### If she is struggling
+### If they are struggling
 
 Tap **Try again**. The app gives you the correction script: you say the answer, you
-say it *with* her, then she says it alone, then you come back to it a moment later.
+say it *with* them, then they say it alone, then you come back to it a moment later.
 That four-step pattern is the whole of good teaching, and the app will prompt you
 through it every time.
 
@@ -87,26 +87,26 @@ and nothing leaves the iPad.
 
 ---
 
-## Pick her world
+## Pick a world
 
 The fifteen levels are drawn as one journey, climbed from the bottom of the screen to
-the top. There are four to choose from, and **each child has her own** — two readers on
+the top. There are four to choose from, and **each child has their own** — two readers on
 the same iPad never share a map. It is set when you add a child and can be changed any
 time in **Settings**; progress is kept per level, not per world, so changing it loses
-nothing. She simply arrives at the same stop on a different map.
+nothing. They simply arrive at the same stop on a different map.
 
 | World | What it is |
 |---|---|
 | **The Blossom Tree** | A cherry tree at dusk. Petals coming down, lanterns on the branches, a lilac sky going to rose. |
 | **The Islands** | Fifteen islands and a dotted route between them, the way the maps in proper games work. A lighthouse at the end. |
 | **The Great Tree** | An oak, climbed from the roots to the highest branch, with somebody living on each one. |
-| **The Garden** | She plants a seed on lesson one and grows it. Seed, shoot, bud, flower, and a garden filling up behind her. |
+| **The Garden** | A seed goes in on lesson one and grows. Seed, shoot, bud, flower, and a garden filling up behind it. |
 
 The world sets the colours, the map, the landscape behind every screen and which
 animals arrive as stickers. **It changes nothing about the teaching** — all four run
 the same fifteen levels in the same order.
 
-> One rule held across all four: the world gets *richer* as she climbs, never emptier.
+> One rule held across all four: the world gets *richer* on the way up, never emptier.
 > That is why there is no mountain (it ends on bare grey rock) and no dive to the sea
 > floor (it ends in the dark). A year of work should finish somewhere worth arriving at.
 
@@ -114,14 +114,14 @@ the same fifteen levels in the same order.
 
 ## The fifteen levels
 
-| | Level | What she learns | Milestone |
+| | Level | What it teaches | Milestone |
 |---|---|---|---|
-| 1 | First Sounds | `a m t s i f d r` — and blending | **Blends her first word** |
-| 2 | All the Letters | the other eighteen | **Reads her first sentence** |
+| 1 | First Sounds | `a m t s i f d r` — and blending | **Blends a first word** |
+| 2 | All the Letters | the other eighteen | **Reads a first sentence** |
 | 3 | Double Letters | `ff ll ss zz`, s saying "zzz" | |
-| 4 | Two Letters, One Sound | `sh ch th wh ck ng` | **Reads her first little story** |
+| 4 | Two Letters, One Sound | `sh ch th wh ck ng` | **Reads a first little story** |
 | 5 | Sounds in a Row | blends: *stop*, *lamp*, *drink* | |
-| 6 | The Sneaky e | `a_e i_e o_e u_e` | **Reads simple books on her own** |
+| 6 | The Sneaky e | `a_e i_e o_e u_e` | **Reads simple books alone** |
 | 7 | Longer Words | `-ed -ing -es`, two-syllable words | |
 | 8 | Word Endings | `-tch -dge -le`, y as a vowel | **Not scared of long words** |
 | 9 | Bossy r | `ar or er ir ur` | |
@@ -133,9 +133,9 @@ the same fifteen levels in the same order.
 | 15 | The Last Chunks | `-tion -sion -ture`, `eigh`, `ough` | **Finished the code** |
 
 Along the way: 1,025 decodable words, 206 sentences and 24 little stories — every one
-of them checked by a script so that **no word is ever put in front of her containing a
-sound she has not been taught.** 104 irregular words are flagged as "tricky" and taught
-explicitly as exceptions, so she never learns to guess.
+of them checked by a script so that **no word is ever put in front of a child containing a
+sound they have not been taught.** 104 irregular words are flagged as "tricky" and taught
+explicitly as exceptions, so nobody learns to guess.
 
 ## How long it takes
 

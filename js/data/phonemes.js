@@ -84,13 +84,13 @@
     watch: 'Not "you". Short sound only.', examples: 'up, bus, cut' });
   add(2, 'c', 'c', 'k', { stop: true,
     how: 'Back of the tongue up, no voice, quick: "k" as in <b>cat</b>.',
-    watch: 'A stop sound — "k", never "kuh". Tell her plainly: <b>c says k</b>.', examples: 'cat, cup, cot' });
+    watch: 'A stop sound — "k", never "kuh". Tell them plainly: <b>c says k</b>.', examples: 'cat, cup, cot' });
   add(2, 'b', 'b', 'b', { stop: true,
     how: 'Lips together, voice on, pop them open: "b".',
     watch: 'A stop sound — "b", never "buh". We taught <b>d</b> ten sounds ago on purpose, so b and d never collide while both are new.', examples: 'bat, bug, cab' });
   add(2, 'n', 'n', 'nnn', { cont: true, stretch: 'nnn',
     how: 'Tongue tip up behind your top teeth, hum through your nose: "nnnnn".',
-    watch: 'Easy to confuse with "mmm" — check her lips are apart for n.', examples: 'no, in, sun' });
+    watch: 'Easy to confuse with "mmm" — check their lips are apart for n.', examples: 'no, in, sun' });
   add(2, 'k', 'k', 'k', { stop: true,
     how: 'Exactly the same sound as <b>c</b>: "k".',
     watch: 'Say "this letter says k too" — two letters, one sound. Still a stop: no "kuh".', examples: 'kid, kit, milk' });
@@ -99,7 +99,7 @@
     watch: 'Not "vuh".', examples: 'van, vet, have' });
   add(2, 'e', 'e', 'eh', { cont: true, vowel: true, stretch: 'ehh',
     how: 'Short "eh" as in <b>wet</b> — mouth slightly open, lips relaxed.',
-    watch: 'This one sits close to <b>i</b>. Exaggerate it. If she mixes them up, put both letters side by side and contrast them.', examples: 'red, bed, get' });
+    watch: 'This one sits close to <b>i</b>. Exaggerate it. If they mix them up, put both letters side by side and contrast them.', examples: 'red, bed, get' });
   add(2, 'w', 'w', 'www', { cont: true, stretch: 'www',
     how: 'Round your lips tight and glide: "wwww" as in <b>we</b>.',
     watch: 'Not the letter name, and not "wuh". Round lips first.', examples: 'we, win, wet' });
@@ -124,8 +124,8 @@
 
   /* ===== LEVEL 3 — doubles and the two jobs of final s ================= */
   add(3, 'ff', 'ff', 'fff', { cont: true, stretch: 'fff',
-    how: 'Two letters, the one sound she knows: "fff".',
-    watch: 'At the end of a short word, f, l, s and z usually double. Nothing new to say — just show her.', examples: 'off, puff, stiff' });
+    how: 'Two letters, the one sound they know: "fff".',
+    watch: 'At the end of a short word, f, l, s and z usually double. Nothing new to say — just show them.', examples: 'off, puff, stiff' });
   add(3, 'll', 'll', 'lll', { cont: true, stretch: 'lll',
     how: 'Two letters, one "lll".', watch: 'Same rule as ff.', examples: 'fell, hill, bell' });
   add(3, 'ss', 'ss', 'sss', { cont: true, stretch: 'sss',
@@ -148,15 +148,15 @@
     watch: 'Short and crisp, never "chuh".', examples: 'chip, chat, much' });
   add(4, 'th', 'th', 'th (buzzy)', { cont: true, stretch: 'ththth',
     how: 'Tongue tip between your teeth, and buzz: "ththth" as in <b>this</b>.',
-    watch: 'Teach the buzzy one first — it is in the words she needs (this, that, them).', examples: 'this, that, with' });
+    watch: 'Teach the buzzy one first — it is in the words they need (this, that, them).', examples: 'this, that, with' });
   add(4, 'th2', 'th', 'th (quiet)', { cont: true, stretch: 'ththth', letters: 'th',
     how: 'Same two letters, but no voice — just air: "th" as in <b>thin</b>.',
-    watch: 'Show her both on one card: "these two letters have a buzzy job and a quiet job."', examples: 'thin, bath, moth' });
+    watch: 'Show them both on one card: "these two letters have a buzzy job and a quiet job."', examples: 'thin, bath, moth' });
   add(4, 'wh', 'wh', 'www', { cont: true, stretch: 'www',
     how: 'Says "www", the same as w: <b>when</b>, <b>which</b>.',
     watch: 'Do not hunt for a breathy "hw" — almost nobody says it any more.', examples: 'when, which, whip' });
   add(4, 'ck', 'ck', 'k', { stop: true,
-    how: 'Two letters, one "k" — the sound she already owns.',
+    how: 'Two letters, one "k" — the sound they already own.',
     watch: 'Only ever at the end of a short word: duck, sock, kick.', examples: 'duck, sock, kick' });
   add(4, 'ng', 'ng', 'nng', { cont: true, stretch: 'nnng',
     how: 'Hum it in the back of your throat: "nng" as at the end of <b>sing</b>.',
@@ -183,7 +183,7 @@
   /* ===== LEVEL 7 — endings and two-syllable words ===================== */
   add(7, 'ed_t', '-ed', 't', { stop: true, letters: 'ed',
     how: '-ed has three jobs. After a quiet sound it says "t": <b>jumped</b>, <b>asked</b>.',
-    watch: 'Never make her sound out "e-d". Teach -ed as one chunk with three voices.', examples: 'jumped, asked, mixed' });
+    watch: 'Never make them sound out "e-d". Teach -ed as one chunk with three voices.', examples: 'jumped, asked, mixed' });
   add(7, 'ed_d', '-ed', 'd', { stop: true, letters: 'ed',
     how: 'After a voiced sound it says "d": <b>filled</b>, <b>hugged</b>.', watch: 'Same chunk, different voice.', examples: 'filled, hugged, played' });
   add(7, 'ed_ed', '-ed', 'ed', { letters: 'ed',
@@ -201,7 +201,7 @@
   add(8, 'le', '-le', 'ul', { cont: true, letters: 'le',
     how: 'The last chunk of <b>table</b>, <b>little</b> — it says "ul".', watch: 'Teach it as the final syllable of a two-part word.', examples: 'table, little, apple' });
   add(8, 'y_i', 'y', 'eye (long i)', { cont: true, vowel: true, stretch: 'iiiye', letters: 'y',
-    how: 'At the end of a short word, y says "eye": <b>my</b>, <b>try</b>, <b>fly</b>.', watch: 'She already knows y as a consonant. This is its second job.', examples: 'my, by, fly' });
+    how: 'At the end of a short word, y says "eye": <b>my</b>, <b>try</b>, <b>fly</b>.', watch: 'They already know y as a consonant. This is its second job.', examples: 'my, by, fly' });
   add(8, 'y_e', 'y', 'ee (long e)', { cont: true, vowel: true, stretch: 'eeee', letters: 'y',
     how: 'At the end of a longer word, y says "ee": <b>happy</b>, <b>baby</b>.', watch: 'Rule of thumb: short word "eye", long word "ee".', examples: 'happy, baby, funny' });
   add(8, 'ild', '-ild/-old/-ind', 'long vowel', { letters: 'ild',
@@ -225,7 +225,7 @@
   add(10, 'ee', 'ee', 'ee', { cont: true, vowel: true, stretch: 'eeee',
     how: 'Two e’s say "ee": <b>see</b>, <b>tree</b>.', watch: 'The friendliest team in English. Start here.', examples: 'see, tree, green' });
   add(10, 'ea', 'ea', 'ee', { cont: true, vowel: true, stretch: 'eeee',
-    how: 'Usually also "ee": <b>eat</b>, <b>team</b>.', watch: 'Later she will meet <b>head</b> and <b>bread</b>. Mention it only when it comes up.', examples: 'eat, team, read' });
+    how: 'Usually also "ee": <b>eat</b>, <b>team</b>.', watch: 'Later they will meet <b>head</b> and <b>bread</b>. Mention it only when it comes up.', examples: 'eat, team, read' });
   add(10, 'ai', 'ai', 'ay', { cont: true, vowel: true, stretch: 'aaay',
     how: '"ay" in the middle of a word: <b>rain</b>, <b>paint</b>.', watch: 'ai in the middle, ay at the end. That pair of rules holds up well.', examples: 'rain, paint, sail' });
   add(10, 'ay', 'ay', 'ay', { cont: true, vowel: true, stretch: 'aaay',
@@ -241,7 +241,7 @@
   add(11, 'oo', 'oo', 'oo (moon)', { cont: true, vowel: true, stretch: 'oooo',
     how: 'The long one: <b>moon</b>, <b>food</b>.', watch: 'Teach this one first, it is more common.', examples: 'moon, food, soon' });
   add(11, 'oo2', 'oo', 'oo (book)', { cont: true, vowel: true, stretch: 'oooo', letters: 'oo',
-    how: 'The short one: <b>book</b>, <b>good</b>.', watch: 'Show both on one card and let her try each when she is stuck. "Flex it."', examples: 'book, good, look' });
+    how: 'The short one: <b>book</b>, <b>good</b>.', watch: 'Show both on one card and let them try each when they are stuck. "Flex it."', examples: 'book, good, look' });
   add(11, 'ew', 'ew', 'oo', { cont: true, vowel: true, stretch: 'oooo',
     how: 'Says "oo": <b>new</b>, <b>flew</b>.', watch: 'Same sound as moon-oo.', examples: 'new, flew, chew' });
   add(11, 'ue', 'ue', 'oo', { cont: true, vowel: true, stretch: 'oooo',
@@ -263,11 +263,11 @@
   add(12, 'ou', 'ou', 'ow', { cont: true, vowel: true, stretch: 'owww',
     how: '"ow" as in <b>out</b>, <b>cloud</b>.', watch: 'The hurt-yourself sound.', examples: 'out, cloud, found' });
   add(12, 'ow2', 'ow', 'ow (cow)', { cont: true, vowel: true, stretch: 'owww', letters: 'ow',
-    how: 'ow’s second job: <b>cow</b>, <b>down</b>.', watch: 'Put <b>snow</b> and <b>cow</b> side by side. Teach her to try one, then the other.', examples: 'cow, down, now' });
+    how: 'ow’s second job: <b>cow</b>, <b>down</b>.', watch: 'Put <b>snow</b> and <b>cow</b> side by side. Teach them to try one, then the other.', examples: 'cow, down, now' });
 
   /* ===== LEVEL 13 — silent letters and soft sounds =================== */
   add(13, 'kn', 'kn', 'nnn', { cont: true, stretch: 'nnn',
-    how: 'The k is silent: <b>knee</b>, <b>know</b>.', watch: 'Just tell her the k is asleep.', examples: 'knee, know, knock' });
+    how: 'The k is silent: <b>knee</b>, <b>know</b>.', watch: 'Just tell them the k is asleep.', examples: 'knee, know, knock' });
   add(13, 'wr', 'wr', 'rrr', { cont: true, stretch: 'rrr',
     how: 'The w is silent: <b>write</b>, <b>wrong</b>.', watch: 'Same script.', examples: 'write, wrong, wrap' });
   add(13, 'mb', 'mb', 'mmm', { cont: true, stretch: 'mmm',
@@ -278,7 +278,7 @@
     how: 'Two letters, one "fff": <b>phone</b>, <b>graph</b>.', watch: 'Same sound as f.', examples: 'phone, graph, dolphin' });
   add(13, 'c_s', 'c', 'sss', { cont: true, stretch: 'sss', letters: 'c',
     how: 'Before e, i or y, c goes soft and says "sss": <b>city</b>, <b>ice</b>, <b>cycle</b>.',
-    watch: 'Give her the rule — it is reliable: "c before e, i or y says sss."', examples: 'city, ice, face' });
+    watch: 'Give them the rule — it is reliable: "c before e, i or y says sss."', examples: 'city, ice, face' });
   add(13, 'g_j', 'g', 'j', { stop: true, letters: 'g',
     how: 'Before e, i or y, g often says "j": <b>gem</b>, <b>giant</b>, <b>gym</b>.',
     watch: 'Less reliable than soft c (get, girl break it). Say "try j, then try g."', examples: 'gem, giant, page' });
@@ -315,7 +315,7 @@
     how: 'Often "ee": <b>ceiling</b>, <b>receive</b>.', watch: 'Flex between "ee" and "ay".', examples: 'ceiling, receive' });
   add(15, 'ough', 'ough', 'varies', { letters: 'ough',
     how: 'The worst chunk in English: <b>though</b>, <b>through</b>, <b>rough</b>, <b>cough</b>.',
-    watch: 'Teach these four as shapes, by sight. Tell her English is being silly and she is allowed to find it silly.', examples: 'though, through, rough' });
+    watch: 'Teach these four as shapes, by sight. Tell them English is being silly and they are allowed to find it silly.', examples: 'though, through, rough' });
 
   /* ---- index and helpers -------------------------------------------- */
   var byId = {};

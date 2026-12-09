@@ -29,14 +29,14 @@
     /* The three things that matter more than anything on this list. */
     rules: [
       { head: 'Sounds, never letter names',
-        body: 'She says mmm, not "em". A child who knows letter names has to ' +
-          'translate before she can blend; a child who knows sounds just reads.' },
+        body: 'They say mmm, not "em". A child who knows letter names has to ' +
+          'translate before they can blend; a child who knows sounds just reads.' },
       { head: 'No "uh" on the end',
         body: 'mmm, not "muh". sss, not "suh". The extra sound is the single ' +
           'commonest reason a child who knows every letter still cannot read a word.' },
-      { head: 'Stop before she wants to',
-        body: 'Ten minutes, finished while she is still enjoying it. Finishing ' +
-          'early is what makes her ask for it tomorrow. This matters more than ' +
+      { head: 'Stop before they want to',
+        body: 'Ten minutes, finished while they are still enjoying it. Finishing ' +
+          'early is what makes them ask for it tomorrow. This matters more than ' +
           'any part of the sequence below.' }
     ],
 
@@ -44,15 +44,15 @@
     levels: [
       { n: 1, title: 'First Sounds', adds: 'a m t s i f d r',
         why: 'Eight sounds, not twenty-six, because the real work of level one is ' +
-          'blending — and she can only practise that on sounds she already owns. ' +
+          'blending — and they can only practise that on sounds they already own. ' +
           'The continuous ones come first: mmm and sss can be held while you slide ' +
           'them together, and t cannot.' },
       { n: 2, title: 'All the Letters', adds: 'o g l h u c b n k v e w j p y x q z',
         why: 'The rest of the alphabet, deliberately spread out so the look-alikes ' +
-          'stay far apart. d is the seventh sound she meets and b the fifteenth, on purpose.' },
+          'stay far apart. d is the seventh sound they meet and b the fifteenth, on purpose.' },
       { n: 3, title: 'Double Letters', adds: 'ff ll ss zz',
-        why: 'Two letters making one sound she already knows. It is the easiest ' +
-          'possible version of a hard idea, so she meets the idea before it gets hard.' },
+        why: 'Two letters making one sound they already know. It is the easiest ' +
+          'possible version of a hard idea, so they meet the idea before it gets hard.' },
       { n: 4, title: 'Two Letters, One Sound', adds: 'sh ch th wh ck ng',
         why: 'The same idea, now with sounds that are genuinely new. This is the ' +
           'level that unlocks ordinary sentences — almost no real book avoids sh and th.' },
@@ -62,15 +62,15 @@
           'spelling at the same time would be unfair.' },
       { n: 6, title: 'The Sneaky e', adds: 'a_e e_e i_e o_e u_e',
         why: 'The first time one letter changes another from a distance. It earns a ' +
-          'level because it rewrites words she can already read: cap becomes cape.' },
+          'level because it rewrites words they can already read: cap becomes cape.' },
       { n: 7, title: 'Longer Words', adds: '-ed -ing -es, two-part words',
-        why: 'Words in pieces. Once she can see rabbit as rab and bit, the length of ' +
-          'a word stops frightening her.' },
+        why: 'Words in pieces. Once they can see rabbit as rab and bit, the length of ' +
+          'a word stops frightening them.' },
       { n: 8, title: 'Word Endings', adds: 'tch dge -le, y, cold find most',
         why: 'The leftovers of short-vowel English, plus the first few patterns that ' +
           'simply have to be known rather than worked out.' },
       { n: 9, title: 'Bossy r', adds: 'ar or er ir ur',
-        why: 'Five spellings that each break the vowel rule she has just learned. ' +
+        why: 'Five spellings that each break the vowel rule they have just learned. ' +
           'They are taught together because they break it in the same way.' },
       { n: 10, title: 'Vowel Teams', adds: 'ee ea ai ay oa ow igh',
         why: 'Long vowels written with two letters. The first of three vowel-team ' +
@@ -80,15 +80,15 @@
           'as one thing wearing several costumes instead of six unrelated facts.' },
       { n: 12, title: 'Noisy Vowels', adds: 'oi oy ou ow',
         why: 'Four spellings, two sounds, and the last of the vowels. After this ' +
-          'level there is no vowel sound in English she has not met.' },
+          'level there is no vowel sound in English they have not met.' },
       { n: 13, title: 'Sleeping Letters', adds: 'kn wr mb gn ph, soft c and g',
         why: 'Letters that sit there saying nothing, and the day c and g change ' +
-          'their minds. Late on purpose: she needs to trust letters before letters betray her.' },
+          'their minds. Late on purpose: a child needs to trust letters before letters betray them.' },
       { n: 14, title: 'Word Builders', adds: 'un- re- dis- mis- -er -est -ly -ful',
-        why: 'Chunks that carry meaning. This is where she stops decoding long words ' +
+        why: 'Chunks that carry meaning. This is where they stop decoding long words ' +
           'and starts recognising their parts — the skill that lasts the rest of school.' },
       { n: 15, title: 'The Last Chunks', adds: '-tion -sion -ture eigh ei ough',
-        why: 'The endings on the words that look impossible. By here she has the whole ' +
+        why: 'The endings on the words that look impossible. By here they have the whole ' +
           'code, and this is the polish.' }
     ],
 
@@ -99,8 +99,8 @@
           'useful letters first, continuous sounds before stop sounds, and look-alike ' +
           'letters kept far apart.' },
       { head: 'The correction',
-        body: 'Siegfried Engelmann. When she gets one wrong you say it, say it with ' +
-          'her, then let her say it alone — and the same item comes back later in the ' +
+        body: 'Siegfried Engelmann. When they get one wrong you say it, say it with ' +
+          'them, then let them say it alone — and the same item comes back later in the ' +
           'lesson. The app writes that script for you every time.' },
       { head: 'What comes after the alphabet',
         body: 'The UFLI scope and sequence, the standard structured-literacy ' +

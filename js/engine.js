@@ -2,8 +2,8 @@
  *
  * Three jobs:
  *   1. remember how well the child knows every single sound, word and pattern
- *   2. decide what she sees next
- *   3. refuse to move on before she is ready
+ *   2. decide what comes next
+ *   3. refuse to move on before the child is ready
  *
  * The third one is the whole trick. A program that advances on a schedule
  * produces a child who has met every sound and can read none of them. This
@@ -35,7 +35,7 @@
    *
    * Mastery is deliberately STICKY. A child who has owned "mmm" for a month
    * and fumbles it once on a tired Tuesday has not unlearned it, and a
-   * program that reacts as though she has will never let her finish anything.
+   * program that reacts as though they have will never let anyone finish anything.
    * So one slip lowers the review interval but does not revoke mastery; two
    * misses in a row do, and the sound goes back into active teaching. */
   function mark(p, key, ok) {
@@ -94,14 +94,14 @@
   }
 
   /** Too much in the air to introduce anything new?
-   * Only sounds she has not yet got solid count: this is the brake that
+   * Only sounds not yet solid count: this is the brake that
    * stops the programme running ahead of the child. */
   function overloaded(p) {
     var shaky = taughtSounds(p).filter(function (g) { return !solid(p, 's:' + g.id); });
     return shaky.length >= LOAD_CAP;
   }
 
-  /* ---- words and text she can actually read ------------------------- */
+  /* ---- words and text a child can actually read ------------------------- */
   function readableWords(p) {
     var set = taughtSet(p);
     return lv.wordsUpTo(p.level).filter(function (w) {
@@ -119,7 +119,7 @@
       if (t && t.level <= p.level) return true;
       var w = lv.wordIndex[bare];
       if (w) return w.ids.every(function (id) { return set[id]; });
-      // a regular ending on a word she knows
+      // a regular ending on a word they know
       return lv.availableAt(bare) <= p.level;
     });
   }
@@ -254,7 +254,7 @@
     if (tricky) acts.push({ type: 'tricky', word: tricky.word, key: 't:' + tricky.word });
 
     /* 6. reading words without the slider ----------------------------- *
-     * At Level 1 we only ask for words she has already blended at least
+     * At Level 1 we only ask for words already blended at least
      * once: reading a word whole is a different, harder task than sounding
      * it out, and it has to come second. */
     var readPool = words.filter(function (w) {
@@ -366,18 +366,18 @@
     /* ...with one exception. A good teacher does not hold a child on Level 2
        for two months over a single stubborn letter. After twenty lessons on
        one level, one unfinished sound is allowed through — it stays in heavy
-       review, and it usually clicks while she is busy with something else. */
+       review, and it usually clicks while they are busy with something else. */
     var stuck = (p.lessonNo - (p.levelSince || 0)) >= 20;
     if (soundsLeft.length > (stuck ? 1 : 0)) return false;
     if (soundsLeft.length && !ph.all.some(function (g) {
       return g.level === p.level && seen(p, 's:' + g.id);
     })) return false;
     /* A concept (blending, chunking, flexing) is explained once and then
-       practised through every word she reads, so "has it been taught" is the
+       practised through every word they read, so "has it been taught" is the
        right test here — not "has it been drilled to mastery". */
     var conceptsLeft = L.concepts.filter(function (c) { return !seen(p, 'c:' + c.id); });
     if (conceptsLeft.length) return false;
-    // and she has to have actually read some of this level's words
+    // and they have to have actually read some of this level's words
     var lvlWords = L.wordList.filter(function (w) { return box(p, 'w:' + w.word) >= 2; });
     return lvlWords.length >= Math.min(8, L.wordList.length);
   }

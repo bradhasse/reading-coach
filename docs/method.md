@@ -37,8 +37,8 @@ the wording, they give hints, they accept near-misses. So he wrote the teacher's
 words down. Every screen in this app has a blue line, and that blue line is the script.
 
 **Correction as a four-step routine.** *Model, lead, test, retest.* You say the answer.
-You say it together. She says it alone. Then — and this is the part everyone skips —
-you come back to it a few items later, and she has to get it cold. Tap "Try again" and
+You say it together. They say it alone. Then — and this is the part everyone skips —
+you come back to it a few items later, and they have to get it cold. Tap "Try again" and
 the app walks you through all four, then quietly requeues the item four positions
 ahead.
 
@@ -57,10 +57,10 @@ with its own screens, before any word reading.
 - *The modified orthography.* Engelmann's book prints joined letters, small silent
   letters and a long-vowel macron, then fades them out around lesson 75. It works, and
   it is one reason the book gets results. But it means the child spends months reading
-  letters that do not look like the ones in her books or her own handwriting. This app
+  letters that do not look like the ones in their books or their own handwriting. This app
   shows normal print from the first screen, with a font (Andika) whose `a`, `g`, `b`
   and `d` are unmistakable, and a Settings switch to a single-storey `a` and `g` if
-  that is what her handwriting programme teaches.
+  that is what their handwriting programme teaches.
 - *His letter order.* The book introduces letters in its own sequence. This app uses
   Douglas Carnine's, below.
 - *The 100-lesson frame.* The book is a fixed path. This app is adaptive: it tracks
@@ -109,12 +109,12 @@ Every word, sentence and story in the app is checked by
 contains a grapheme that has not been introduced yet, the build fails. 1,025 words, 206
 sentences, 24 stories — all of them pass.
 
-This matters more than it sounds. The moment a child meets a word she cannot decode,
-she has to guess, and guessing from pictures and first letters is the exact habit that
-produces a ten-year-old who reads badly. The 104 irregular words she does need early
+This matters more than it sounds. The moment a child meets a word they cannot decode,
+they have to guess, and guessing from pictures and first letters is the exact habit that
+produces a ten-year-old who reads badly. The 104 irregular words they do need early
 (*the*, *was*, *said*) are marked "tricky", underlined in yellow on the page, and
 introduced with a script that says plainly: *this one breaks the rules, so we just
-learn it.* Knowing that the rules normally hold is what keeps her trusting them.
+learn it.* Knowing that the rules normally hold is what keeps a child trusting them.
 
 ---
 
@@ -123,7 +123,7 @@ learn it.* Knowing that the rules normally hold is what keeps her trusting them.
 Each sound, word, tricky word, concept and story is tracked on its own, in a Leitner
 box from 0 to 5. A correct answer moves it up one box; a miss drops it two. The box
 sets how many lessons pass before the item is due again — 1, 2, 4, 8, then 16. So
-things she finds easy drift to the back, and things she misses come back tomorrow.
+things they find easy drift to the back, and things they miss come back tomorrow.
 
 An item is **solid** at box 4. Mastery is sticky: once solid, a single slip does not
 undo it, but two in a row does.
@@ -131,7 +131,7 @@ undo it, but two in a row does.
 **The learning load is capped at three.** Nothing new is introduced while three items
 are still shaky. This is the single most important pacing rule in the whole engine, and
 it is the one most programmes get wrong — they march a child through a syllabus while
-the holes accumulate behind her.
+the holes accumulate behind them.
 
 **A level ends when that level's sounds are solid**, its concepts have been taught, and
 at least eight of its words are at box 2 or better. There is an escape hatch: after
@@ -157,7 +157,7 @@ From Level 3 there is a timed list once a week. The target by the end of second 
 is about 90 words a minute read correctly.
 
 This is not a stunt. A child who is still sounding out every word is spending all of
-her working memory on decoding and has none left for meaning — she can read a sentence
+their working memory on decoding and has none left for meaning — they can read a sentence
 and not know what it said. Automaticity is what frees up the attention that
 comprehension runs on. It is also, in practice, the part children enjoy most, because
 it is the only part where they can feel themselves getting better.
@@ -182,19 +182,19 @@ So the app is split into two zones:
 
 - **The teaching stage** — where the letters are — is deliberately plain. Cream card,
   near-black letters, nothing moving, no animal, no decoration inside the frame where
-  her eyes have to be. The only motion on the screen is the blending slider, and that
+  their eyes have to be. The only motion on the screen is the blending slider, and that
   motion *is* the instruction.
 - **Everything around it** — home, the progress map, the reward screen, the stickers —
   is as warm and illustrated as I could make it: seven hand-drawn worlds, ten animals
-  to collect, a path that fills in as she goes.
+  to collect, a path that fills in as they go.
 
 The reward comes at the end of the lesson, not during it, so it never competes with the
-letters for her attention.
+letters for their attention.
 
 Supporting choices: Andika, SIL's literacy typeface, drawn so `b/d/p/q` cannot be
 confused and lowercase `l` cannot be mistaken for `I` or `1`. Tap targets of at least
 68px, which is the ~2cm minimum for a toddler's finger. A dimmed evening palette for
-bedtime sessions. And the blue/orange split — *you say* in blue, *she says* in orange —
+bedtime sessions. And the blue/orange split — *you say* in blue, *your child says* in orange —
 on every single screen, so a new helper needs one sentence of explanation: read the
 blue lines.
 
@@ -203,11 +203,11 @@ blue lines.
 ## 8. What this does not do
 
 - It does not teach comprehension. It teaches decoding. Comprehension comes from being
-  read to, far above her own reading level, every day — which you should keep doing
+  read to, far above their own reading level, every day — which you should keep doing
   throughout.
 - It does not teach spelling or handwriting, though both get much easier downstream of
   this.
-- It will not work without you. There is no version where she uses it alone. That is
+- It will not work without you. There is no version where a child uses it alone. That is
   not a limitation that was worked around; it is the design.
 
 ---

@@ -98,8 +98,8 @@ h2 { font-size: 22px; margin: 0; letter-spacing: -.2px; }
   <h1>Seven worlds</h1>
   <p class="lede">
     Each one is the same fifteen levels, drawn as a journey. The tall panel on the left is
-    the <b>progress map</b> — the screen she'd see between lessons, and the thing that
-    makes her want the next one. Beside it, the home screen and a teaching screen in that
+    the <b>progress map</b> — the screen a child sees between lessons, and the thing that
+    makes them want the next one. Beside it, the home screen and a teaching screen in that
     world's colours.
   </p>
   <p class="lede">
@@ -155,7 +155,7 @@ function lesson(w) {
       '<div class="stage2"><div class="glyph">ship</div><div class="rail"></div></div>' +
       '<div class="script2">' +
         '<div class="ln a"><b>You say</b> <span>“Read this word.”</span></div>' +
-        '<div class="ln c"><b>She says</b> <span>“ship”</span></div>' +
+        '<div class="ln c"><b>Mia says</b> <span>“ship”</span></div>' +
       '</div>' +
       '<div class="btns"><div class="b2 g">Got it</div><div class="b2 r">Try again</div></div>' +
     '</div></div>';
@@ -170,7 +170,7 @@ document.getElementById('out').innerHTML = RC.worlds.all.map(function (w) {
     }).join('') + '</div>' +
     '<div class="row">' +
       '<div class="panel mapwrap">' + RC.worlds.map(w, LEVEL) +
-        '<div class="caps"><span><b>' + w.stops[LEVEL - 1] + '</b> — she is here</span>' +
+        '<div class="caps"><span><b>' + w.stops[LEVEL - 1] + '</b> — you are here</span>' +
         '<span>' + w.stops[14] + '</span></div>' +
       '</div>' +
       '<div class="stack">' + home(w) + lesson(w) + '</div>' +

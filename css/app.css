@@ -389,6 +389,14 @@ details.tip[open] > summary::after { transform: rotate(-135deg) translate(-2px, 
 }
 
 /* the correction script, straight out of Engelmann: model, lead, test */
+/* While it is on screen it owns the turn: the activity's own Got it / Try
+   again buttons go away, so the three steps sit where they were and stay
+   above the fold on a 768px-tall iPad. */
+.is-fixing .actions { display: none; }
+.is-fixing .tip.fix .actions { display: flex; }
+/* the background notes go too: during a correction the screen is the letter,
+   the two script lines, and the three steps. Nothing else is being asked. */
+.is-fixing .tip:not(.fix) { display: none; }
 .fix { border-left-color: var(--voice-child); background: color-mix(in srgb, var(--voice-child) 8%, transparent); }
 .fix .tip-head { color: var(--voice-child); }
 .fix ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 7px; font-size: var(--step-0); }

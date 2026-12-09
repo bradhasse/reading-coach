@@ -218,7 +218,7 @@
 
     var before = p.level;
 
-    /* The cast arrives in her world's own order, so the shelf fills up as
+    /* The cast arrives in the world's own order, so the shelf fills up as
        the creatures of one place rather than as a drawer of animals. */
     function nextFriend() {
       var crew = (RC.worlds.get(p.world).creatures || []).concat(art.animals);

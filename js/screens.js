@@ -44,7 +44,12 @@
       '<span class="line-what">' + text + '</span></div>';
   }
   function child(text) {
-    return '<div class="line line-child"><span class="line-who">She says</span>' +
+    /* The app knows whose lesson this is, so the script says so. It also
+       sidesteps a guess about the child that the app has no business making:
+       half the children using this are not a "she". */
+    var p = store.active();
+    var who = p && p.name ? esc(p.name.trim().slice(0, 14)) + ' says' : 'They say';
+    return '<div class="line line-child"><span class="line-who">' + who + '</span>' +
       '<span class="line-what">' + text + '</span></div>';
   }
   function tip(head, body, cls) {
@@ -84,8 +89,8 @@
     var L = lv.get(p.level);
     var w = wd(p);
     /* "Today's lesson" implied one a day and there is no such limit: do three
-       in a row if she is enjoying it. The number says which one is next, so
-       the count visibly moves every time she finishes one. */
+       in a row if they are enjoying it. The number says which one is next, so
+       the count visibly moves every time they finish one. */
     var resumable = p.session && !p.session.finished &&
       p.session.i < p.session.acts.length - 1;
     var nextNo = p.lessonNo + 1;
@@ -170,7 +175,12 @@
       'story': rStory, 'fluency': rFluency, 'done': rDone
     }[act.type] || rSound)(p, act, s);
 
-    return '<div class="wrap screen" style="gap:18px">' +
+    /* While a correction is running it is the ONLY thing to do, so the
+       activity's own buttons are hidden and the script takes their place.
+       Appended below them, as it was, the three steps fell off the bottom of
+       an iPad screen — the one moment an adult most needs to be told what to
+       say, and it was out of sight. */
+    return '<div class="wrap screen' + (s.fixing ? ' is-fixing' : '') + '" style="gap:18px">' +
       '<div class="lesson-top"><div class="dots">' + dots + '</div>' +
       '<button class="btn btn-plain" data-act="pause">Pause</button></div>' +
       body +
@@ -179,7 +189,7 @@
   };
 
   /* ---- the correction script ---------------------------------------- */
-  /* Straight from Engelmann: model it, say it together, let her do it alone,
+  /* Straight from Engelmann: model it, say it together, let them do it alone,
      then bring the item back later in the same lesson. Never "no". */
   function correction(p, act) {
     var what = act.type === 'blend' || act.type === 'word' ? esc(act.word)
@@ -189,11 +199,11 @@
       '<ol>' +
       '<li><b>My turn.</b> Say ' + q(what) + ' yourself, clearly, once.</li>' +
       '<li><b>Together.</b> ' + q('Say it with me') + ' — then both say it.</li>' +
-      '<li><b>Your turn.</b> ' + q('Now you') + ' — let her do it alone.</li>' +
-      '<li>If she gets it, say <b>yes, that is it</b> and carry on. This one will come back later in the lesson.</li>' +
+      '<li><b>Your turn.</b> ' + q('Now you') + ' — let them do it alone.</li>' +
+      '<li>If they get it, say <b>yes, that is it</b> and carry on. This one will come back later in the lesson.</li>' +
       '</ol>' +
-      '<div class="actions" style="margin-top:14px;justify-content:flex-start">' +
-      '<button class="btn btn-good" data-act="fixed">Done, carry on</button></div>', 'fix');
+      '<div class="actions" style="margin-top:16px">' +
+      '<button class="btn btn-good btn-big" data-act="fixed">Done, carry on</button></div>', 'fix');
   }
 
   function buttons(extra) {
@@ -315,8 +325,8 @@
       '<div class="card wrap-narrow">' +
       adult(q('Read this word.')) +
       child(q(w.word)) +
-      tip('If she stalls', '<p>Do not say the word for her. Tap <b>Sound it out</b> and slide ' +
-        'your finger — she almost always gets there. Then have her read it again, whole, from the top.</p>') +
+      tip('If they stall', '<p>Do not say the word for them. Tap <b>Sound it out</b> and slide ' +
+        'your finger — they almost always get there. Then have them read it again, whole, from the top.</p>') +
       '</div>' +
       buttons('<button class="btn" data-act="soundout">Sound it out</button>' +
         (RC.audio.canSpeak ? '<button class="btn btn-plain" data-act="say" data-word="' +
@@ -331,9 +341,9 @@
       '<div class="card wrap-narrow">' +
       adult('This one is tricky — the letters do not play fair. It says ' + q(t.word) + '.') +
       child(q(t.word)) +
-      tip('Tell her this', '<p>' + esc(t.note) + '</p>' +
+      tip('Tell them this', '<p>' + esc(t.note) + '</p>' +
         '<p style="margin-top:8px">Say plainly: <b>this word breaks the rules, so we just learn it.</b> ' +
-        'Knowing that the rules normally hold is what keeps her trusting them.</p>') +
+        'Knowing that the rules normally hold is what keeps a child trusting them.</p>') +
       '</div>' + buttons();
   }
 
@@ -350,11 +360,11 @@
       '<div class="card wrap-narrow">' +
       adult(q('Your turn. Read it to me.')) +
       child('Reads the whole line.') +
-      tip('Then do this', '<p>When she gets it, say <b>again, a little faster</b> and have her read it ' +
+      tip('Then do this', '<p>When they get it, say <b>again, a little faster</b> and have them read it ' +
         'twice more. Sounding a word out is not reading it; reading is knowing it on sight, and that ' +
         'only comes from repeats.</p>' +
         '<p style="margin-top:8px">Words with a <span class="chip chip-tricky">yellow</span> line under ' +
-        'them are tricky words — just tell her those.</p>') +
+        'them are tricky words — just tell them those.</p>') +
       '</div>' + buttons();
   }
 
@@ -368,7 +378,7 @@
         '<div class="card wrap-narrow" style="display:grid;gap:14px;justify-items:center;text-align:center">' +
         '<div style="width:120px;height:120px">' + art.animal(animal) + '</div>' +
         '<h2 style="font-size:var(--step-3);font-family:var(--child-font);font-weight:400">' + esc(st.title) + '</h2>' +
-        '<p class="note">' + st.lines.length + ' lines, all in sounds she knows.</p>' +
+        '<p class="note">' + st.lines.length + ' lines, all in sounds they know.</p>' +
         '</div>' +
         '<div class="actions"><button class="btn btn-primary btn-big" data-act="storynext">Begin</button></div>';
     }
@@ -379,7 +389,7 @@
       '<div class="card wrap-narrow">' +
       adult(i === 1 ? q('Read the first line.') : q('And the next one.')) +
       child('Reads the line.') +
-      (last ? tip('At the end', '<p>Ask her one question about it — ' + q('why did the hen keep going?') +
+      (last ? tip('At the end', '<p>Ask one question about it — ' + q('why did the hen keep going?') +
         ' Decoding is only half of reading; the other half is caring what happened.</p>') : '') +
       '</div>' +
       '<div class="actions">' +
@@ -452,9 +462,9 @@
       '<button class="btn" data-act="restart">Another lesson</button>' +
       '<button class="btn" data-act="go" data-to="map">The map</button>' +
       '</div>' +
-      '<p class="note" style="max-width:42ch">There is no daily limit — if she is still keen, go ' +
-      'straight into another one. But the oldest trick in teaching is real: stopping while she ' +
-      'still wants another go is what makes her ask for it tomorrow.</p>' +
+      '<p class="note" style="max-width:42ch">There is no daily limit — if they are still keen, go ' +
+      'straight into another one. But the oldest trick in teaching is real: stopping while they ' +
+      'still want another go is what makes them ask for it tomorrow.</p>' +
       '</div></div>';
   };
 
@@ -463,7 +473,7 @@
   /* =================================================================== */
   /* This is the one screen where the illustration is the point, so it gets
      the whole left column. A child should be able to put a finger on where
-     she is; a parent should be able to read, beside it, exactly what that
+     they are; a parent should be able to read, beside it, exactly what that
      stop is teaching and roughly how long it takes. */
   UI.map = function () {
     var p = store.active(), pr = eng.progress(p), w = wd(p);
@@ -510,7 +520,7 @@
 
       '<div class="card" style="text-align:left;display:grid;gap:10px">' +
       '<h2 style="font-size:var(--step-1)">Where the time goes</h2>' +
-      '<p class="note">Levels 1 and 2 are the slow ones — blending is the hardest thing she will ' +
+      '<p class="note">Levels 1 and 2 are the slow ones — blending is the hardest thing they will ' +
       'ever do in reading, and everything after it is easier. Level 5 (four sounds in a row) is the ' +
       'other place children stall. If a level takes three weeks, that is normal and it is not a ' +
       'problem.</p>' +
@@ -676,7 +686,7 @@
       '</div>' +
       '<p class="note">Andika is built for literacy learners: its l, I and 1 cannot be confused and b/d ' +
       'are clearly different. Quicksand uses the single-storey <b>a</b> and <b>g</b> that most ' +
-      'handwriting programmes teach. Pick whichever matches what she writes.</p></div>' +
+      'handwriting programmes teach. Pick whichever matches what they write.</p></div>' +
       '<div class="field"><label>Evening</label><div class="seg">' +
       '<button type="button" data-act="evening" data-v="off" aria-pressed="' + (prefs.evening !== 'on') + '">Daylight</button>' +
       '<button type="button" data-act="evening" data-v="on" aria-pressed="' + (prefs.evening === 'on') + '">Dimmed</button>' +
@@ -692,7 +702,7 @@
       'identical in all four \u2014 this is colour, scenery and the shape of the climb.</p>' +
       worldPicker(p.world, p.level) +
       '<p class="note">Progress is kept per level, not per world, so changing this ' +
-      'loses nothing: she arrives at the same stop on the new map.</p>' +
+      'loses nothing: they arrive at the same stop on the new map.</p>' +
       '</div>' +
 
       '<div class="card" style="display:grid;gap:14px;text-align:left">' +
@@ -718,7 +728,7 @@
       '(t, p, b) later. Look-alike letters kept far apart — <b>d</b> is the seventh sound and ' +
       '<b>b</b> the fifteenth, on purpose. Blending taught as its own skill before any word reading. ' +
       'Nothing new while three things are still shaky. Every sound comes back after a gap, and ' +
-      'anything she misses comes back sooner.</p>' +
+      'anything they miss comes back sooner.</p>' +
       '<p class="note">The sequence follows Carnine’s Direct Instruction order for the letters, ' +
       'and the standard structured-literacy progression after that. The correction script — model, ' +
       'together, your turn — is Engelmann’s.</p>' +

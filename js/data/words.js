@@ -73,8 +73,8 @@
    * being suspended for this one word. */
   var TRICKY = [
     { word: 'a',    after: 4,  say: 'uh',   note: 'In a sentence we say it quickly, "uh".' },
-    { word: 'I',    after: 14, say: 'eye',  note: 'The only capital letter she needs early. It says its name.' },
-    { word: 'is',   after: 16, say: 'iz',   note: 'The s says "zzz" here. Just tell her.' },
+    { word: 'I',    after: 14, say: 'eye',  note: 'The only capital letter they need early. It says its name.' },
+    { word: 'is',   after: 16, say: 'iz',   note: 'The s says "zzz" here. Just tell them.' },
     { word: 'the',  after: 18, say: 'thuh', note: 'Needs th. Say "thuh" — we just learn this one by sight.' },
     { word: 'his',  after: 18, say: 'hiz',  note: 'Another s saying "zzz".' },
     { word: 'has',  after: 18, say: 'haz',  note: 'Another s saying "zzz".' },

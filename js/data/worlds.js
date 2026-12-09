@@ -69,8 +69,8 @@
     name: 'The Great Tree',
     who: 'The neutral one',
     blurb: 'An oak, climbed from the roots to the highest branch. Fifteen branches, ' +
-      'and somebody living on each one. The whole climb fits on one screen, so she can ' +
-      'always see how far she has come and exactly what is next.',
+      'and somebody living on each one. The whole climb fits on one screen, so a child can ' +
+      'always see how far they have come and exactly what is next.',
     swatch: ['#4E7A3A', '#8FB356', '#C8A24A', '#6B4A2E', '#FFFDF4'],
     stops: ['The Roots', 'The Beetle Hollow', 'The Mouse Door', 'First Branch',
       'The Mossy Fork', 'The Squirrel Larder', 'The Woodpecker Tree', 'The Big Bend',
@@ -217,7 +217,7 @@
     who: 'The adventure one',
     blurb: 'An expedition up the river, from the open sea to the spring it starts from. ' +
       'Fifteen bends, every one of them somewhere new — harbour, marsh, rapids, the ' +
-      'waterfall she has to get past — and snow on the peaks at the top.',
+      'waterfall to get past — and snow on the peaks at the top.',
     swatch: ['#1D6E7A', '#3FA3A8', '#E2702F', '#2E4A3C', '#FFFCF2'],
     stops: ['The Open Sea', 'The River Mouth', 'The Harbour', 'The Mill',
       'The Heron Marsh', 'The Wide Water', 'The Old Bridge', 'The Otter Bank',
@@ -236,7 +236,7 @@
        bends together or flattens the middle, and a river wants even spacing with
        a proper swing to it. Listed from the spring down, then reversed, because
        every world in the app climbs: stop one at the bottom of the map, stop
-       fifteen at the top. So she travels UP the river, sea to source. */
+       fifteen at the top. So the journey runs UP the river, sea to source. */
     nodes: function () {
       return [[74, 18], [66, 28], [71, 39], [63, 49], [50, 56], [36, 61], [27, 71],
               [32, 82], [45, 88], [57, 95], [62, 106], [54, 117], [40, 125],
@@ -515,15 +515,15 @@
   W.islands.rider = function (x, y) { return W.river.rider(x, y); };
 
   /* =================================================================== *
-   * 7. THE GARDEN — she plants a seed and grows it for a year.           *
+   * 7. THE GARDEN — a seed planted on day one, grown for a year.               *
    * =================================================================== */
   W.garden = {
     id: 'garden',
     name: 'The Garden',
     who: 'The quiet one',
-    blurb: 'She plants a seed on lesson one and grows it. Seed, shoot, first leaf, bud, ' +
+    blurb: 'A seed goes in on lesson one and grows. Seed, shoot, first leaf, bud, ' +
       'flower, and a garden filling up with bees and butterflies behind it. The metaphor ' +
-      'for what is actually happening is exact — and the growth is visibly caused by her.',
+      'for what is actually happening is exact — and the growth is visibly caused by the child.',
     swatch: ['#4E8A3E', '#9ECE62', '#E8A33C', '#D4608E', '#FFFDF2'],
     stops: ['The Seed', 'The First Root', 'The Shoot', 'Out of the Soil',
       'The First Leaf', 'The Second Leaf', 'The Tall Stem', 'The Side Shoot',
@@ -654,8 +654,8 @@
     },
 
     islands: {
-      /* the three layers are open water, nearer water, then the sand she
-         is standing on — a coast read as hills, which is what it is */
+      /* the three layers are open water, nearer water, then the sand
+         underfoot — a coast read as hills, which is what it is */
       hills: ['#7FD4D4', '#49B5BE', '#E8C47A'],
       sky: sunAndClouds,
       ground: function () {
@@ -704,7 +704,7 @@
   };
 
   /* The sticker creatures, in the order they arrive. A child meets the one
-     that belongs to where she is, so the shelf fills up as a cast rather
+     that belongs to where they are, so the shelf fills up as a cast rather
      than as a random drawer of animals. */
   var CREATURES = {
     oak:     ['hedgehog', 'owl', 'fox', 'deer', 'bear', 'rabbit', 'cat', 'frog', 'duck', 'whale'],

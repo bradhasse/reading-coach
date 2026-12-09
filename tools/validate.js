@@ -1,7 +1,7 @@
 /* Curriculum validator. Run with:  node tools/validate.js
  *
  * Checks the one rule the whole programme depends on: a child is never shown
- * a word containing a sound she has not been taught.
+ * a word containing a sound the child has not been taught.
  */
 global.window = {};
 require('../js/data/phonemes.js');
