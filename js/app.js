@@ -163,7 +163,11 @@
   function startLesson(fresh) {
     var p = store.active();
     if (!p) return go('home');
-    if (fresh || !p.session || p.session.i >= p.session.acts.length) {
+    /* A finished session is kept so the reward screen can be re-rendered,
+       but it must never be resumed: its last act is the reward itself, so
+       resuming it just showed that screen again and there was no way to
+       ever start a second lesson. */
+    if (fresh || !p.session || p.session.finished || p.session.i >= p.session.acts.length) {
       p.session = {
         acts: eng.buildLesson(p, store.prefs().minutes),
         i: 0, right: 0, wrong: 0, line: 0, requeued: {},

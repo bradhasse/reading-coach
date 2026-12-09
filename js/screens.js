@@ -83,7 +83,12 @@
     var pr = eng.progress(p);
     var L = lv.get(p.level);
     var w = wd(p);
-    var resumable = p.session && p.session.i < p.session.acts.length - 1;
+    /* "Today's lesson" implied one a day and there is no such limit: do three
+       in a row if she is enjoying it. The number says which one is next, so
+       the count visibly moves every time she finishes one. */
+    var resumable = p.session && !p.session.finished &&
+      p.session.i < p.session.acts.length - 1;
+    var nextNo = p.lessonNo + 1;
 
     return '<div class="wrap screen" style="gap:24px">' +
       '<div class="brand"><h1>Reading Coach</h1>' +
@@ -111,7 +116,7 @@
       esc(pr.nextMilestone.label.toLowerCase()) + '</b>.</p>' +
       '</div>' +
       '<button class="btn btn-primary btn-big" data-act="start">' +
-      (resumable ? 'Carry on with today' : "Start today's lesson") + '</button>' +
+      (resumable ? 'Carry on with lesson ' + nextNo : 'Start lesson ' + nextNo) + '</button>' +
       (resumable ? '<button class="btn btn-plain" data-act="restart">Start a fresh lesson instead</button>' : '') +
       '</div>' +
 
@@ -128,7 +133,7 @@
     return '<form class="card" data-act="addkid" style="display:grid;gap:16px;text-align:left">' +
       '<h2 style="font-size:var(--step-2)">Who is reading?</h2>' +
       '<div class="field"><label for="kid-name">First name</label>' +
-      '<input id="kid-name" name="name" maxlength="24" required placeholder="Chloe" autocomplete="off"></div>' +
+      '<input id="kid-name" name="name" maxlength="24" required autocomplete="off"></div>' +
       '<div class="field"><label>Pick an animal</label>' +
       '<div class="seg" role="radiogroup">' + art.animals.map(function (a, i) {
         return '<button type="button" class="seg-animal" data-animal="' + a + '" aria-pressed="' +
@@ -185,7 +190,7 @@
       '<li><b>My turn.</b> Say ' + q(what) + ' yourself, clearly, once.</li>' +
       '<li><b>Together.</b> ' + q('Say it with me') + ' — then both say it.</li>' +
       '<li><b>Your turn.</b> ' + q('Now you') + ' — let her do it alone.</li>' +
-      '<li>If she gets it, say <b>yes, that is it</b> and carry on. This one will come back later today.</li>' +
+      '<li>If she gets it, say <b>yes, that is it</b> and carry on. This one will come back later in the lesson.</li>' +
       '</ol>' +
       '<div class="actions" style="margin-top:14px;justify-content:flex-start">' +
       '<button class="btn btn-good" data-act="fixed">Done, carry on</button></div>', 'fix');
@@ -405,13 +410,16 @@
       (running
         ? '<button class="btn btn-good btn-big" data-act="flstop">Done</button>'
         : '<button class="btn btn-primary btn-big" data-act="flstart">Start the clock</button>' +
-          '<button class="btn btn-plain" data-act="yes">Skip this today</button>') +
+          '<button class="btn btn-plain" data-act="yes">Skip this one</button>') +
       '</div>';
   }
 
   /* ---- done ---------------------------------------------------------- */
   function rDone(p, act, s) { return UI.renderDone(p, s); }
 
+  /* This screen is the only one with three things to offer at once, and at
+     620px the row of buttons came two pixels short of fitting. It gets the
+     wider column; everything inside it has its own measure anyway. */
   UI.renderDone = function (p, s) {
     var right = s.right || 0, wrong = s.wrong || 0;
     var total = right + wrong;
@@ -421,7 +429,7 @@
     var levelled = s.levelledUp;
     var newSticker = s.newSticker;
 
-    return '<div class="wrap-narrow screen" style="gap:22px">' +
+    return '<div class="wrap screen" style="gap:22px">' +
       '<div class="reward">' +
       '<div class="stars">' + [0, 1, 2].map(function (i) {
         return '<span class="' + (i < stars ? 'pop' : '') + '">' + art.star(i < stars) + '</span>';
@@ -440,10 +448,12 @@
         return '<span class="' + (p.stickers.indexOf(a) === -1 ? 'locked' : '') + '">' + art.animal(a) + '</span>';
       }).join('') + '</div>' : '') +
       '<div class="row">' +
-      '<button class="btn btn-primary btn-big" data-act="go" data-to="home">Finish</button>' +
-      '<button class="btn" data-act="go" data-to="map">See how far she has come</button>' +
+      '<button class="btn btn-primary btn-big" data-act="go" data-to="home">Finish for now</button>' +
+      '<button class="btn" data-act="restart">Another lesson</button>' +
+      '<button class="btn" data-act="go" data-to="map">The map</button>' +
       '</div>' +
-      '<p class="note" style="max-width:40ch">Stop here even if she wants more. Finishing while she ' +
+      '<p class="note" style="max-width:42ch">There is no daily limit — if she is still keen, go ' +
+      'straight into another one. But the oldest trick in teaching is real: stopping while she ' +
       'still wants another go is what makes her ask for it tomorrow.</p>' +
       '</div></div>';
   };

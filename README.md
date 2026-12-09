@@ -24,12 +24,17 @@ Fork it, change it, use it with your own children. It is MIT licensed.
 
 1. Open it on an iPad. Tap **Share → Add to Home Screen** so it opens full-screen.
 2. Tap **Add another reader** and type your child's name.
-3. Tap **Start today's lesson**.
+3. Tap **Start lesson 1**.
 4. **Read the blue lines out loud.** The orange lines are what she says back.
 5. Tap **Got it** if she got it. Tap **Try again** if she didn't — the app will show
    you the exact words to fix it.
-6. When it says the lesson is done, **stop**, even if she wants more. Finishing while
-   she still wants another go is what makes her ask for it tomorrow.
+6. When the lesson ends, tap **Finish for now** — or **Another lesson** if she is
+   still keen. There is no daily limit. But stopping while she still wants another go
+   is what makes her ask for it tomorrow, so the default is to stop.
+
+The button on the home screen always names the next lesson — *Start lesson 12* — so
+you can see the count move. Levels come up on their own, once she is solid on
+everything in the one she is on.
 
 That is the whole thing. You never have to decide what to teach.
 
