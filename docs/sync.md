@@ -47,13 +47,18 @@ Two implementations, same two routes:
 
 | | Where | Free limits | The catch |
 |---|---|---|---|
-| **`worker/`** | Cloudflare Worker + D1 | 5M row reads, 100k writes a day, 5 GB | A Cloudflare account to create. |
-| **`server-vercel/`** | Vercel function + Supabase | generous | Supabase pauses free projects after a week idle. |
+| **`worker/`** | Cloudflare Worker + D1 | 5M row reads, 100k writes a day, 5 GB | An account to create. |
+| **`server-vercel/`** | Vercel function + Supabase | generous | Pauses after a week with no database activity. |
 
-Cloudflare is the recommendation, because nothing has to keep it awake. The
-Vercel one exists because the Passing Notes scheduler already runs on that
-stack — if this table goes into a Supabase project something else keeps
-busy, the pause problem never arrives.
+**Use whichever you already have an account for.** Both are two routes and
+one table; neither is interesting enough to be worth signing up for.
+
+The pause used to be the reason to prefer Cloudflare, and on a closer read it
+mostly is not. Supabase counts *database* activity and asks for roughly a few
+requests a day over a week. This app queries on every open and every finished
+lesson, so ordinary use keeps the project awake by itself. It only pauses if
+everything on that project goes quiet for a week — and then the app carries
+on locally, Supabase emails first, and one click restores it.
 
 ---
 

@@ -112,9 +112,9 @@ solid. That is all it should ever hold — no surname, no school, no birthday, n
 ### Two iPads, one child
 
 There is now real sync, and it is **off until you set it up**. It needs a small server
-of your own: `worker/` (Cloudflare, recommended — nothing has to keep it awake) or
-`server-vercel/` (Vercel + Supabase, if you already run that). About fifteen minutes,
-steps in [worker/README.md](worker/README.md).
+of your own — two are included, and you want whichever you already have an account
+for: `server-vercel/` (a Vercel function + Supabase) or `worker/` (a Cloudflare Worker
++ D1). About fifteen minutes either way, steps in [worker/README.md](worker/README.md).
 
 Then **Settings → Sync between iPads**: paste the address, tap **Make a code**, and type
 that same code into the other iPad. It syncs when the app opens and when a lesson

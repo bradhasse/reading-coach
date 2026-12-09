@@ -29,6 +29,24 @@ function db() {
 
 const isId = (s) => typeof s === "string" && /^[a-f0-9]{64}$/.test(s);
 
+/**
+ * The ciphertext, however this runtime chose to hand it over.
+ *
+ * Vercel's Node runtime parses JSON and form bodies for you and leaves
+ * everything else alone, so for our text/plain PUT `req.body` may be a
+ * string, a Buffer, or missing entirely with the bytes still on the
+ * stream. Next.js-style `export const config` does not apply to a plain
+ * function, so this reads all three cases rather than trusting one.
+ */
+async function rawBody(req) {
+  if (typeof req.body === "string") return req.body;
+  if (Buffer.isBuffer(req.body)) return req.body.toString("utf8");
+  if (req.body && typeof req.body === "object") return JSON.stringify(req.body);
+  let out = "";
+  for await (const chunk of req) out += chunk;
+  return out;
+}
+
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,PUT,OPTIONS");
@@ -53,7 +71,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "PUT") {
-      const body = typeof req.body === "string" ? req.body : "";
+      const body = await rawBody(req);
       if (!body) return res.status(400).json({ error: "empty" });
       if (body.length > MAX_BODY) return res.status(413).json({ error: "too big" });
       const updated = Date.now();
@@ -71,6 +89,3 @@ export default async function handler(req, res) {
 
   return res.status(405).json({ error: "method" });
 }
-
-/* Vercel parses JSON bodies by default; we want the raw ciphertext. */
-export const config = { api: { bodyParser: { type: "text/plain", sizeLimit: "1mb" } } };

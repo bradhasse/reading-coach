@@ -1,0 +1,10 @@
+{
+  "name": "reading-coach-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two routes and one table, so two iPads can share a child's progress.",
+  "dependencies": {
+    "@supabase/supabase-js": "2.45.4"
+  }
+}

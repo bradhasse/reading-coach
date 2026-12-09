@@ -6,9 +6,13 @@ and works perfectly well with neither.
 Read [../docs/sync.md](../docs/sync.md) first for what is actually being
 stored and why it is unreadable.
 
+**Which one:** whichever you already have an account for. If that is Vercel
+and Supabase, use Option B and skip Option A entirely — see the note at the
+bottom of it about pausing, which is less of a problem than it first looks.
+
 ---
 
-## Option A — Cloudflare Worker + D1 *(recommended)*
+## Option A — Cloudflare Worker + D1
 
 Nothing to keep awake, and the free limits are far beyond one family:
 5 million rows read and 100,000 written a day, 5 GB.
@@ -41,12 +45,20 @@ never the browser.
 4. The server address is `https://your-app.vercel.app/api/sync` — the app
    recognises that shape and calls it correctly.
 
-**One caveat worth knowing.** Supabase pauses free projects after a week of
-inactivity, and a paused project has to be restored by hand. If this table
-lives in a project something else keeps busy, that never bites. If it lives
-in a project of its own and the family takes a fortnight off, sync will be
-asleep when they come back — the app carries on from local storage, but the
-two iPads stop talking until the project is woken.
+**About the pausing, which matters less than it sounds.** Supabase pauses a
+free project after a week with too little *database* activity, and a paused
+project is restored by hand from the dashboard. Their docs put the bar at
+roughly a few database requests a day over the previous week.
+
+Reading Coach clears that bar on its own. It queries the database every time
+the app opens and every time a lesson finishes, so a family doing most days
+keeps the project awake without anything else running. Sharing a project with
+something else busy makes it safer still.
+
+It only bites if **everything** on that project goes quiet for a week — a
+long holiday, say. Supabase emails a warning first. If it does happen: the
+app keeps working from local storage throughout, the two iPads simply stop
+agreeing, and one click in the dashboard brings it back.
 
 ---
 
