@@ -6,5 +6,8 @@
   "description": "Two routes and one table, so two iPads can share a child's progress.",
   "dependencies": {
     "@supabase/supabase-js": "2.45.4"
+  },
+  "scripts": {
+    "test": "node test.mjs"
   }
 }
