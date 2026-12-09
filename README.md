@@ -112,13 +112,19 @@ solid. That is all it should ever hold — no surname, no school, no birthday, n
 ### Two iPads, one child
 
 Open **Settings → Same child, two iPads** and tap **Turn on syncing**. You get a
-twelve-character family code. On the other iPad, tap **I already have a code** and type
-it in. That is the whole thing — no account, no password, no sign-up, nothing to
-install, nothing to pay for.
+four-character family code, like `7KQ2`. On the other iPad, tap **I already have a
+code** and type it in. That is the whole thing — no account, no password, no sign-up,
+nothing to install, nothing to pay for.
 
-Write the code down. It is the only key to that family's progress, there is no account
-to recover it from, and nobody can look it up — not even me, because the server never
-receives it.
+Write the code down. It is the only way back to that family's progress, there is no
+account to recover it from, and nobody can look it up — not even me, because the
+server never receives it.
+
+Four characters is a deliberate trade. It is short enough to read off one screen and
+type into another while holding a small child, and short enough that somebody
+determined could try all million of them and read what is there. That is the reason
+this app holds a first name, a level number and nothing else — and the reason to keep
+it that way.
 
 A server is already running at the address the app ships with, so a family setting this
 up has nothing to deploy. Families cannot see each other: the storage key and the

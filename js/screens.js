@@ -511,19 +511,26 @@
      and the day it is not, it is gone without warning. So: once there are
      lessons worth losing, say so, and make the fix one tap. */
   function backupNudge() {
+    /* Once an iPad is syncing, this card is lying: progress is not kept
+       in this browser only, and nagging about a file is noise. Offer the
+       thing that actually fixes it instead, and only to people who have
+       not already fixed it. */
+    if (RC.sync.on()) return '';
+
     var n = store.unbacked();
     if (n < 5) return '';
     var last = store.lastBackup();
     return '<div class="card nudge">' +
-      '<b>Save a backup</b>' +
+      '<b>This is only on this iPad</b>' +
       '<p class="note">' + n + ' lesson' + (n === 1 ? '' : 's') +
-      ' since the last one. Progress is kept in this browser only &mdash; a cleared ' +
-      'browser, a new iPad, or iOS tidying up after a few unused weeks all lose it. ' +
-      'The file goes to Files or iCloud Drive, where the other iPad can open it.' +
+      ' since the last backup. A cleared browser, a new iPad, or iOS tidying up after ' +
+      'a few unused weeks would take all of it. Turning on syncing is one tap and ' +
+      'fixes it for good; a backup file does the same job by hand.' +
       (last ? ' Last backup: ' + new Date(last).toLocaleDateString() + '.' : '') + '</p>' +
       '<div class="row" style="justify-content:flex-start">' +
-      '<button class="btn btn-good" data-act="export">Save a backup</button>' +
-      '<button class="btn btn-plain" data-act="go" data-to="settings">Not now</button>' +
+      '<button class="btn btn-good" data-act="go" data-to="settings">Turn on syncing</button>' +
+      '<button class="btn" data-act="export">Save a backup</button>' +
+      '<button class="btn btn-plain" data-act="dismissnudge">Not now</button>' +
       '</div></div>';
   }
 
@@ -775,12 +782,12 @@
        accounts, nothing to explain to another family. */
     var body = UI.state.askCode
       ? '<p class="note">Type the code from the iPad that already has this ' +
-        'child on it. Dashes and capitals do not matter.</p>' +
+        'child on it. Capitals do not matter.</p>' +
 
         '<div class="field"><label for="sync-code">Family code</label>' +
         '<input id="sync-code" data-act="synccode" autocomplete="off" ' +
         'spellcheck="false" autocapitalize="characters" maxlength="14" ' +
-        'placeholder="ABCD-EFGH-JKLM" value="' + esc(S.pretty(code)) + '"></div>' +
+        'placeholder="7KQ2" value="' + esc(S.pretty(code)) + '"></div>' +
 
         '<div class="row" style="justify-content:flex-start">' +
         '<button class="btn btn-good" data-act="joincode">Join</button>' +
@@ -793,9 +800,9 @@
 
         '<div class="famcode">' + esc(S.pretty(code)) + '</div>' +
 
-        '<p class="note">Write it down somewhere. It is the only key to this family\u2019s ' +
-        'progress \u2014 there is no account to recover it from, and nobody can look it up ' +
-        'for you, including me.</p>' +
+        '<p class="note">Write it down. It is the only way back to this family\u2019s ' +
+        'progress \u2014 there is no account to recover it from, and nobody can look it ' +
+        'up for you, including me.</p>' +
 
         '<div class="row" style="justify-content:flex-start">' +
         '<button class="btn btn-good" data-act="syncnow">Sync now</button>' +
@@ -819,21 +826,19 @@
         : hasCode ? (when ? 'Last synced ' + esc(when) + '.' : 'Not synced yet.')
                   : '') + '</p>' +
 
-      '<p class="note"><b>What the server can see:</b> nothing. The code never leaves ' +
-      'this iPad, and what is sent is scrambled with a key made from it. Somebody who ' +
-      'copied the whole database would learn how many families use it and roughly when ' +
-      'each last finished a lesson \u2014 not a name, not a level, not a word. Even so: ' +
-      'assume anything that leaves the iPad can be read, and keep putting nothing ' +
-      'private in.</p>' +
-
-      '<p class="note"><b>What it does not carry:</b> recorded sounds, which stay on the ' +
-      'iPad they were made on, and this screen\u2019s own settings \u2014 an iPad at bedtime ' +
-      'wants different ones from an iPad at the kitchen table.</p>' +
-
-      '<details class="note"><summary>Use your own server</summary>' +
-      '<p class="note">Not needed. Only if you would rather not use mine, or you have ' +
-      'forked this \u2014 <b>worker/</b> and <b>server-vercel/</b> in the repo each deploy ' +
-      'in about fifteen minutes.</p>' +
+      '<details class="note"><summary>What the server can and cannot see</summary>' +
+      '<p class="note">What is sent is scrambled with a key made from the code, and the ' +
+      'code itself never leaves this iPad. But it is only four characters, so somebody ' +
+      'determined could try every one of them and read what is there. That is the trade ' +
+      'for a code you can read out loud, and it is exactly why this app holds a first ' +
+      'name, a level number and nothing else. Keep it that way: no surname, no school, ' +
+      'no birthday.</p>' +
+      '<p class="note">It does not carry recorded sounds, which stay on the iPad they were ' +
+      'made on, or this screen\u2019s settings \u2014 an iPad at bedtime wants different ones ' +
+      'from an iPad at the kitchen table.</p>' +
+      '<p class="note">Not needed, but if you would rather not use my server, or you have ' +
+      'forked this: <b>worker/</b> and <b>server-vercel/</b> in the repo each deploy in ' +
+      'about fifteen minutes. Clearing this box turns syncing off altogether.</p>' +
       '<div class="field"><label for="sync-url">Server address</label>' +
       '<input id="sync-url" data-act="syncurl" type="url" inputmode="url" ' +
       'autocomplete="off" spellcheck="false" ' +
@@ -910,22 +915,8 @@
 
       '<div class="card" style="display:grid;gap:14px;text-align:left">' +
       '<h2 style="font-size:var(--step-1)">Keeping progress safe</h2>' +
-      '<p class="note"><b>On this device, it saves itself.</b> Every tap is written straight ' +
-      'away, twice, in two different places in the browser. Closing the app, locking the ' +
-      'iPad or running out of battery mid-lesson loses nothing &mdash; it reopens on the same ' +
-      'screen.</p>' +
-      '<p class="note"><b>It does not follow you to another device.</b> There is no account ' +
-      'and no server &mdash; that is what makes this free and private, and it is the price. ' +
-      'A cleared browser, a replaced iPad, or iOS reclaiming space after a few unused weeks ' +
-      'will take it. Save a backup and that stops being true.</p>' +
-      '<p class="note"><b>Keep it boring on purpose.</b> This app holds a first name, a level '
-      + 'number and a list of which letters are solid. That is all it should ever hold \u2014 '
-      + 'no surname, no school, no birthday. There is no account here and nothing to sign in '
-      + 'to; syncing uses one code and no password. Even so, treat anything that leaves this '
-      + 'iPad as readable by a stranger, and keep what goes in dull.</p>' +
-      '<p class="note">The file goes wherever you keep files &mdash; put it in iCloud Drive and ' +
-      'the other iPad can open it from there. Importing merges: the same child is updated, ' +
-      'a new one is added. Recorded sounds stay on the device they were made on.</p>' +
+      '<p class="note">Saved on this iPad as you go. A backup is the spare copy, ' +
+      'for if the iPad is replaced or the browser is cleared.</p>' +
       (store.lastBackup()
         ? '<p class="note"><b>Last backup:</b> ' + new Date(store.lastBackup()).toLocaleString() +
           ', ' + store.unbacked() + ' lesson' + (store.unbacked() === 1 ? '' : 's') + ' ago.</p>'
@@ -938,6 +929,17 @@
       '<button class="btn btn-plain" data-act="pasteopen">Paste a backup</button>' +
       '</div>' +
       '<p class="note" id="io-msg" aria-live="polite"></p>' +
+      '<details class="note"><summary>What is saved, and where</summary>' +
+      '<p class="note">Every tap is written straight away, twice, in two places in the ' +
+      'browser, so closing the app or a flat battery mid-lesson loses nothing. What can ' +
+      'take it: a cleared browser, a replaced iPad, or iOS reclaiming space after a few ' +
+      'unused weeks. Syncing or a backup file both stop that mattering.</p>' +
+      '<p class="note">The file goes wherever you keep files \u2014 put it in iCloud Drive and ' +
+      'another iPad can open it from there. Importing merges: the same child is updated, a ' +
+      'new one is added. Recorded sounds stay on the iPad they were made on.</p>' +
+      '<p class="note">This app holds a first name, a level number and a list of which ' +
+      'letters are solid. That is all it should ever hold \u2014 no surname, no school, no ' +
+      'birthday.</p></details>' +
       '</div>' +
 
       '<div class="card" style="display:grid;gap:12px;text-align:left">' +

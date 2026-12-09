@@ -27,8 +27,13 @@ the one that does not depend on any of that being right.
   none to reuse. A family code is generated for you, it is used nowhere else,
   and it is not registered with anybody. Nothing to remember, nothing to
   recycle, nothing to leak from somewhere unrelated.
-- The code is the one thing worth guarding, because it is the only key to a
-  family's progress and the only way back to it. Write it down.
+- The code is the one thing worth keeping, because it is the only way back
+  to a family's progress. Write it down.
+- It is **four characters**, so it is guessable on purpose. The id is a
+  plain hash of it, so anyone can enumerate every code in use and then
+  unscramble the handful that exist. That is the price of something an
+  adult can read aloud, and it is why the only thing in here is a first
+  name and a level number.
 
 The app holds a first name, a level number and a list of which letters are
 solid. There is no reason for it ever to hold more, and no feature is worth

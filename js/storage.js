@@ -220,7 +220,32 @@
         if (!r.world) r.world = 'oak';
         var at = -1;
         d.profiles.forEach(function (q, i) { if (q.id === r.id) at = i; });
-        if (at < 0) { d.profiles.push(r); return; }
+
+        /* The likeliest way to pair two iPads is to set both up first and
+           think of syncing afterwards \u2014 which means "Chloe" was added
+           twice and has two different ids. Left alone that shows the
+           family two Chloes and no clue which is which.
+
+           So: a local reader of the same name who has never finished a
+           lesson is the same child, typed twice. Fold them together. The
+           nothing-is-ever-deleted rule still holds for everything real,
+           because a reader with no lessons has nothing to delete. */
+        if (at < 0) {
+          var empty = -1;
+          d.profiles.forEach(function (q, i) {
+            if (empty < 0 && !(q.lessonNo > 0) &&
+                String(q.name).trim().toLowerCase() ===
+                String(r.name).trim().toLowerCase()) empty = i;
+          });
+          if (empty >= 0) {
+            var wasActive = d.activeId === d.profiles[empty].id;
+            d.profiles[empty] = r;
+            if (wasActive) d.activeId = r.id;
+            return;
+          }
+          d.profiles.push(r);
+          return;
+        }
         var mine = d.profiles[at];
         var theirs = r;
         var a = mine.lessonNo || 0, b = theirs.lessonNo || 0;

@@ -62,7 +62,16 @@
     sounds: 'sounds', method: 'method', settings: 'settings'
   };
 
+  /* Every screen but home is about a particular reader. Landing on one
+     with no readers \u2014 a cleared browser, a deep link, a fresh install
+     opened at #settings \u2014 used to throw during the first render and
+     leave the app showing "Loading..." for ever, with no way out but
+     editing the URL. Which is to say it broke hardest in exactly the
+     situation the app warns people about. */
+  function needsReader(name) { return name !== 'home' && name !== 'method'; }
+
   function render() {
+    if (needsReader(screen) && !store.active()) screen = 'home';
     var fn = UI[SCREENS[screen] || 'home'];
     view.innerHTML = fn ? fn() : UI.home();
     document.documentElement.setAttribute('data-screen', screen);
@@ -499,6 +508,13 @@
         });
         break;
 
+      case 'dismissnudge':
+        /* Quietly counts as a backup moment: the nudge goes away for
+           another five lessons rather than every single time. */
+        store.markBackedUp();
+        render();
+        break;
+
       case 'usecode':
         UI.state.askCode = true;
         render();
@@ -513,7 +529,7 @@
         var typed = view.querySelector('#sync-code');
         var want = RC.sync.tidy(typed ? typed.value : '');
         if (!RC.sync.valid(want)) {
-          UI.state.syncMsg = 'That code is not quite right \u2014 it is twelve letters ' +
+          UI.state.syncMsg = 'That code is not quite right \u2014 it is four letters ' +
             'and numbers, with no I, O, zero or one in it.';
           render();
           break;

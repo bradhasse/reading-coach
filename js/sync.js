@@ -22,7 +22,26 @@
   /* No I, O, 0 or 1: this gets read off one screen and typed into another,
      usually by an adult holding a small child. */
   var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  var LEN = 12;
+
+  /* Four characters, 32 to choose from: about a million codes.
+   *
+   * Short enough to read off one screen and type into another without
+   * writing it down wrong, which is the only test that matters here.
+   * Four rather than three because of collisions, not secrecy: two
+   * families landing on the same code would see each other's children
+   * merge. Across a hundred families that is roughly one chance in two
+   * hundred at four characters, and better than one in seven at three.
+   *
+   * It is NOT a secret. The id is a plain hash of the code, so anyone can
+   * list every code that exists and then unscramble the handful that do.
+   * That is a deliberate trade for something a four-year-old's parent can
+   * type one-handed, and it is exactly why this app holds a first name and
+   * a level number and nothing else. The UI says so in those words.
+   *
+   * Codes made before this was shortened were twelve characters, so those
+   * are still accepted \u2014 nobody has to re-pair their iPads. */
+  var LEN = 4;
+  var MAX_LEN = 12;
   var ITERATIONS = 200000;
 
   /* A server is already running, so nobody else has to set one up. A family
@@ -57,16 +76,17 @@
 
   /** Accept whatever shape it was typed in: spaces, dashes, lower case. */
   function tidy(code) {
-    return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, LEN);
+    return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, MAX_LEN);
   }
   function pretty(code) {
     var c = tidy(code);
-    return c.length === LEN ? c.slice(0, 4) + '-' + c.slice(4, 8) + '-' + c.slice(8) : c;
+    /* Only long ones need breaking up; a four-character code reads fine. */
+    return c.length === 12 ? c.slice(0, 4) + '-' + c.slice(4, 8) + '-' + c.slice(8) : c;
   }
   function valid(code) {
     var c = tidy(code);
-    if (c.length !== LEN) return false;
-    for (var i = 0; i < LEN; i++) if (ALPHABET.indexOf(c[i]) === -1) return false;
+    if (c.length !== LEN && c.length !== 12) return false;
+    for (var i = 0; i < c.length; i++) if (ALPHABET.indexOf(c[i]) === -1) return false;
     return true;
   }
 
