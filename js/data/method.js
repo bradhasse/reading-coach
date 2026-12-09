@@ -44,7 +44,7 @@
     levels: [
       { n: 1, title: 'First Sounds', adds: 'a m t s i f d r',
         why: 'Eight sounds, not twenty-six, because the real work of level one is ' +
-          'blending — and they can only practise that on sounds they already own. ' +
+          'blending, and they can only practise that on sounds they already own. ' +
           'The continuous ones come first: mmm and sss can be held while you slide ' +
           'them together, and t cannot.' },
       { n: 2, title: 'The Remaining Letters', adds: 'o g l h u c b n k v e w j p y x q z',
@@ -55,7 +55,7 @@
           'possible version of a hard idea, so they meet the idea before it gets hard.' },
       { n: 4, title: 'Two Letters, One Sound', adds: 'sh ch th wh ck ng',
         why: 'The same idea, now with sounds that are genuinely new. This is the ' +
-          'level that unlocks ordinary sentences — almost no real book avoids sh and th.' },
+          'level that unlocks ordinary sentences. Almost no real book avoids sh and th.' },
       { n: 5, title: 'Sounds in a Row', adds: 'nothing new',
         why: 'No new sounds at all. The only new difficulty is length: stop, frog, ' +
           'mask, stump. Children commonly stall here, and asking them to learn a new ' +
@@ -86,7 +86,7 @@
           'their minds. Late on purpose: a child needs to trust letters before letters betray them.' },
       { n: 14, title: 'Word Builders', adds: 'un- re- dis- mis- -er -est -ly -ful',
         why: 'Chunks that carry meaning. This is where they stop decoding long words ' +
-          'and starts recognising their parts — the skill that lasts the rest of school.' },
+          'and starts recognising their parts, the skill that lasts the rest of school.' },
       { n: 15, title: 'The Last Chunks', adds: '-tion -sion -ture eigh ei ough',
         why: 'The endings on the words that look impossible. By here they have the whole ' +
           'code, and this is the polish.' }
@@ -100,7 +100,7 @@
           'letters kept far apart.' },
       { head: 'The correction',
         body: 'Siegfried Engelmann. When they get one wrong you say it, say it with ' +
-          'them, then let them say it alone — and the same item comes back later in the ' +
+          'them, then let them say it alone, and the same item comes back later in the ' +
           'lesson. The app writes that script for you every time.' },
       { head: 'What comes after the alphabet',
         body: 'The UFLI scope and sequence, the standard structured-literacy ' +

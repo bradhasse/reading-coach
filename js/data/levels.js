@@ -27,8 +27,8 @@
     teach: 'This level is 90% blending. Knowing the sounds is easy; pushing them together without stopping is the whole ballgame. Expect to spend two to four weeks here, and do not move on until they can blend a new three-sound word they have never seen.',
     concepts: [{
       id: 'blend', title: 'Blending', icon: 'slide',
-      how: 'Put your finger under the first letter and slide it slowly along while they hold each sound: "mmmaaattt". Then sweep your finger fast and say "now say it fast!" — "mat!"',
-      watch: 'The one thing that must not happen is a pause between sounds. "mmm — aaa — t" is three words, not one. If they pause, do not correct them, just slide your finger more smoothly and model it yourself first.'
+      how: 'Put your finger under the first letter and slide it slowly along while they hold each sound: "mmmaaattt". Then sweep your finger fast and say "now say it fast!", then "mat!"',
+      watch: 'The one thing that must not happen is a pause between sounds. "mmm, aaa, t" is three words, not one. If they pause, do not correct them, just slide your finger more smoothly and model it yourself first.'
     }],
     words: 'at am it if mat sat fat rat ram rim rid dad mad sad sit fit dim did mist fist fast mast raft trim',
     sentences: [],
@@ -39,7 +39,7 @@
   L({
     n: 2, title: 'The Remaining Letters',
     goal: 'Every single letter, and the first real sentences.',
-    teach: 'Twenty-six sounds is a lot, but blending is already in place, so this level moves faster than Level 1. Keep the daily session short even when it is going well — stopping while they still want more is what makes them come back tomorrow.',
+    teach: 'Twenty-six sounds is a lot, but blending is already in place, so this level moves faster than Level 1. Keep the daily session short even when it is going well. Stopping while they still want more is what makes them come back tomorrow.',
     tricky: ['a', 'I', 'the', 'is'],
     words: 'on hot dot got not rod rot top hop mop pop pot pod job jog log dog fog cot cop cod box fox ox nod lot mob rob sob ' +
       'up us mug mud bug bud but bun bus cut cup cub gum gun hug hut hum jug rug run rub sun sum nut tub tug dug fun ' +
@@ -69,8 +69,8 @@
   /* ================================================================== */
   L({
     n: 3, title: 'Double Letters',
-    goal: 'ff, ll, ss, zz — and the day s decides to say "zzz".',
-    teach: 'Nothing new to say out loud here, so this level is a breather. Use it to get them reading <b>fluently</b>: go back through Level 2 words until they read them without sounding out. Speed matters — a child who sounds out every word has no attention left for meaning.',
+    goal: 'ff, ll, ss, zz, and the day s decides to say "zzz".',
+    teach: 'Nothing new to say out loud here, so this level is a breather. Use it to get them reading <b>fluently</b>: go back through Level 2 words until they read them without sounding out. Speed matters. A child who sounds out every word has no attention left for meaning.',
     tricky: ['his', 'has', 'as'],
     concepts: [{
       id: 'fluency', title: 'Reading it again', icon: 'rewind',
@@ -99,8 +99,8 @@
   /* ================================================================== */
   L({
     n: 4, title: 'Two Letters, One Sound',
-    goal: 'sh, ch, th, wh, ck, ng — and the first properly useful sentences.',
-    teach: 'Digraphs are the first time two letters team up, and children take to it quickly if you are consistent: always point at <b>both</b> letters at once and never let them be sounded separately. This level unlocks <b>the</b>, <b>this</b>, <b>that</b>, <b>with</b> — suddenly real sentences are possible.',
+    goal: 'sh, ch, th, wh, ck, ng, and the first properly useful sentences.',
+    teach: 'Digraphs are the first time two letters team up, and children take to it quickly if you are consistent: always point at <b>both</b> letters at once and never let them be sounded separately. This level unlocks <b>the</b>, <b>this</b>, <b>that</b>, <b>with</b>. Suddenly real sentences are possible.',
     tricky: ['to', 'was', 'of', 'said', 'do', 'my', 'wash'],
     words: 'ship shop shed shut shell fish dish wish cash dash mash rush hush shin shot ' +
       'chip chop chin chat chest much such rich lunch bench chug ' +
@@ -129,12 +129,12 @@
   /* ================================================================== */
   L({
     n: 5, title: 'Sounds in a Row',
-    goal: 'No new sounds — four and five sounds in one word. stop, frog, mask, stump.',
-    teach: 'No new letters this whole level. The difficulty is purely memory: they have to hold four sounds in their head while they blend them. This is where children look like they have gone backwards. They have not — the task got harder. Slow the slider down, do fewer words, stay warm.',
+    goal: 'No new sounds, just four and five of them in one word. stop, frog, mask, stump.',
+    teach: 'No new letters this whole level. The difficulty is purely memory: they have to hold four sounds in their head while they blend them. This is where children look like they have gone backwards. They have not. The task got harder. Slow the slider down, do fewer words, stay warm.',
     concepts: [{
       id: 'blends', title: 'Two sounds squashed together', icon: 'stack',
       how: 'For <b>stop</b>, cover the "op" with your thumb and get "st" first. Then uncover and slide the whole word.',
-      watch: 'They will drop the second sound — "sop" for "stop", "sip" for "slip". Do not say "no". Say "listen: sssslllip. Say it with me," then let them do it alone.'
+      watch: 'They will drop the second sound: "sop" for "stop", "sip" for "slip". Do not say "no". Say "listen: sssslllip. Say it with me," then let them do it alone.'
     }],
     words: 'stop drop frog spot slot plot grand plant flat flag glad slam clap trap grab crab snap spin swim twin drip slip trip grin skin skid ' +
       'print mint hint lift gift drift melt belt felt help held kept left best nest rest test vest west pest desk next ' +
@@ -161,7 +161,7 @@
   L({
     n: 6, title: 'The Sneaky e',
     goal: 'Silent e, and five long vowels. cake, kite, home, cute.',
-    teach: 'The first big "aha" of English. One script, used every single time: point at the e, say "this e is silent — and it reaches back and makes the a say its <b>name</b>." Then read the word without the e (<b>cap</b>), add the e, read it again (<b>cape</b>). Do that pair trick with ten words and they will own it.',
+    teach: 'The first big "aha" of English. One script, used every single time: point at the e, say "this e is silent, and it reaches back and makes the a say its <b>name</b>." Then read the word without the e (<b>cap</b>), add the e, read it again (<b>cape</b>). Do that pair trick with ten words and they will own it.',
     tricky: ['go', 'no', 'so', 'he', 'me', 'we', 'be', 'she', 'have', 'come', 'some', 'one', 'give', 'live', 'gone'],
     concepts: [{
       id: 'vce-pairs', title: 'The e changes everything', icon: 'swap',
@@ -201,7 +201,7 @@
   L({
     n: 7, title: 'Longer Words',
     goal: '-ed, -ing, -es, and words with two parts. rabbit, sunset, jumping.',
-    teach: 'Two new tools, and they work together. First: a word ending is a <b>chunk</b>, never letters — cover it with your thumb, read the base word, then uncover it. Second: a long word is two short words — put your thumb between <b>rab</b> and <b>bit</b>. Children who learn to chunk stop being afraid of long words, and that fear is what stalls most readers.',
+    teach: 'Two new tools, and they work together. First: a word ending is a <b>chunk</b>, never letters, so cover it with your thumb, read the base word, then uncover it. Second: a long word is two short words, so put your thumb between <b>rab</b> and <b>bit</b>. Children who learn to chunk stop being afraid of long words, and that fear is what stalls most readers.',
     tricky: ['they', 'are', 'you', 'your', 'what', 'want', 'who', 'there', 'does', 'from', 'were', 'something'],
     concepts: [{
       id: 'caps', title: 'Big letters', icon: 'Aa',
@@ -293,7 +293,7 @@
   L({
     n: 9, title: 'Bossy r',
     goal: 'ar, or, er, ir, ur. car, fork, her, bird, turn.',
-    teach: 'When r follows a vowel it takes over, and the vowel gives up its own sound. Say that out loud: "the r is bossy." The gift of this level is that <b>er</b>, <b>ir</b> and <b>ur</b> all say the same thing — tell them so plainly, it is three spellings for one sound and they only have to learn one.',
+    teach: 'When r follows a vowel it takes over, and the vowel gives up its own sound. Say that out loud: "the r is bossy." The gift of this level is that <b>er</b>, <b>ir</b> and <b>ur</b> all say the same thing. Tell them so plainly, it is three spellings for one sound and they only have to learn one.',
     tricky: ['their', 'where', 'people', 'water', 'very', 'many', 'any', 'every', 'work', 'warm', 'walk'],
     words: 'car far jar star bar barn yarn farm arm art part dark park shark sharp card hard yard ' +
       'start smart chart garden market harvest ' +
@@ -335,11 +335,11 @@
   L({
     n: 10, title: 'Vowel Teams',
     goal: 'ee, ea, ai, ay, oa, ow, igh. see, team, rain, play, boat, snow, night.',
-    teach: 'Two vowels walking together. The old rhyme ("when two vowels go walking, the first one does the talking") is right about half the time, which makes it a bad rule and a useful hint. Better: teach each team as its own chunk, and teach them to <b>flex</b> — try one sound, and if the word is not a word they know, try the other.',
+    teach: 'Two vowels walking together. The old rhyme ("when two vowels go walking, the first one does the talking") is right about half the time, which makes it a bad rule and a useful hint. Better: teach each team as its own chunk, and teach them to <b>flex</b>, which means trying one sound and, if the word is not a word they know, the other.',
     tricky: ['been', 'again', 'eye', 'great', 'break', 'head', 'bread', 'ready', 'air', 'own', 'hear', 'today'],
     concepts: [{
       id: 'flex', title: 'Try it the other way', icon: 'flex',
-      how: 'When they read a word and it is not a real word, say: "that is not a word you know — try the other sound."',
+      how: 'When they read a word and it is not a real word, say: "that is not a word you know, so try the other sound."',
       watch: 'This single habit is what separates a child who decodes from a child who reads. Praise the <b>flex</b>, not just the right answer.'
     }],
     words: 'see bee tree three|th@th2-r-ee free green sheep sheet feet feel deep keep need seed feed ' +
@@ -427,7 +427,7 @@
   L({
     n: 12, title: 'Noisy Vowels',
     goal: 'oi, oy, ou, ow. coin, boy, cloud, cow.',
-    teach: 'These two are the sounds you make when you drop something (<b>ow!</b>) and when you are pleased (<b>oy!</b>). Act them out — they are the easiest sounds in English to remember because they are the sounds people actually make. Then put <b>snow</b> and <b>cow</b> side by side and flex between them.',
+    teach: 'These two are the sounds you make when you drop something (<b>ow!</b>) and when you are pleased (<b>oy!</b>). Act them out. They are the easiest sounds in English to remember because they are the sounds people actually make. Then put <b>snow</b> and <b>cow</b> side by side and flex between them.',
     tricky: ['about', 'our', 'young', 'enough', 'country', 'touch'],
     words: 'coin boil join point soil spoil oil noise|n-oi-s@s_z-e@silent ' +
       'boy toy joy enjoy royal ' +
@@ -472,7 +472,7 @@
   /* ================================================================== */
   L({
     n: 13, title: 'Sleeping Letters',
-    goal: 'kn, wr, mb, gn, ph — and the day c and g go soft.',
+    goal: 'kn, wr, mb, gn, ph, and the day c and g go soft.',
     teach: 'Two different ideas. The silent letters are simple: tell them the letter is asleep and move on, there is no rule worth learning. Soft c and g are better: "c before e, i or y says sss" is nearly always true, and it is their first taste of a <b>rule</b> that pays off.',
     tricky: ['friend', 'door', 'floor', 'answer', 'island'],
     words: 'knee know knock knife knight knot knit ' +
@@ -516,7 +516,7 @@
   /* ================================================================== */
   L({
     n: 14, title: 'Word Builders',
-    goal: 'un-, re-, dis-, mis-, -er, -est, -ly, -ful — and how to break a long word.',
+    goal: 'un-, re-, dis-, mis-, -er, -est, -ly, -ful, and how to break a long word.',
     teach: 'Now the long words fall over. The strategy is always the same and they should be able to say it themselves: <b>take off the front, take off the end, read what is left, put it back together.</b> Do it out loud with your thumbs over each piece. A child who owns this can read words they have never met, which is the whole point.',
     tricky: ['laugh', 'busy', 'half', 'minute', 'build'],
     concepts: [{
@@ -568,7 +568,7 @@
   L({
     n: 15, title: 'The Last Chunks',
     goal: '-tion, -sion, -ture, eigh, ei, ough. The words that look impossible.',
-    teach: 'The finish line. These are shapes, not rules — teach them as whole chunks and say so: "English is being silly here, so we just learn the picture." Then the only thing left is mileage: real books, every day, out loud, for the rest of their childhood.',
+    teach: 'The finish line. These are shapes, not rules, so teach them as whole chunks and say so: "English is being silly here, so we just learn the picture." Then the only thing left is mileage: real books, every day, out loud, for the rest of their childhood.',
     tricky: ['ocean', 'special', 'thought', 'also', 'sure'],
     words: 'action fiction ' +
       'station|s-t-a@a_e-tion nation|n-a@a_e-tion motion|m-o@o_e-tion lotion|l-o@o_e-tion ' +
@@ -614,7 +614,7 @@
     a: 'In a sentence we say it quickly: "uh".',
     I: 'The one capital they need early. It says its name.',
     is: 'The s says "zzz" here.', as: 'The s says "zzz" here.', his: 'Another s saying "zzz".', has: 'Another s saying "zzz".',
-    the: 'Say "thuh". Learn it by sight — it is the most common word in English and worth the shortcut.',
+    the: 'Say "thuh". Learn it by sight. It is the most common word in English and worth the shortcut.',
     to: 'The o says "oo".', do: 'The o says "oo".',
     was: 'Nothing about it is regular. Learn the shape.',
     of: 'The f says "vvv".', said: 'Learn it by sight: "sed".',
@@ -634,7 +634,7 @@
     brother: 'The o says "uuu".',
     their: 'Say "thair". Same sound as there, different word.',
     where: 'Say "wair".', people: 'Say "pee-pul".', water: 'Say "wor-ter".',
-    very: 'Regular, really — just quick.', many: 'Say "men-ee".', any: 'Say "en-ee".',
+    very: 'Regular, really, just quick.', many: 'Say "men-ee".', any: 'Say "en-ee".',
     every: 'Say "ev-ree".',
     been: 'Say "bin".', again: 'Say "a-gen".', eye: 'Say "eye". Three letters, one sound.',
     great: 'The ea says "ay".', break: 'The ea says "ay".',

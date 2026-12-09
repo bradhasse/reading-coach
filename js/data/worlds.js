@@ -216,8 +216,8 @@
     name: 'The Long River',
     who: 'The adventure one',
     blurb: 'An expedition up the river, from the open sea to the spring it starts from. ' +
-      'Fifteen bends, every one of them somewhere new — harbour, marsh, rapids, the ' +
-      'waterfall to get past — and snow on the peaks at the top.',
+      'Fifteen bends, every one of them somewhere new: harbour, marsh, rapids, the ' +
+      'waterfall to get past, and snow on the peaks at the top.',
     swatch: ['#1D6E7A', '#3FA3A8', '#E2702F', '#2E4A3C', '#FFFCF2'],
     stops: ['The Open Sea', 'The River Mouth', 'The Harbour', 'The Mill',
       'The Heron Marsh', 'The Wide Water', 'The Old Bridge', 'The Otter Bank',
@@ -453,7 +453,7 @@
     name: 'The Islands',
     who: 'The map one',
     blurb: 'Fifteen islands and a dotted route between them, which is exactly how the ' +
-      'maps in proper games work — and there is a reason that design is forty years old. ' +
+      'maps in proper games work, and there is a reason that design is forty years old. ' +
       'One island, one animal, one colour. A lighthouse at the end.',
     swatch: ['#2A9FB5', '#7FD4D4', '#E8C47A', '#E2703F', '#FFFCF2'],
     stops: ['Home Beach', 'Shell Island', 'Crab Rock', 'Palm Island',
@@ -523,7 +523,7 @@
     who: 'The quiet one',
     blurb: 'A seed goes in on lesson one and grows. Seed, shoot, first leaf, bud, ' +
       'flower, and a garden filling up with bees and butterflies behind it. The metaphor ' +
-      'for what is actually happening is exact — and the growth is visibly caused by the child.',
+      'for what is actually happening is exact, and the growth is visibly caused by the child.',
     swatch: ['#4E8A3E', '#9ECE62', '#E8A33C', '#D4608E', '#FFFDF2'],
     stops: ['The Seed', 'The First Root', 'The Shoot', 'Out of the Soil',
       'The First Leaf', 'The Second Leaf', 'The Tall Stem', 'The Side Shoot',

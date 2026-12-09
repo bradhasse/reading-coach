@@ -81,7 +81,7 @@
         '<b style="color:var(--voice-child)">orange</b>. You tap <b>Got it</b> or <b>Try again</b>. ' +
         'It keeps track of every sound and decides what comes next.</p>' +
         '<p>Fifteen levels, from the first eight sounds to the kind of words a seven-year-old ' +
-        'reads. Lessons are short on purpose \u2014 stopping while they still want more is what ' +
+        'reads. Lessons are short on purpose. Stopping while they still want more is what ' +
         'makes them ask again tomorrow.</p>' +
         '<p>Progress is saved on this device as you go. Settings can turn on syncing, which ' +
         'carries it to any other device you use.</p>' +
@@ -122,7 +122,8 @@
       '<div class="next-up">' +
       '<span class="eyebrow">Level ' + p.level + ' of 15 &middot; ' + esc(L.title) + '</span>' +
       '<h2>' + esc(L.goal) + '</h2>' +
-      '<p>' + esc(pr.wordsKnown) + ' words read so far. Next up: <b>' +
+      '<p>' + esc(pr.wordsKnown) + (pr.wordsKnown === 1 ? ' word' : ' words') +
+      ' read so far. Next up: <b>' +
       esc(pr.nextMilestone.label.toLowerCase()) + '</b>.</p>' +
       '</div>' +
       '<button class="btn btn-primary btn-big" data-act="start">' +
@@ -149,9 +150,8 @@
       '<h2 style="font-size:var(--step-2)">Who is reading?</h2>' +
       '<div class="field"><label for="kid-name">First name</label>' +
       '<input id="kid-name" name="name" maxlength="24" required autocomplete="off">' +
-      '<p class="note">A first name or a nickname is all this needs \u2014 it is only used ' +
-      'to label the lesson script. Please do not add a surname, a school or a birthday. ' +
-      'The less this app knows, the less there is to lose.</p></div>' +
+      '<p class="note">A first name or a nickname is all this needs. It is only used ' +
+      'to label the lesson script. Please do not add a surname, a school or a birthday.</p></div>' +
       '<div class="field"><label>Pick an animal</label>' +
       '<div class="seg" role="radiogroup">' + art.animals.map(function (a, i) {
         return '<button type="button" class="seg-animal" data-animal="' + a + '" aria-pressed="' +
@@ -210,8 +210,8 @@
     return tip('What to do now',
       '<ol>' +
       '<li><b>My turn.</b> Say ' + q(what) + ' yourself, clearly, once.</li>' +
-      '<li><b>Together.</b> ' + q('Say it with me') + ' — then both say it.</li>' +
-      '<li><b>Your turn.</b> ' + q('Now you') + ' — let them do it alone.</li>' +
+      '<li><b>Together.</b> ' + q('Say it with me') + ', then both say it.</li>' +
+      '<li><b>Your turn.</b> ' + q('Now you') + ', then let them do it alone.</li>' +
       '<li>If they get it, say <b>yes, that is it</b> and carry on. This one will come back later in the lesson.</li>' +
       '</ol>' +
       '<div class="actions" style="margin-top:16px">' +
@@ -259,7 +259,7 @@
       child(q(g.say)) +
       tip('How to say it', '<p>' + g.how + '</p><p style="margin-top:8px"><b>Watch out:</b> ' + g.watch + '</p>') +
       (g.stop ? tip('This is a stop sound',
-        '<p>It cannot be held. Say it <b>once, crisply</b> — and never add ' + q('uh') +
+        '<p>It cannot be held. Say it <b>once, crisply</b>, and never add ' + q('uh') +
         ' on the end. When you blend it later, keep it short and get to the next sound fast.</p>') : '') +
       '</div>' + buttons(playBtn(act.id));
   }
@@ -313,7 +313,7 @@
       '<div class="track" id="track"><div class="track-rail"></div><div class="track-dot"></div></div>' +
       '<div class="say-fast" id="sayfast">' + esc(w.word) + '</div></div>' +
       '<div class="card wrap-narrow">' +
-      adult('Slide your finger under the letters. ' + q('Hold each sound \u2014 do not stop.') +
+      adult('Slide your finger under the letters. ' + q('Hold each sound, do not stop.') +
         ' Then ' + q('say it fast!')) +
       child(q(stretched(w)) + ' &rarr; ' + q(w.word + '!')) +
       '</div>' +
@@ -338,7 +338,7 @@
       adult(q('Read this word.')) +
       child(q(w.word)) +
       tip('If they stall', '<p>Do not say the word for them. Tap <b>Sound it out</b> and slide ' +
-        'your finger — they almost always get there. Then have them read it again, whole, from the top.</p>') +
+        'your finger. They almost always get there. Then have them read it again, whole, from the top.</p>') +
       '</div>' +
       buttons('<button class="btn" data-act="soundout">Sound it out</button>' +
         (RC.audio.canSpeak ? '<button class="btn btn-plain" data-act="say" data-word="' +
@@ -351,7 +351,7 @@
       '<div class="stage"><div class="word"><span class="u" style="background:linear-gradient(transparent 62%,color-mix(in srgb,var(--star) 50%,transparent) 62%)">' +
       esc(t.word) + '</span></div></div>' +
       '<div class="card wrap-narrow">' +
-      adult('This one is tricky — the letters do not play fair. It says ' + q(t.word) + '.') +
+      adult('This one is tricky, because the letters do not play fair. It says ' + q(t.word) + '.') +
       child(q(t.word)) +
       tip('Tell them this', '<p>' + esc(t.note) + '</p>' +
         '<p style="margin-top:8px">Say plainly: <b>this word breaks the rules, so we just learn it.</b> ' +
@@ -376,7 +376,7 @@
         'twice more. Sounding a word out is not reading it; reading is knowing it on sight, and that ' +
         'only comes from repeats.</p>' +
         '<p style="margin-top:8px">Words with a <span class="chip chip-tricky">yellow</span> line under ' +
-        'them are tricky words — just tell them those.</p>') +
+        'them are tricky words, so just tell them those.</p>') +
       '</div>' + buttons();
   }
 
@@ -401,7 +401,7 @@
       '<div class="card wrap-narrow">' +
       adult(i === 1 ? q('Read the first line.') : q('And the next one.')) +
       child('Reads the line.') +
-      (last ? tip('At the end', '<p>Ask one question about it — ' + q('why did the hen keep going?') +
+      (last ? tip('At the end', '<p>Ask one question about it, such as ' + q('why did the hen keep going?') +
         ' Decoding is only half of reading; the other half is caring what happened.</p>') : '') +
       '</div>' +
       '<div class="actions">' +
@@ -425,7 +425,7 @@
         ? '<p class="timer" id="fl-timer" style="margin-top:12px">0.0s</p>'
         : tip('Why speed matters', '<p>A child who still sounds out every word has no attention left over ' +
           'to follow a story. The goal by the end of second grade is about <b>90 words a minute</b> read ' +
-          'correctly. This drill, once a week, is how you get there — and it is the part children ' +
+          'correctly. This drill, once a week, is how you get there, and it is the part children ' +
           'enjoy most, because they can feel themselves getting faster.</p>')) +
       '</div>' +
       '<div class="actions">' +
@@ -498,7 +498,7 @@
       '<button class="btn" data-act="restart">Another lesson</button>' +
       '<button class="btn" data-act="go" data-to="map">The map</button>' +
       '</div>' +
-      '<p class="note" style="max-width:42ch">There is no daily limit — if they are still keen, go ' +
+      '<p class="note" style="max-width:42ch">There is no daily limit. If they are still keen, go ' +
       'straight into another one. But the oldest trick in teaching is real: stopping while they ' +
       'still want another go is what makes them ask for it tomorrow.</p>' +
       '</div></div>';
@@ -610,8 +610,8 @@
 
       '<div class="card lvcard" style="text-align:left;display:grid;gap:12px">' +
       '<h2 style="font-size:var(--step-1)">The fifteen levels</h2>' +
-      '<p class="note">Tap any one to read it. You can start anywhere ' +
-      '&mdash; nothing is locked, and moving loses no progress.</p>' +
+      '<p class="note">Tap any one to read it. You can start anywhere. ' +
+      'Nothing is locked, and moving loses no progress.</p>' +
       strip +
       '<div class="lvdetail ' + state + '">' +
       '<span class="lvdetail-where">' + esc(w.stops[sel - 1]) +
@@ -627,7 +627,7 @@
 
       '<div class="card" style="text-align:left;display:grid;gap:10px">' +
       '<h2 style="font-size:var(--step-1)">Where the time goes</h2>' +
-      '<p class="note">Levels 1 and 2 are the slow ones &mdash; blending is the hardest thing they will ' +
+      '<p class="note">Levels 1 and 2 are the slow ones. Blending is the hardest thing they will ' +
       'ever do in reading, and everything after it is easier. Level 5 (four sounds in a row) is the ' +
       'other place children stall. If a level takes three weeks, that is normal and it is not a ' +
       'problem.</p>' +
@@ -705,7 +705,7 @@
         '<span class="glyph" style="font-size:var(--step-4);padding:0;border:0">' + esc(g.display) + '</span>' +
         '<div><b style="font-size:var(--step-2);color:var(--voice-child);font-family:var(--child-font)">' +
         esc(g.say) + '</b>' +
-        '<p class="note">' + (g.continuous ? 'You can hold this one' : 'A stop sound — say it once, quickly') +
+        '<p class="note">' + (g.continuous ? 'You can hold this one' : 'A stop sound, said once and quickly') +
         ' &middot; Level ' + g.level + '</p></div></div>' +
         tip('How to say it', '<p>' + g.how + '</p>') +
         tip('Watch out', '<p>' + g.watch + '</p>') +
@@ -738,7 +738,7 @@
       detail +
       '<div class="card" style="text-align:left">' +
       '<p>Tap any sound to see how to say it and the mistake to avoid. ' +
-      '<b>Pure sounds matter:</b> say ' + q('mmm') + ', never ' + q('muh') + ' \u2014 the extra ' +
+      '<b>Pure sounds matter:</b> say ' + q('mmm') + ', never ' + q('muh') + '. The extra ' +
       'vowel is the single commonest reason a child who knows every letter still cannot ' +
       'read a word.</p>' +
       '</div>' +
@@ -764,7 +764,7 @@
       return '<div class="card" id="sync" style="display:grid;gap:10px;text-align:left">' +
         '<h2 style="font-size:var(--step-1)">Same child, any device</h2>' +
         '<p class="note">Not available here. Syncing scrambles everything on the device ' +
-        'before it is sent, and browsers only allow that over https \u2014 which the live ' +
+        'before it is sent, and browsers only allow that over https, which the live ' +
         'app has and a file opened from disk does not.</p></div>';
     }
 
@@ -787,18 +787,18 @@
         '<button class="btn btn-plain" data-act="cancelcode">Cancel</button>' +
         '</div>' +
         '<p class="note">A new code starts a fresh family copy from what is on this ' +
-        'device. Whatever was under the old code stays where it is \u2014 it is just no ' +
+        'device. Whatever was under the old code stays where it is. It is just no ' +
         'longer where this device looks.</p>'
 
       : hasCode
-      ? '<p class="note">This device is syncing. To add another \u2014 a tablet, a phone, a ' +
-        'laptop \u2014 open this app on it ' +
+      ? '<p class="note">This device is syncing. To add another, whether a tablet, a phone or a ' +
+        'laptop, open this app on it ' +
         'and type this code into <b>Use a code</b>.</p>' +
 
         '<div class="famcode">' + esc(S.pretty(code)) + '</div>' +
 
         '<p class="note">Write it down. It is the only way back to this family\u2019s ' +
-        'progress \u2014 there is no account to recover it from, and nobody can look it ' +
+        'progress. There is no account to recover it from, and nobody can look it ' +
         'up for you, including me.</p>' +
 
         '<div class="row" style="justify-content:flex-start">' +
@@ -807,7 +807,7 @@
         '</div>'
 
       : '<p class="note">Progress lives on this device. Turn this on and it follows the ' +
-        'child to any other one \u2014 tablet, phone or computer, no account, no password, ' +
+        'child to any other one, whether tablet, phone or computer. No account, no password, ' +
         'nothing to set up.</p>' +
 
         '<div class="row" style="justify-content:flex-start">' +
@@ -832,7 +832,7 @@
       'name, a level number and nothing else. Keep it that way: no surname, no school, ' +
       'no birthday.</p>' +
       '<p class="note">It does not carry recorded sounds, which stay on the device they ' +
-      'were made on, or this screen\u2019s settings \u2014 a tablet at bedtime wants different ' +
+      'were made on, or this screen\u2019s settings. A tablet at bedtime wants different ' +
       'ones from a laptop at the kitchen table.</p>' +
       '<p class="note">Not needed, but if you would rather not use my server, or you have ' +
       'forked this: <b>worker/</b> and <b>server-vercel/</b> in the repo each deploy in ' +
@@ -887,7 +887,7 @@
       '<button type="button" data-act="evening" data-v="off" aria-pressed="' + (prefs.evening !== 'on') + '">Daylight</button>' +
       '<button type="button" data-act="evening" data-v="on" aria-pressed="' + (prefs.evening === 'on') + '">Dimmed</button>' +
       '</div>' +
-      '<p class="note">Dimmed is the same world after dark — for a lesson at bedtime, ' +
+      '<p class="note">Dimmed is the same world after dark, for a lesson at bedtime ' +
       'or a lamp-lit room.</p></div>' +
 
       '<div class="field"><label>At the end of a lesson</label><div class="seg">' +
@@ -895,7 +895,7 @@
       '<button type="button" data-act="celebrate" data-v="off" aria-pressed="' + (prefs.celebrate === 'off') + '">Still</button>' +
       '</div>' +
       '<p class="note">A creature runs across and the stars pop, once, when a lesson is ' +
-      'finished. Nothing moves while anything is being taught \u2014 that is deliberate. Extra ' +
+      'finished. Nothing moves while anything is being taught. That is deliberate. Extra ' +
       'motion during instruction measurably reduces how much is learned, and most of all for ' +
       'the children who know least to begin with.</p></div>' +
 
@@ -911,7 +911,7 @@
       '<h2 style="font-size:var(--step-1)">' + esc(p.name) + '\u2019s world</h2>' +
       '<p class="note">The fifteen levels drawn as one journey, bottom to top. Each child ' +
       'has their own, so two readers on the same device never share a map. The teaching is ' +
-      'identical in all four \u2014 this is colour, scenery and the shape of the climb.</p>' +
+      'identical in all four. This is colour, scenery and the shape of the climb.</p>' +
       worldPicker(p.world, p.level) +
       '<p class="note">Progress is kept per level, not per world, so changing this ' +
       'loses nothing: they arrive at the same stop on the new map.</p>' +
@@ -948,14 +948,14 @@
 
       '<p class="note">This cannot be undone. It erases:</p>' +
       '<ul class="note" style="margin:0;padding-left:1.2em;display:grid;gap:4px">' +
-      '<li><b>Every reader</b> on this device, and all of their progress — every level, ' +
+      '<li><b>Every reader</b> on this device, and all of their progress: every level, ' +
       'every sound, every lesson.</li>' +
       (synced
         ? '<li><b>The family code ' + esc(RC.sync.pretty(prefs.syncCode)) + '.</b> ' +
           'It is gone for good. Nobody can look it up, including me, and without it ' +
           'there is no way back to what is on the server.</li>'
         : '<li><b>The family code</b>, if one is ever set.</li>') +
-      '<li><b>These settings</b> — font, evening mode, lesson length.</li>' +
+      '<li><b>These settings</b>: font, evening mode, lesson length.</li>' +
       '</ul>' +
 
       '<p class="note">You will open the app as a brand new user, with no readers and ' +
@@ -963,7 +963,7 @@
 
       (synced
         ? '<p class="note"><b>Other devices are not touched.</b> Anything still on ' +
-          'that code keeps its copy and the server keeps its own — erasing this one ' +
+          'that code keeps its copy and the server keeps its own. Erasing this one ' +
           'is not permission to erase theirs. If you want a genuinely clean slate, ' +
           'start over on each one.</p>'
         : '') +
