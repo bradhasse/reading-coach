@@ -5,13 +5,14 @@
 /* The version is part of the cache name on purpose: this worker answers from
    the cache first, so without a new name an installed copy would serve the
    old app for ever. Bump it whenever a file in FILES changes. */
-var CACHE = 'reading-coach-v7';
+var CACHE = 'reading-coach-v8';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',
   'js/data/phonemes.js', 'js/data/levels.js', 'js/data/worlds.js', 'js/data/method.js',
   'js/art.js',
-  'js/fx.js', 'js/storage.js', 'js/audio.js', 'js/engine.js', 'js/screens.js', 'js/app.js',
+  'js/fx.js', 'js/storage.js',
+  'js/sync.js', 'js/audio.js', 'js/engine.js', 'js/screens.js', 'js/app.js',
   'fonts/andika-400.woff2', 'fonts/andika-700.woff2',
   'fonts/nunito-var.woff2', 'fonts/quicksand-var.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'

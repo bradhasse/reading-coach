@@ -276,6 +276,11 @@
     });
     if (p.history.length > 400) p.history = p.history.slice(-400);
     store.save();
+
+    /* The one moment worth spending a network request on: a finished
+       lesson is exactly what the other iPad needs to know about. Fire and
+       forget \u2014 the reward screen is already on its way up. */
+    if (RC.sync.on()) RC.sync.sync();
   }
 
   /* ---- fluency timer -------------------------------------------------- */
@@ -480,6 +485,41 @@
         break;
       }
 
+      case 'newcode':
+        store.setPref('syncCode', RC.sync.newCode());
+        render();
+        break;
+      case 'syncnow': {
+        var msg = view.querySelector('#sync-msg');
+        if (msg) msg.textContent = 'Syncing\u2026';
+        RC.sync.sync().then(function (r) {
+          var m = { textContent: '' };
+          /* Saying WHICH of these happened is the only way a parent can
+             catch a mistyped code: joining a family that already has
+             readers looks quite different from starting a new one. */
+          if (!r.ok) {
+            m.textContent = r.reason === 'unreadable'
+              ? 'Found something but could not read it. Check the family code is ' +
+                'exactly the same on both iPads.'
+              : 'Could not reach the server (' + r.reason + '). Nothing was lost \u2014 ' +
+                'this iPad carries on from its own copy.';
+          } else if (r.found) {
+            m.textContent = 'Synced. Found ' + r.found + ' reader' +
+              (r.found === 1 ? '' : 's') + ' already saved under this code; ' +
+              r.count + ' here now.';
+          } else if (r.count) {
+            m.textContent = 'Nothing was saved under this code yet, so this iPad\u2019s ' +
+              r.count + ' reader' + (r.count === 1 ? ' is' : 's are') + ' now the family copy. ' +
+              'If you expected to find somebody here, check the code matches the other iPad.';
+          } else {
+            m.textContent = 'Nothing to sync yet \u2014 add a reader first.';
+          }
+          UI.state.syncMsg = m.textContent;
+          render();                      // the result has to outlive the redraw
+        });
+        break;
+      }
+
       case 'export': exportFile(); store.markBackedUp(); break;
       case 'copy': copyProgress(); store.markBackedUp(); break;
 
@@ -559,6 +599,14 @@
       if (p) { p.name = t.value.trim().slice(0, 24) || p.name; store.save(); }
       return;
     }
+    var act = t.getAttribute && t.getAttribute('data-act');
+    /* Saved as they type, so a half-finished setup survives a closed lid.
+       No re-render: that would move the caret out from under them. */
+    if (act === 'syncurl') { store.setPref('syncUrl', t.value.trim()); return; }
+    if (act === 'synccode') {
+      store.setPref('syncCode', RC.sync.tidy(t.value));
+      return;
+    }
     if (t.getAttribute && t.getAttribute('data-act') === 'import' && t.files && t.files[0]) {
       var fr = new FileReader();
       fr.onload = function () { importText(String(fr.result)); };
@@ -609,8 +657,12 @@
        would put a blank screen in front of everyone for the sake of the
        rare case. */
     render();
-    store.recover().then(function (restored) { if (restored) render(); })
-      .catch(function () { });
+    store.recover().then(function (restored) {
+      if (restored) render();
+      /* Pick up anything the other iPad did. Silent either way: a sync
+         that cannot happen is not news, and the lesson works regardless. */
+      if (RC.sync.on()) RC.sync.sync().then(function (r) { if (r.ok) render(); });
+    }).catch(function () { });
 
     /* keep a viewer's place across a republish */
     if (window.claude && window.claude.hot && window.claude.hot.snapshot) {

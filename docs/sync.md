@@ -1,9 +1,11 @@
-# Cross-device sync: what it would take
+# Cross-device sync
 
-Written December 2026, after the question "can two iPads share a child's progress?"
+**Built.** The client ships in `js/sync.js` and is off until you give it a
+server. Two servers are provided — pick one, deploy it in about fifteen
+minutes, and paste its address into Settings. Steps are in
+[../worker/README.md](../worker/README.md).
 
-Today the answer is a backup file. This is the plan for making it automatic,
-costed and designed, so it can be built whenever it is wanted.
+This page is why it is built the way it is.
 
 ---
 
@@ -35,11 +37,23 @@ adding that changes that.
 
 ---
 
-## The recommendation, in one line
+## In one line
 
-**A Cloudflare Worker in front of a D1 database, addressed by a family code,
-holding nothing but encrypted blobs.** Free at this scale with a lot of room,
-no account for parents, and nothing readable on the server.
+**A tiny server addressed by a family code, holding nothing but encrypted
+blobs.** Free at this scale with a lot of room, no account for parents, and
+nothing readable on the server.
+
+Two implementations, same two routes:
+
+| | Where | Free limits | The catch |
+|---|---|---|---|
+| **`worker/`** | Cloudflare Worker + D1 | 5M row reads, 100k writes a day, 5 GB | A Cloudflare account to create. |
+| **`server-vercel/`** | Vercel function + Supabase | generous | Supabase pauses free projects after a week idle. |
+
+Cloudflare is the recommendation, because nothing has to keep it awake. The
+Vercel one exists because the Passing Notes scheduler already runs on that
+stack — if this table goes into a Supabase project something else keeps
+busy, the pause problem never arrives.
 
 ---
 
@@ -143,22 +157,38 @@ CREATE TABLE blobs (
 
 ---
 
-## What it costs to set up
+## Setting it up
 
-Roughly fifteen minutes, once, and it needs **your** Cloudflare account —
-nobody else can create it for you.
+Fifteen minutes, once, and it needs **your** account — nobody can create it
+for you. Full steps: [../worker/README.md](../worker/README.md).
 
-1. Make a free Cloudflare account.
-2. `npx wrangler d1 create reading-coach` and paste the binding into
-   `wrangler.toml`.
-3. `npx wrangler d1 execute reading-coach --file schema.sql`
-4. `npx wrangler deploy`
-5. Put the resulting `https://…workers.dev` URL into the app's Settings.
+Then, in the app: **Settings → Sync between iPads**. Paste the address,
+tap **Make a code** on the first iPad, and type that same code into the
+others. A code is twelve characters from an alphabet with no I, O, 0 or 1 in
+it, because it gets read off one screen and typed into another by an adult
+holding a small child.
 
-A fork can either point at the same Worker — the codes keep families apart —
-or run their own by repeating the five steps.
+A fork can point at the same server — the codes keep families apart — or
+run its own by repeating the steps.
 
----
+## How it behaves
+
+- **Syncs on three occasions:** when the app opens, when a lesson finishes,
+  and when you tap **Sync now**.
+- **Every failure is silent and harmless.** No server, no signal, a typo in
+  the address — the app carries on from local storage and the lesson is
+  unaffected.
+- **Merging is per child, and "further along wins"**, measured in lessons
+  finished. Two iPads used on the same day converge on the busier one
+  instead of one erasing the other.
+- **Nothing is ever deleted by a sync.** A child removed on one device comes
+  back from the other. That is the right way round to be wrong.
+- **Device settings do not travel** — font, evening mode, sound, chosen
+  world. An iPad at bedtime wants different ones from an iPad at the
+  kitchen table.
+- **A mistyped code is reported, not hidden.** Joining a family that already
+  has readers gives a different message from starting a new one, which is
+  the only way a parent can catch it.
 
 ## What this does not fix
 
@@ -170,9 +200,14 @@ device they were recorded on, and re-recording eight sounds takes two minutes.
 
 ## The honest summary
 
-It is about 150 lines of client code, 40 lines of Worker, and one table. The
-real cost is not the code — it is that the project stops being "a folder of
-files on GitHub Pages that will still work in ten years" and starts being
-something with a service behind it that can go down, change its free tier, or
-need a migration. That is a genuine trade, and it is worth making only once
-the backup file has actually proved annoying in practice.
+About 200 lines of client, 40 of server, and one table.
+
+The real cost was never the code. It is that the project stops being "a
+folder of files that will still work in ten years" and starts having a
+service behind it that can go down, change its free tier, or need
+migrating. That is why sync is **off until you set it up**: the default
+build is still the folder of files, the backup file still works, and
+nothing about the app assumes a server exists.
+
+If the server disappears tomorrow, every iPad carries on exactly as it does
+today and the only thing lost is the two of them agreeing.

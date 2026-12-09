@@ -751,6 +751,62 @@
   /* =================================================================== */
   /* SETTINGS                                                            */
   /* =================================================================== */
+  /* Two iPads, one child. Off until a server address is pasted in, which
+     keeps the default build a folder of files with nothing behind it. */
+  function syncCard(prefs) {
+    var S = RC.sync, has = !!(prefs.syncUrl && S.valid(prefs.syncCode || ''));
+    var when = prefs.syncedAt ? new Date(prefs.syncedAt).toLocaleString() : null;
+
+    if (!S.available()) {
+      return '<div class="card" style="display:grid;gap:10px;text-align:left">' +
+        '<h2 style="font-size:var(--step-1)">Sync between iPads</h2>' +
+        '<p class="note">Not available here. Syncing encrypts on the device before ' +
+        'anything is sent, and browsers only allow that over https \u2014 which the live ' +
+        'app has and a file opened from disk does not.</p></div>';
+    }
+
+    return '<div class="card" style="display:grid;gap:14px;text-align:left">' +
+      '<h2 style="font-size:var(--step-1)">Sync between iPads</h2>' +
+
+      '<p class="note">Off unless you set it up. It needs a small server of your own ' +
+      '\u2014 <b>worker/</b> or <b>server-vercel/</b> in the repo, about fifteen minutes. ' +
+      'Then paste its address here and use the same family code on every iPad.</p>' +
+
+      '<div class="field"><label for="sync-url">Server address</label>' +
+      '<input id="sync-url" data-act="syncurl" type="url" inputmode="url" ' +
+      'autocomplete="off" spellcheck="false" placeholder="https://\u2026workers.dev" ' +
+      'value="' + esc(prefs.syncUrl || '') + '"></div>' +
+
+      '<div class="field"><label for="sync-code">Family code</label>' +
+      '<input id="sync-code" data-act="synccode" autocomplete="off" spellcheck="false" ' +
+      'maxlength="14" placeholder="ABCD-EFGH-JKLM" ' +
+      'value="' + esc(S.pretty(prefs.syncCode || '')) + '">' +
+      '<p class="note">Make one on the first iPad, then type the same code into the ' +
+      'others. It is the only key to this family\u2019s progress and the server never ' +
+      'receives it \u2014 so keep it, and treat it like a password.</p></div>' +
+
+      '<div class="row" style="justify-content:flex-start">' +
+      '<button class="btn" data-act="newcode">Make a code</button>' +
+      '<button class="btn btn-good" data-act="syncnow"' + (has ? '' : ' disabled') + '>Sync now</button>' +
+      '</div>' +
+
+      '<p class="note" id="sync-msg" aria-live="polite">' +
+      (UI.state.syncMsg ? esc(UI.state.syncMsg)
+        : has ? (when ? 'Last synced ' + esc(when) + '.' : 'Ready. Nothing synced yet.')
+              : 'Needs both an address and a twelve-character code.') + '</p>' +
+
+      '<p class="note"><b>What the server can see:</b> nothing. The code never leaves ' +
+      'this iPad; what is sent is scrambled with a key made from it. Somebody who copied ' +
+      'the whole database would learn how many families use it and roughly when each last ' +
+      'finished a lesson \u2014 not a name, not a level, not a word. Even so: assume ' +
+      'anything that leaves the iPad can be read, and keep putting nothing private in.</p>' +
+
+      '<p class="note"><b>What it does not carry:</b> recorded sounds, which stay on the ' +
+      'iPad they were made on, and this screen\u2019s own settings \u2014 an iPad at bedtime ' +
+      'wants different ones from an iPad at the kitchen table.</p>' +
+      '</div>';
+  }
+
   UI.settings = function () {
     var p = store.active(), prefs = store.prefs();
     var mins = [8, 12, 18];
@@ -863,6 +919,8 @@
       'and the standard structured-literacy progression after that. The correction script — model, ' +
       'together, your turn — is Engelmann’s.</p>' +
       '</div>' +
+
+      syncCard(prefs) +
 
       '<div class="card" style="display:grid;gap:12px;text-align:left">' +
       '<button class="btn btn-retry" data-act="delete">Delete ' + esc(p.name) + '’s progress</button>' +

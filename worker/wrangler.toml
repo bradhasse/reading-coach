@@ -1,0 +1,10 @@
+name = "reading-coach-sync"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Fill database_id in from the output of:
+#   npx wrangler d1 create reading-coach
+[[d1_databases]]
+binding = "DB"
+database_name = "reading-coach"
+database_id = "PASTE_THE_ID_FROM_WRANGLER_HERE"

@@ -201,6 +201,41 @@
       write();
     },
 
+    /**
+     * Fold a remote set of children into this device's set and save.
+     *
+     * The rule is "further along wins", measured in lessons finished,
+     * because the case that actually happens is the same child used on two
+     * iPads on different days. A tie goes to whichever copy knows about
+     * more items, which is the better record of the same work.
+     *
+     * Nothing is ever deleted here. A child removed on one device comes
+     * back from the other, which is the right way round to be wrong.
+     */
+    mergeProfiles: function (remote) {
+      var d = read();
+      if (!Array.isArray(remote)) return d.profiles;
+      remote.forEach(function (r) {
+        if (!r || !r.id || !r.name) return;
+        if (!r.world) r.world = 'oak';
+        var at = -1;
+        d.profiles.forEach(function (q, i) { if (q.id === r.id) at = i; });
+        if (at < 0) { d.profiles.push(r); return; }
+        var mine = d.profiles[at];
+        var theirs = r;
+        var a = mine.lessonNo || 0, b = theirs.lessonNo || 0;
+        if (b > a) d.profiles[at] = theirs;
+        else if (b === a) {
+          var ka = Object.keys(mine.items || {}).length;
+          var kb = Object.keys(theirs.items || {}).length;
+          if (kb > ka) d.profiles[at] = theirs;
+        }
+      });
+      if (!d.activeId && d.profiles.length) d.activeId = d.profiles[0].id;
+      write();
+      return d.profiles;
+    },
+
     /* ---- export and import ----------------------------------------- */
     exportJSON: function () {
       var d = read();

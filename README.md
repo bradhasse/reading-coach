@@ -108,8 +108,23 @@ more carefully than a tab you visited once.
 
 **Keep what it holds boring.** A first name, a level number, a list of which letters are
 solid. That is all it should ever hold — no surname, no school, no birthday, no photo.
-Real sync to a server is designed but not built; the plan, and the privacy rules that
-come with it, are in [docs/sync.md](docs/sync.md).
+
+### Two iPads, one child
+
+There is now real sync, and it is **off until you set it up**. It needs a small server
+of your own: `worker/` (Cloudflare, recommended — nothing has to keep it awake) or
+`server-vercel/` (Vercel + Supabase, if you already run that). About fifteen minutes,
+steps in [worker/README.md](worker/README.md).
+
+Then **Settings → Sync between iPads**: paste the address, tap **Make a code**, and type
+that same code into the other iPad. It syncs when the app opens and when a lesson
+finishes.
+
+The server cannot read any of it. The family code never leaves the device; what gets
+sent is encrypted with a key made from it, stored under a hash of it. Somebody holding
+the whole database learns how many families use it and roughly when each last finished
+a lesson — not a name, not a level, not a word. The reasoning, and the privacy rules
+that still apply anyway, are in [docs/sync.md](docs/sync.md).
 
 Levels are never locked. **The map → tap any of the fifteen numbers** to read what
 that level teaches, and start there if you want to — to show your child what is
