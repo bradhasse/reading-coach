@@ -40,7 +40,9 @@ dashboards.
 **SQL Editor → New query**, paste all of
 [`../server-vercel/schema.sql`](../server-vercel/schema.sql), and run it.
 The table is prefixed `reading_coach_` so it cannot collide with anything
-already in that project, and it is safe to run twice.
+already in that project, and it is safe to run twice. Run **all** of it —
+the `grant` at the end is not optional. Without it every request fails
+with `42501 permission denied`, and nothing in the app says so.
 
 **2. Make the Vercel project.** In Vercel, **Add New → Project**, import
 this repository, and before deploying open **Root Directory** and set it to
