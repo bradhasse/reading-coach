@@ -29,11 +29,15 @@ the one that does not depend on any of that being right.
   recycle, nothing to leak from somewhere unrelated.
 - The code is the one thing worth keeping, because it is the only way back
   to a family's progress. Write it down.
-- It is **four characters**, so it is guessable on purpose. The id is a
+- It is **five characters**, so it is guessable on purpose. The id is a
   plain hash of it, so anyone can enumerate every code in use and then
   unscramble the handful that exist. That is the price of something an
   adult can read aloud, and it is why the only thing in here is a first
   name and a level number.
+- Five rather than four or three because of **collisions**, not secrecy:
+  two families on one code would merge. Across a hundred families that is
+  roughly one chance in seven at three characters, one in two hundred at
+  four, and one in six and a half thousand at five.
 
 The app holds a first name, a level number and a list of which letters are
 solid. There is no reason for it ever to hold more, and no feature is worth

@@ -98,6 +98,12 @@
   }
 
   function go(name) {
+    /* Leaving a screen disarms whatever was armed on it: the red confirm
+       card and the one-off sync message both belong to the visit that
+       raised them, not to the next one. Clearing these in render() would
+       wipe them before they were ever shown. */
+    UI.state.confirmWipe = false;
+    UI.state.syncMsg = null;
     screen = SCREENS[name] ? name : 'home';
     if (location.hash !== '#' + screen) {
       try { location.hash = screen; } catch (e) { }
@@ -505,6 +511,26 @@
             ? 'Syncing is on. Write the code down \u2014 it is the only way back to this.'
             : 'Could not reach the server. It will try again after the next lesson.';
           render();
+        });
+        break;
+
+      case 'startover':
+        UI.state.confirmWipe = true;
+        render();
+        break;
+
+      case 'wipecancel':
+        UI.state.confirmWipe = false;
+        render();
+        break;
+
+      case 'wipeconfirm':
+        /* Reload rather than re-render: a hard restart is the only way to
+           be sure nothing is still holding a reference to the old data,
+           and it is also what "brand new user" should look like. */
+        store.wipe().then(function () {
+          location.hash = '';
+          location.reload();
         });
         break;
 

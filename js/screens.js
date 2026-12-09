@@ -962,8 +962,63 @@
       '<div class="card" style="display:grid;gap:12px;text-align:left">' +
       '<button class="btn btn-retry" data-act="delete">Delete ' + esc(p.name) + '’s progress</button>' +
       '</div>' +
+
+      startOver(prefs) +
       '</div>';
   };
+
+  /**
+   * Two taps, and the first one only shows the warning. Everything this
+   * takes is named before it is taken, because "start over" sounds much
+   * gentler than it is — the family code goes with it, and there is no
+   * account anywhere that can give it back.
+   */
+  function startOver(prefs) {
+    var synced = RC.sync.valid(prefs.syncCode || '');
+
+    if (!UI.state.confirmWipe) {
+      return '<div class="card" style="display:grid;gap:10px;text-align:left">' +
+        '<h2 style="font-size:var(--step-1)">Start over</h2>' +
+        '<p class="note">Put this iPad back to how it was before anybody used it.</p>' +
+        '<button class="btn btn-plain" data-act="startover" ' +
+        'style="justify-self:start">Start over…</button></div>';
+    }
+
+    return '<div class="card" style="display:grid;gap:12px;text-align:left;' +
+      'border:2px solid var(--bad,#b3261e)">' +
+      '<h2 style="font-size:var(--step-1)">Erase everything on this iPad?</h2>' +
+
+      '<p class="note">This cannot be undone. It erases:</p>' +
+      '<ul class="note" style="margin:0;padding-left:1.2em;display:grid;gap:4px">' +
+      '<li><b>Every reader</b> on this iPad, and all of their progress — every level, ' +
+      'every sound, every lesson.</li>' +
+      (synced
+        ? '<li><b>The family code ' + esc(RC.sync.pretty(prefs.syncCode)) + '.</b> ' +
+          'It is gone for good. Nobody can look it up, including me, and without it ' +
+          'there is no way back to what is on the server.</li>'
+        : '<li><b>The family code</b>, if one is ever set.</li>') +
+      '<li><b>Your recorded sounds</b>, which only exist on this iPad.</li>' +
+      '<li><b>These settings</b> — font, evening mode, lesson length.</li>' +
+      '</ul>' +
+
+      '<p class="note">You will open the app as a brand new user, with no readers and ' +
+      'no code.</p>' +
+
+      (synced
+        ? '<p class="note"><b>Other iPads are not touched.</b> Any iPad still on ' +
+          'that code keeps its copy and the server keeps its own — erasing this one ' +
+          'is not permission to erase theirs. If you want a genuinely clean slate, ' +
+          'start over on each iPad.</p>'
+        : '') +
+
+      '<p class="note">If you only want to keep the progress, <b>save a backup first</b> ' +
+      '— the file survives this and can be imported afterwards.</p>' +
+
+      '<div class="row" style="justify-content:flex-start">' +
+      '<button class="btn btn-retry" data-act="wipeconfirm">Yes, erase everything</button>' +
+      '<button class="btn btn-good" data-act="wipecancel">Keep my progress</button>' +
+      '</div></div>';
+  }
 
   UI.esc = esc;
   UI.wordHTML = wordHTML;

@@ -23,24 +23,26 @@
      usually by an adult holding a small child. */
   var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-  /* Four characters, 32 to choose from: about a million codes.
+  /* Five characters, 32 to choose from: about 33 million codes.
    *
    * Short enough to read off one screen and type into another without
    * writing it down wrong, which is the only test that matters here.
-   * Four rather than three because of collisions, not secrecy: two
-   * families landing on the same code would see each other's children
-   * merge. Across a hundred families that is roughly one chance in two
-   * hundred at four characters, and better than one in seven at three.
+   * The length is set by collisions, not secrecy: two families landing
+   * on the same code would see each other's children merge. Across a
+   * hundred families that is better than one in seven at three
+   * characters, about one in two hundred at four, and one in six and a
+   * half thousand at five.
    *
-   * It is NOT a secret. The id is a plain hash of the code, so anyone can
-   * list every code that exists and then unscramble the handful that do.
+   * It is still NOT a secret. The id is a plain hash of the code, so
+   * anyone can list every code that exists and unscramble the few that
+   * do.
    * That is a deliberate trade for something a four-year-old's parent can
    * type one-handed, and it is exactly why this app holds a first name and
    * a level number and nothing else. The UI says so in those words.
    *
    * Codes made before this was shortened were twelve characters, so those
    * are still accepted \u2014 nobody has to re-pair their iPads. */
-  var LEN = 4;
+  var LEN = 5;
   var MAX_LEN = 12;
   var ITERATIONS = 200000;
 

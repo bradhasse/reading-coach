@@ -212,6 +212,31 @@
      * Nothing is ever deleted here. A child removed on one device comes
      * back from the other, which is the right way round to be wrong.
      */
+    /**
+     * Put this browser back to how it was before anybody used it:
+     * readers, progress, the family code, the settings, the recorded
+     * sounds, both copies. Nothing is kept and nothing is recoverable
+     * from here, which is the whole point \u2014 the screen that calls this
+     * says so twice before it does.
+     *
+     * The server row is deliberately left alone. It belongs to the other
+     * iPads on that code, and wiping this one is not consent to wipe
+     * theirs.
+     */
+    wipe: function () {
+      try { window.localStorage.removeItem(KEY); } catch (e) {}
+      mem = null;                      /* the in-memory copy goes too */
+      var gone = [MDB, DB_NAME].map(function (name) {
+        return new Promise(function (done) {
+          try {
+            var rq = window.indexedDB.deleteDatabase(name);
+            rq.onsuccess = rq.onerror = rq.onblocked = function () { done(); };
+          } catch (e) { done(); }
+        });
+      });
+      return Promise.all(gone);
+    },
+
     mergeProfiles: function (remote) {
       var d = read();
       if (!Array.isArray(remote)) return d.profiles;

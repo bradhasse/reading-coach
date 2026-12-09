@@ -112,7 +112,7 @@ solid. That is all it should ever hold — no surname, no school, no birthday, n
 ### Two iPads, one child
 
 Open **Settings → Same child, two iPads** and tap **Turn on syncing**. You get a
-four-character family code, like `7KQ2`. On the other iPad, tap **I already have a
+five-character family code, like `7KQ2W`. On the other iPad, tap **I already have a
 code** and type it in. That is the whole thing — no account, no password, no sign-up,
 nothing to install, nothing to pay for.
 
@@ -120,11 +120,19 @@ Write the code down. It is the only way back to that family's progress, there is
 account to recover it from, and nobody can look it up — not even me, because the
 server never receives it.
 
-Four characters is a deliberate trade. It is short enough to read off one screen and
+Five characters is a deliberate trade. It is short enough to read off one screen and
 type into another while holding a small child, and short enough that somebody
-determined could try all million of them and read what is there. That is the reason
-this app holds a first name, a level number and nothing else — and the reason to keep
-it that way.
+determined could try all thirty-three million and read what is there. That is the
+reason this app holds a first name, a level number and nothing else — and the reason
+to keep it that way. The length itself is set by collisions rather than secrecy: two
+families landing on the same code would see each other's children, which is about a
+one-in-6,500 risk across a hundred families at five characters, and a one-in-seven
+risk at three.
+
+**Start over** at the bottom of Settings puts an iPad back to new: every reader, all
+progress, the family code, the recordings, the settings. It names each of those before
+it does anything, because there is no account anywhere that can give the code back.
+Other iPads on that code are not touched.
 
 A server is already running at the address the app ships with, so a family setting this
 up has nothing to deploy. Families cannot see each other: the storage key and the
