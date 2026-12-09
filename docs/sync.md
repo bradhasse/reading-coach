@@ -23,13 +23,12 @@ the one that does not depend on any of that being right.
 
 - A **first name or a nickname** is all a profile needs. Not a surname, not a
   school, not a birthday, not a photograph.
-- If sync ever asks for a sign-in, invent one. A made-up name plus a few
-  digits, and **a password you use nowhere else** — never an email password,
-  never a bank password, never anything reused. If it leaks, it should cost
-  you nothing but the two minutes it takes to pick another.
-- The family code in the design below exists partly to avoid this problem
-  altogether: it is generated for you, it is not reused anywhere, and there is
-  nothing to remember or recycle.
+- **There is no sign-in and no password**, so there is none to get wrong and
+  none to reuse. A family code is generated for you, it is used nowhere else,
+  and it is not registered with anybody. Nothing to remember, nothing to
+  recycle, nothing to leak from somewhere unrelated.
+- The code is the one thing worth guarding, because it is the only key to a
+  family's progress and the only way back to it. Write it down.
 
 The app holds a first name, a level number and a list of which letters are
 solid. There is no reason for it ever to hold more, and no feature is worth

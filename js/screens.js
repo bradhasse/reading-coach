@@ -754,56 +754,91 @@
   /* Two iPads, one child. Off until a server address is pasted in, which
      keeps the default build a folder of files with nothing behind it. */
   function syncCard(prefs) {
-    var S = RC.sync, has = !!(prefs.syncUrl && S.valid(prefs.syncCode || ''));
+    var S = RC.sync;
+    var code = prefs.syncCode || '';
+    var hasCode = S.valid(code);
     var when = prefs.syncedAt ? new Date(prefs.syncedAt).toLocaleString() : null;
+    var custom = prefs.syncUrl !== undefined && prefs.syncUrl !== null &&
+                 String(prefs.syncUrl).trim() !== S.DEFAULT_URL;
 
     if (!S.available()) {
       return '<div class="card" style="display:grid;gap:10px;text-align:left">' +
-        '<h2 style="font-size:var(--step-1)">Sync between iPads</h2>' +
-        '<p class="note">Not available here. Syncing encrypts on the device before ' +
-        'anything is sent, and browsers only allow that over https \u2014 which the live ' +
+        '<h2 style="font-size:var(--step-1)">Same child, two iPads</h2>' +
+        '<p class="note">Not available here. Syncing scrambles everything on the device ' +
+        'before it is sent, and browsers only allow that over https \u2014 which the live ' +
         'app has and a file opened from disk does not.</p></div>';
     }
 
+    /* Three states, and the difference between them is the whole design.
+       With no code there is one button; with a code there is a code to copy;
+       typing one in gets a field and nothing else. No addresses, no
+       accounts, nothing to explain to another family. */
+    var body = UI.state.askCode
+      ? '<p class="note">Type the code from the iPad that already has this ' +
+        'child on it. Dashes and capitals do not matter.</p>' +
+
+        '<div class="field"><label for="sync-code">Family code</label>' +
+        '<input id="sync-code" data-act="synccode" autocomplete="off" ' +
+        'spellcheck="false" autocapitalize="characters" maxlength="14" ' +
+        'placeholder="ABCD-EFGH-JKLM" value="' + esc(S.pretty(code)) + '"></div>' +
+
+        '<div class="row" style="justify-content:flex-start">' +
+        '<button class="btn btn-good" data-act="joincode">Join</button>' +
+        '<button class="btn" data-act="cancelcode">Cancel</button>' +
+        '</div>'
+
+      : hasCode
+      ? '<p class="note">This iPad is syncing. To add another one, open this app on it ' +
+        'and type this code into <b>Use a code</b>.</p>' +
+
+        '<div class="famcode">' + esc(S.pretty(code)) + '</div>' +
+
+        '<p class="note">Write it down somewhere. It is the only key to this family\u2019s ' +
+        'progress \u2014 there is no account to recover it from, and nobody can look it up ' +
+        'for you, including me.</p>' +
+
+        '<div class="row" style="justify-content:flex-start">' +
+        '<button class="btn btn-good" data-act="syncnow">Sync now</button>' +
+        '<button class="btn" data-act="usecode">Use a different code</button>' +
+        '</div>'
+
+      : '<p class="note">Progress lives on this iPad. Turn this on and it follows the ' +
+        'child to any other iPad \u2014 no account, no password, no setting anything up.</p>' +
+
+        '<div class="row" style="justify-content:flex-start">' +
+        '<button class="btn btn-good" data-act="newcode">Turn on syncing</button>' +
+        '<button class="btn" data-act="usecode">I already have a code</button>' +
+        '</div>';
+
     return '<div class="card" style="display:grid;gap:14px;text-align:left">' +
-      '<h2 style="font-size:var(--step-1)">Sync between iPads</h2>' +
-
-      '<p class="note">Off unless you set it up. It needs a small server of your own ' +
-      '\u2014 <b>worker/</b> or <b>server-vercel/</b> in the repo, about fifteen minutes. ' +
-      'Then paste its address here and use the same family code on every iPad.</p>' +
-
-      '<div class="field"><label for="sync-url">Server address</label>' +
-      '<input id="sync-url" data-act="syncurl" type="url" inputmode="url" ' +
-      'autocomplete="off" spellcheck="false" placeholder="https://\u2026workers.dev" ' +
-      'value="' + esc(prefs.syncUrl || '') + '"></div>' +
-
-      '<div class="field"><label for="sync-code">Family code</label>' +
-      '<input id="sync-code" data-act="synccode" autocomplete="off" spellcheck="false" ' +
-      'maxlength="14" placeholder="ABCD-EFGH-JKLM" ' +
-      'value="' + esc(S.pretty(prefs.syncCode || '')) + '">' +
-      '<p class="note">Make one on the first iPad, then type the same code into the ' +
-      'others. It is the only key to this family\u2019s progress and the server never ' +
-      'receives it \u2014 so keep it, and treat it like a password.</p></div>' +
-
-      '<div class="row" style="justify-content:flex-start">' +
-      '<button class="btn" data-act="newcode">Make a code</button>' +
-      '<button class="btn btn-good" data-act="syncnow"' + (has ? '' : ' disabled') + '>Sync now</button>' +
-      '</div>' +
+      '<h2 style="font-size:var(--step-1)">Same child, two iPads</h2>' +
+      body +
 
       '<p class="note" id="sync-msg" aria-live="polite">' +
       (UI.state.syncMsg ? esc(UI.state.syncMsg)
-        : has ? (when ? 'Last synced ' + esc(when) + '.' : 'Ready. Nothing synced yet.')
-              : 'Needs both an address and a twelve-character code.') + '</p>' +
+        : hasCode ? (when ? 'Last synced ' + esc(when) + '.' : 'Not synced yet.')
+                  : '') + '</p>' +
 
       '<p class="note"><b>What the server can see:</b> nothing. The code never leaves ' +
-      'this iPad; what is sent is scrambled with a key made from it. Somebody who copied ' +
-      'the whole database would learn how many families use it and roughly when each last ' +
-      'finished a lesson \u2014 not a name, not a level, not a word. Even so: assume ' +
-      'anything that leaves the iPad can be read, and keep putting nothing private in.</p>' +
+      'this iPad, and what is sent is scrambled with a key made from it. Somebody who ' +
+      'copied the whole database would learn how many families use it and roughly when ' +
+      'each last finished a lesson \u2014 not a name, not a level, not a word. Even so: ' +
+      'assume anything that leaves the iPad can be read, and keep putting nothing ' +
+      'private in.</p>' +
 
       '<p class="note"><b>What it does not carry:</b> recorded sounds, which stay on the ' +
       'iPad they were made on, and this screen\u2019s own settings \u2014 an iPad at bedtime ' +
       'wants different ones from an iPad at the kitchen table.</p>' +
+
+      '<details class="note"><summary>Use your own server</summary>' +
+      '<p class="note">Not needed. Only if you would rather not use mine, or you have ' +
+      'forked this \u2014 <b>worker/</b> and <b>server-vercel/</b> in the repo each deploy ' +
+      'in about fifteen minutes.</p>' +
+      '<div class="field"><label for="sync-url">Server address</label>' +
+      '<input id="sync-url" data-act="syncurl" type="url" inputmode="url" ' +
+      'autocomplete="off" spellcheck="false" ' +
+      'value="' + esc(custom ? prefs.syncUrl : '') + '" ' +
+      'placeholder="' + esc(S.DEFAULT_URL) + '"></div></details>' +
       '</div>';
   }
 
@@ -884,10 +919,10 @@
       'A cleared browser, a replaced iPad, or iOS reclaiming space after a few unused weeks ' +
       'will take it. Save a backup and that stops being true.</p>' +
       '<p class="note"><b>Keep it boring on purpose.</b> This app holds a first name, a level '
-      + 'number and a list of which letters are solid. That is all it should ever hold. If a '
-      + 'future version offers to sync to a server, treat anything that leaves this iPad as '
-      + 'readable by a stranger: invent a sign-in, use a password you use nowhere else, and '
-      + 'still put nothing private in.</p>' +
+      + 'number and a list of which letters are solid. That is all it should ever hold \u2014 '
+      + 'no surname, no school, no birthday. There is no account here and nothing to sign in '
+      + 'to; syncing uses one code and no password. Even so, treat anything that leaves this '
+      + 'iPad as readable by a stranger, and keep what goes in dull.</p>' +
       '<p class="note">The file goes wherever you keep files &mdash; put it in iCloud Drive and ' +
       'the other iPad can open it from there. Importing merges: the same child is updated, ' +
       'a new one is added. Recorded sounds stay on the device they were made on.</p>' +

@@ -486,9 +486,56 @@
       }
 
       case 'newcode':
+        /* "Turn on syncing" is one tap: make the code and push straight
+           away, so the card comes back already saying it worked. */
         store.setPref('syncCode', RC.sync.newCode());
+        UI.state.askCode = false;
+        render();
+        RC.sync.sync().then(function (r) {
+          UI.state.syncMsg = r.ok
+            ? 'Syncing is on. Write the code down \u2014 it is the only way back to this.'
+            : 'Could not reach the server. It will try again after the next lesson.';
+          render();
+        });
+        break;
+
+      case 'usecode':
+        UI.state.askCode = true;
         render();
         break;
+
+      case 'cancelcode':
+        UI.state.askCode = false;
+        render();
+        break;
+
+      case 'joincode': {
+        var typed = view.querySelector('#sync-code');
+        var want = RC.sync.tidy(typed ? typed.value : '');
+        if (!RC.sync.valid(want)) {
+          UI.state.syncMsg = 'That code is not quite right \u2014 it is twelve letters ' +
+            'and numbers, with no I, O, zero or one in it.';
+          render();
+          break;
+        }
+        store.setPref('syncCode', want);
+        UI.state.askCode = false;
+        render();
+        RC.sync.sync().then(function (r) {
+          if (!r.ok) {
+            UI.state.syncMsg = 'Could not reach the server. Nothing was lost \u2014 this ' +
+              'iPad carries on from its own copy.';
+          } else if (r.found) {
+            UI.state.syncMsg = 'Found ' + r.found + ' reader' + (r.found === 1 ? '' : 's') +
+              ' under that code. They are on this iPad now.';
+          } else {
+            UI.state.syncMsg = 'Nothing was saved under that code yet. Check it matches ' +
+              'the other iPad exactly \u2014 otherwise this starts a new family.';
+          }
+          render();
+        });
+        break;
+      }
       case 'syncnow': {
         var msg = view.querySelector('#sync-msg');
         if (msg) msg.textContent = 'Syncing\u2026';

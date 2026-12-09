@@ -863,3 +863,18 @@ html:not([data-screen='home']):not([data-screen='lesson']) .app { padding-top: 4
 @media (prefers-reduced-motion: reduce) {
   .fx-runner, .fx-hop, .fx-mote { animation: none !important; display: none !important; }
 }
+
+/* The family code, shown to be copied off a screen by eye. Monospace and
+   wide tracking because that is the difference between reading it right
+   and reading it twice. */
+.famcode {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: clamp(1.35rem, 5vw, 1.9rem);
+  letter-spacing: .12em;
+  text-align: center;
+  padding: 14px 10px;
+  border-radius: var(--radius-s, 12px);
+  background: var(--tint, rgba(0, 0, 0, .05));
+  border: 2px dashed var(--line, rgba(0, 0, 0, .18));
+  user-select: all;
+}

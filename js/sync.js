@@ -25,6 +25,15 @@
   var LEN = 12;
   var ITERATIONS = 200000;
 
+  /* A server is already running, so nobody else has to set one up. A family
+     needs a code and nothing else: no account, no address, no Vercel, no
+     Supabase. Families cannot see each other — the id and the key both come
+     from the code, so two families are two unrelated rows.
+
+     Anyone forking this can point Settings at their own server instead, and
+     anyone who would rather not use mine can clear the address. */
+  var DEFAULT_URL = 'https://reading-coach-server-vercel.vercel.app/api/sync';
+
   var store = RC.store;
   var keyCache = { code: null, key: null };
 
@@ -137,7 +146,13 @@
   /* ---- where it goes --------------------------------------------------- */
 
   function prefs() { return store.prefs(); }
-  function base() { return (prefs().syncUrl || '').replace(/\/+$/, ''); }
+  function base() {
+    var u = prefs().syncUrl;
+    /* undefined means "never touched it" and takes the default; an empty
+       string means somebody deliberately cleared it, which is a choice. */
+    if (u === undefined || u === null) u = DEFAULT_URL;
+    return String(u).trim().replace(/\/+$/, '');
+  }
   function code() { return prefs().syncCode || ''; }
   function on() { return !!(base() && valid(code()) && available()); }
 
@@ -215,6 +230,7 @@
   }
 
   RC.sync = {
+    DEFAULT_URL: DEFAULT_URL,
     available: available, on: on, valid: valid, tidy: tidy, pretty: pretty,
     newCode: newCode, sync: sync, pull: pull, push: push,
     idFor: idFor, encrypt: encrypt, decrypt: decrypt

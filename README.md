@@ -111,20 +111,28 @@ solid. That is all it should ever hold — no surname, no school, no birthday, n
 
 ### Two iPads, one child
 
-There is now real sync, and it is **off until you set it up**. It needs a small server
-of your own — two are included, and you want whichever you already have an account
-for: `server-vercel/` (a Vercel function + Supabase) or `worker/` (a Cloudflare Worker
-+ D1). About fifteen minutes either way, steps in [worker/README.md](worker/README.md).
+Open **Settings → Same child, two iPads** and tap **Turn on syncing**. You get a
+twelve-character family code. On the other iPad, tap **I already have a code** and type
+it in. That is the whole thing — no account, no password, no sign-up, nothing to
+install, nothing to pay for.
 
-Then **Settings → Sync between iPads**: paste the address, tap **Make a code**, and type
-that same code into the other iPad. It syncs when the app opens and when a lesson
-finishes.
+Write the code down. It is the only key to that family's progress, there is no account
+to recover it from, and nobody can look it up — not even me, because the server never
+receives it.
 
-The server cannot read any of it. The family code never leaves the device; what gets
-sent is encrypted with a key made from it, stored under a hash of it. Somebody holding
-the whole database learns how many families use it and roughly when each last finished
-a lesson — not a name, not a level, not a word. The reasoning, and the privacy rules
-that still apply anyway, are in [docs/sync.md](docs/sync.md).
+A server is already running at the address the app ships with, so a family setting this
+up has nothing to deploy. Families cannot see each other: the storage key and the
+encryption key both come from the code, so two families are two unrelated rows.
+
+The server cannot read any of it. What gets sent is encrypted with a key made from the
+code, stored under a hash of the code. Somebody holding the whole database learns how
+many families use it and roughly when each last finished a lesson — not a name, not a
+level, not a word.
+
+If you would rather run your own, or you have forked this: `worker/` (Cloudflare) and
+`server-vercel/` (Vercel + Supabase) each deploy in about fifteen minutes, and Settings
+has a box for the address. Steps in [worker/README.md](worker/README.md), reasoning in
+[docs/sync.md](docs/sync.md).
 
 Levels are never locked. **The map → tap any of the fifteen numbers** to read what
 that level teaches, and start there if you want to — to show your child what is
