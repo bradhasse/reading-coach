@@ -74,6 +74,31 @@ and nothing leaves the iPad.
 
 ---
 
+## Pick her world
+
+The fifteen levels are drawn as one journey, climbed from the bottom of the screen to
+the top. There are four to choose from, and **each child has her own** — two readers on
+the same iPad never share a map. It is set when you add a child and can be changed any
+time in **Settings**; progress is kept per level, not per world, so changing it loses
+nothing. She simply arrives at the same stop on a different map.
+
+| World | What it is |
+|---|---|
+| **The Blossom Tree** | A cherry tree at dusk. Petals coming down, lanterns on the branches, a lilac sky going to rose. |
+| **The Islands** | Fifteen islands and a dotted route between them, the way the maps in proper games work. A lighthouse at the end. |
+| **The Great Tree** | An oak, climbed from the roots to the highest branch, with somebody living on each one. |
+| **The Garden** | She plants a seed on lesson one and grows it. Seed, shoot, bud, flower, and a garden filling up behind her. |
+
+The world sets the colours, the map, the landscape behind every screen and which
+animals arrive as stickers. **It changes nothing about the teaching** — all four run
+the same fifteen levels in the same order.
+
+> One rule held across all four: the world gets *richer* as she climbs, never emptier.
+> That is why there is no mountain (it ends on bare grey rock) and no dive to the sea
+> floor (it ends in the dark). A year of work should finish somewhere worth arriving at.
+
+---
+
 ## The fifteen levels
 
 | | Level | What she learns | Milestone |
@@ -113,9 +138,21 @@ week beats seven days a week for three weeks and then nothing.
 
 ## For the curious
 
-[`docs/method.md`](docs/method.md) explains why the letters come in the order they do,
-why blending is taught as a separate skill, what was taken from Engelmann's
-*Teach Your Child to Read in 100 Easy Lessons*, and what was deliberately not.
+**In the app: Home → The method.** Why there are fifteen levels and not a hundred
+lessons, what arrives at each one and why it arrives *there*, the three things that
+matter more than the order, and where each part of the sequence comes from. Written for
+the person holding the iPad — it is worth five minutes before you start, and it makes
+the slow levels much easier to sit through.
+
+The short version: English is a code, about ninety spellings cover nearly everything a
+child will read, and the levels are the order that makes each piece explain the next.
+Fifteen is not a chosen number — it is what you get from one rule, *one new kind of
+difficulty per level, never more than six or seven new spellings in any of them*.
+
+[`docs/method.md`](docs/method.md) goes further, for anyone who wants the sources:
+why the letters come in the order they do, why blending is taught as a separate skill,
+what was taken from Engelmann's *Teach Your Child to Read in 100 Easy Lessons*, and
+what was deliberately not.
 
 ## Running your own copy
 
@@ -137,10 +174,12 @@ index.html              the shell
 css/app.css             every colour and size, as CSS variables
 js/data/phonemes.js     the 99 graphemes, their order, and the word splitter
 js/data/levels.js       the words, sentences and stories, by level
+js/data/worlds.js       the four worlds: palette, map, landscape, cast
+js/data/method.js       the explanation of the sequence, as data
 js/engine.js            mastery tracking and the lesson builder
 js/screens.js           every screen, and the adult/child script on it
 js/app.js               routing and the lesson loop
-js/art.js               the animals and the backdrops
+js/art.js               the animals and the small furniture
 tools/validate.js       checks nothing is shown before it is taught
 ```
 

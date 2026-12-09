@@ -34,6 +34,8 @@
     }
     if (!mem.prefs) mem.prefs = blank().prefs;
     if (!Array.isArray(mem.profiles)) mem.profiles = [];
+    /* a child saved before worlds existed, or imported from an older copy */
+    mem.profiles.forEach(function (p) { if (p && !p.world) p.world = 'oak'; });
     return mem;
   }
 
@@ -49,11 +51,12 @@
     return 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   }
 
-  function newProfile(name, avatar) {
+  function newProfile(name, avatar, world) {
     return {
       id: uid(),
       name: String(name || 'Reader').trim().slice(0, 24) || 'Reader',
       avatar: avatar || 'rabbit',
+      world: world || 'oak',   // which journey the fifteen levels run through
       created: new Date().toISOString().slice(0, 10),
       level: 1,
       levelSince: 0,        // the lesson this level started on
@@ -79,8 +82,8 @@
     },
     setActive: function (id) { read().activeId = id; write(); },
 
-    add: function (name, avatar) {
-      var d = read(), p = newProfile(name, avatar);
+    add: function (name, avatar, world) {
+      var d = read(), p = newProfile(name, avatar, world);
       d.profiles.push(p);
       d.activeId = p.id;
       write();
@@ -117,6 +120,7 @@
         if (!p || !p.id || !p.name) return;
         var at = -1;
         d.profiles.forEach(function (q, i) { if (q.id === p.id) at = i; });
+        if (!p.world) p.world = 'oak';
         if (at >= 0) { d.profiles[at] = p; replaced++; }
         else { d.profiles.push(p); added++; }
       });

@@ -14,6 +14,26 @@
 
   var ph = RC.phonemes, lv = RC.levels, eng = RC.engine, art = RC.art, store = RC.store;
 
+  /* Which journey this child is on. Everything illustrated reads from here. */
+  function wd(p) { return RC.worlds.get(p && p.world); }
+  function where(w, level) { return w.stops[Math.max(0, Math.min(14, level - 1))]; }
+
+  /* One world as a tappable thumbnail: its actual map, at its actual size,
+     because a swatch of five colours tells a parent nothing about what their
+     child will be looking at every day for a year. */
+  function worldThumb(w, level, on) {
+    return '<button type="button" class="world-pick" data-world="' + w.id + '" aria-pressed="' +
+      (!!on) + '"><span class="frame">' + RC.worlds.map(w, level) + '</span>' +
+      '<b>' + esc(w.name) + '</b><em>' + esc(w.who.replace(/^The /, '').replace(/ one$/, '')) +
+      '</em></button>';
+  }
+
+  function worldPicker(current, level) {
+    return '<div class="worlds">' + RC.worlds.offered.map(function (w) {
+      return worldThumb(w, level || 1, w.id === current);
+    }).join('') + '</div>';
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -62,12 +82,12 @@
 
     var pr = eng.progress(p);
     var L = lv.get(p.level);
-    var world = art.world(L.world);
+    var w = wd(p);
     var resumable = p.session && p.session.i < p.session.acts.length - 1;
 
     return '<div class="wrap screen" style="gap:24px">' +
       '<div class="brand"><h1>Reading Coach</h1>' +
-      '<p class="tagline">' + esc(world.label) + ' &middot; Level ' + p.level + ' of 15</p></div>' +
+      '<p class="tagline">' + esc(w.name) + ' &middot; ' + esc(where(w, p.level)) + '</p></div>' +
 
       '<div class="kids">' + profiles.map(function (k) {
         var kp = eng.progress(k);
@@ -85,7 +105,7 @@
       '<div class="card today">' +
       art.ring(pr.fraction, pr.mastered + '/' + pr.totalSounds, 'sounds solid') +
       '<div class="next-up">' +
-      '<span class="eyebrow">' + esc(L.title) + '</span>' +
+      '<span class="eyebrow">Level ' + p.level + ' of 15 &middot; ' + esc(L.title) + '</span>' +
       '<h2>' + esc(L.goal) + '</h2>' +
       '<p>' + esc(pr.wordsKnown) + ' words read so far. Next up: <b>' +
       esc(pr.nextMilestone.label.toLowerCase()) + '</b>.</p>' +
@@ -96,8 +116,9 @@
       '</div>' +
 
       '<div class="row">' +
-      '<button class="btn" data-act="go" data-to="map">Progress map</button>' +
+      '<button class="btn" data-act="go" data-to="map">The map</button>' +
       '<button class="btn" data-act="go" data-to="sounds">Sound guide</button>' +
+      '<button class="btn" data-act="go" data-to="method">The method</button>' +
       '<button class="btn" data-act="go" data-to="settings">Settings</button>' +
       '</div>' +
       '</div>';
@@ -115,6 +136,11 @@
           '<span style="display:block;width:46px;height:46px">' + art.animal(a) + '</span></button>';
       }).join('') + '</div></div>' +
       '<input type="hidden" name="avatar" value="rabbit">' +
+      '<div class="field"><label>Pick a world</label>' +
+      '<p class="note">Fifteen levels, drawn as one journey. It sets the colours and the ' +
+      'map, it changes nothing about the teaching, and it can be changed later in Settings.</p>' +
+      worldPicker('oak', 1) +
+      '<input type="hidden" name="world" value="oak"></div>' +
       '<button class="btn btn-primary btn-big" type="submit">Start</button>' +
       '</form>';
   }
@@ -329,8 +355,8 @@
 
   function rStory(p, act, s) {
     var st = act.story, i = s.line || 0;
-    var L = lv.get(st.level) || lv.get(1);
-    var animal = art.world(L.world).animal;
+    var crew = wd(p).creatures;
+    var animal = crew[(st.level - 1) % crew.length];
 
     if (i === 0) {
       return '<span class="task-label">A story</span>' +
@@ -391,7 +417,7 @@
     var total = right + wrong;
     var score = total ? right / total : 1;
     var stars = score >= 0.9 ? 3 : score >= 0.7 ? 2 : 1;
-    var L = lv.get(p.level), world = art.world(L.world);
+    var w = wd(p);
     var levelled = s.levelledUp;
     var newSticker = s.newSticker;
 
@@ -405,8 +431,9 @@
       '</h1>' +
       (newSticker
         ? '<div class="sticker-box">' + art.animal(newSticker) + '</div>' +
-          '<p><b>' + esc(art.world(L.world).label) + '</b> — a new friend for the shelf.</p>'
-        : '<div class="sticker-box">' + art.animal(world.animal) + '</div>') +
+          '<p>A new friend for the shelf, from <b>' + esc(w.name) + '</b>.</p>'
+        : '<div class="sticker-box">' +
+          art.animal(w.creatures[(p.level - 1) % w.creatures.length]) + '</div>') +
       '<p class="note">' + right + ' right out of ' + total + ' &middot; Level ' + p.level +
       ' &middot; ' + p.lessonNo + ' lesson' + (p.lessonNo === 1 ? '' : 's') + ' done</p>' +
       (p.stickers.length ? '<div class="sticker-shelf">' + art.animals.map(function (a) {
@@ -414,7 +441,7 @@
       }).join('') + '</div>' : '') +
       '<div class="row">' +
       '<button class="btn btn-primary btn-big" data-act="go" data-to="home">Finish</button>' +
-      '<button class="btn" data-act="go" data-to="map">See the map</button>' +
+      '<button class="btn" data-act="go" data-to="map">See how far she has come</button>' +
       '</div>' +
       '<p class="note" style="max-width:40ch">Stop here even if she wants more. Finishing while she ' +
       'still wants another go is what makes her ask for it tomorrow.</p>' +
@@ -422,16 +449,31 @@
   };
 
   /* =================================================================== */
-  /* MAP                                                                 */
+  /* THE MAP — the world's own journey, beside the list of levels          */
   /* =================================================================== */
+  /* This is the one screen where the illustration is the point, so it gets
+     the whole left column. A child should be able to put a finger on where
+     she is; a parent should be able to read, beside it, exactly what that
+     stop is teaching and roughly how long it takes. */
   UI.map = function () {
-    var p = store.active(), pr = eng.progress(p);
+    var p = store.active(), pr = eng.progress(p), w = wd(p);
     var byLevel = {};
     lv.milestones.forEach(function (m) { byLevel[m.level] = m; });
 
     return '<div class="wrap screen" style="gap:18px">' +
-      '<div class="brand"><h1 style="font-size:var(--step-3)">The valley</h1>' +
-      '<p class="tagline">' + esc(p.name) + ' is on Level ' + p.level + ' of 15</p></div>' +
+      '<div class="brand"><h1 style="font-size:var(--step-3)">' + esc(w.name) + '</h1>' +
+      '<p class="tagline">' + esc(p.name) + ' is at ' + esc(where(w, p.level)) +
+      ' &middot; stop ' + p.level + ' of 15</p></div>' +
+
+      '<div class="journey">' +
+
+      '<div class="card journey-art">' +
+      '<div class="frame">' + RC.worlds.map(w, p.level) + '</div>' +
+      '<p class="journey-here">' + esc(where(w, p.level)) +
+      '<span>Stop ' + p.level + ' of 15</span></p>' +
+      '</div>' +
+
+      '<div class="journey-side">' +
 
       '<div class="card" style="text-align:left;display:grid;gap:12px">' +
       '<div class="milestone">' + art.star(true) +
@@ -447,18 +489,78 @@
         var m = byLevel[L.n];
         return '<div class="stop ' + cls + '">' +
           '<div class="stop-node">' + (L.n < p.level ? '&#10003;' : L.n) + '</div>' +
-          '<div class="stop-body"><h3>' + esc(L.title) + '</h3>' +
+          '<div class="stop-body">' +
+          '<span class="stop-where">' + esc(w.stops[L.n - 1]) + '</span>' +
+          '<h3>' + esc(L.title) + '</h3>' +
           '<p>' + esc(L.goal) + '</p>' +
-          (m ? '<p style="color:var(--star);font-weight:800;margin-top:4px">&#9733; ' + esc(m.label) + '</p>' : '') +
+          (m ? '<p style="color:var(--accent);font-weight:800;margin-top:4px">&#9733; ' +
+            esc(m.label) + '</p>' : '') +
           '</div></div>';
       }).join('') + '</div>' +
 
       '<div class="card" style="text-align:left;display:grid;gap:10px">' +
       '<h2 style="font-size:var(--step-1)">Where the time goes</h2>' +
-      '<p class="note">Levels 1 and 2 are the slow ones — blending is the hardest thing she will ever ' +
-      'do in reading, and everything after it is easier. Level 5 (four sounds in a row) is the other ' +
-      'place children stall. If a level takes three weeks, that is normal and it is not a problem.</p>' +
+      '<p class="note">Levels 1 and 2 are the slow ones — blending is the hardest thing she will ' +
+      'ever do in reading, and everything after it is easier. Level 5 (four sounds in a row) is the ' +
+      'other place children stall. If a level takes three weeks, that is normal and it is not a ' +
+      'problem.</p>' +
+      '<button class="btn btn-plain" data-act="go" data-to="method" style="justify-self:start">' +
+      'Why these fifteen levels?</button>' +
       '</div>' +
+
+      '</div></div>' +
+      '<button class="btn" data-act="go" data-to="home">Back</button>' +
+      '</div>';
+  };
+
+  /* =================================================================== */
+  /* THE METHOD — the answer to "why is it built like this?"              */
+  /* =================================================================== */
+  /* A parent who understands the order teaches it better, and is far more
+     likely to keep going through the slow levels. So the reasoning is in the
+     app rather than in a README, written for the person holding the iPad. */
+  UI.method = function () {
+    var p = store.active(), m = RC.method;
+    var level = p ? p.level : 0;
+
+    return '<div class="wrap-narrow screen" style="gap:18px">' +
+      '<div class="brand"><h1 style="font-size:var(--step-3)">The method</h1>' +
+      '<p class="tagline">Why the levels are in this order</p></div>' +
+
+      '<div class="card" style="text-align:left;display:grid;gap:12px">' +
+      '<h2 style="font-size:var(--step-1)">English is a code</h2>' +
+      '<p>' + esc(m.why) + '</p>' +
+      '<p class="note"><b>The rule that produced fifteen:</b> ' + esc(m.rule) + '</p>' +
+      '</div>' +
+
+      '<div class="card" style="text-align:left;display:grid;gap:14px">' +
+      '<h2 style="font-size:var(--step-1)">Three things that matter more than the order</h2>' +
+      m.rules.map(function (r) {
+        return '<div><b style="color:var(--voice-child)">' + esc(r.head) + '</b>' +
+          '<p class="note" style="margin-top:3px">' + esc(r.body) + '</p></div>';
+      }).join('') +
+      '</div>' +
+
+      '<div class="card" style="text-align:left;display:grid;gap:4px">' +
+      '<h2 style="font-size:var(--step-1)">The fifteen levels</h2>' +
+      '<p class="note" style="margin-bottom:8px">What arrives, and why it arrives there.' +
+      (level ? ' ' + esc(p.name) + ' is on level ' + level + '.' : '') + '</p>' +
+      '<div class="why">' + m.levels.map(function (L) {
+        return '<div class="why-row' + (L.n === level ? ' is-now' : '') + '">' +
+          '<span class="why-n">' + L.n + '</span>' +
+          '<div><h3>' + esc(L.title) + ' &middot; <span class="new">' + esc(L.adds) + '</span></h3>' +
+          '<p>' + esc(L.why) + '</p></div></div>';
+      }).join('') + '</div>' +
+      '</div>' +
+
+      '<div class="card" style="text-align:left;display:grid;gap:14px">' +
+      '<h2 style="font-size:var(--step-1)">Where it comes from</h2>' +
+      m.sources.map(function (r) {
+        return '<div><b style="color:var(--voice-adult)">' + esc(r.head) + '</b>' +
+          '<p class="note" style="margin-top:3px">' + esc(r.body) + '</p></div>';
+      }).join('') +
+      '</div>' +
+
       '<button class="btn" data-act="go" data-to="home">Back</button>' +
       '</div>';
   };
@@ -568,7 +670,19 @@
       '<div class="field"><label>Evening</label><div class="seg">' +
       '<button type="button" data-act="evening" data-v="off" aria-pressed="' + (prefs.evening !== 'on') + '">Daylight</button>' +
       '<button type="button" data-act="evening" data-v="on" aria-pressed="' + (prefs.evening === 'on') + '">Dimmed</button>' +
-      '</div></div>' +
+      '</div>' +
+      '<p class="note">Dimmed is the same world after dark — for a lesson at bedtime, ' +
+      'or a lamp-lit room.</p></div>' +
+      '</div>' +
+
+      '<div class="card" style="display:grid;gap:14px;text-align:left">' +
+      '<h2 style="font-size:var(--step-1)">' + esc(p.name) + '\u2019s world</h2>' +
+      '<p class="note">The fifteen levels drawn as one journey, bottom to top. Each child ' +
+      'has their own, so two readers on the same iPad never share a map. The teaching is ' +
+      'identical in all four \u2014 this is colour, scenery and the shape of the climb.</p>' +
+      worldPicker(p.world, p.level) +
+      '<p class="note">Progress is kept per level, not per world, so changing this ' +
+      'loses nothing: she arrives at the same stop on the new map.</p>' +
       '</div>' +
 
       '<div class="card" style="display:grid;gap:14px;text-align:left">' +
@@ -587,6 +701,8 @@
 
       '<div class="card" style="display:grid;gap:12px;text-align:left">' +
       '<h2 style="font-size:var(--step-1)">The method, in one minute</h2>' +
+      '<button class="btn btn-plain" data-act="go" data-to="method" style="justify-self:start">' +
+      'Read the long version</button>' +
       '<p class="note">Sounds, never letter names. Pure sounds with no ' + q('uh') + ' on the end. ' +
       'Continuous sounds (m, s, f, a) first, because they can be held while blending; stop sounds ' +
       '(t, p, b) later. Look-alike letters kept far apart — <b>d</b> is the seventh sound and ' +

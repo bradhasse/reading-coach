@@ -7,22 +7,60 @@
   var screen = 'home';
 
   /* ---- chrome -------------------------------------------------------- */
+  /* The world a child is travelling through owns these, and nothing else.
+     Fourteen custom properties is the whole surface area of a world: get
+     this list right and a new world is an afternoon's drawing. */
+  var WORLD_VARS = [
+    ['--title', 'title'], ['--title-soft', 'titleSoft'],
+    ['--card', 'card'], ['--paper', 'paper'], ['--paper-edge', 'edge'],
+    ['--ink', 'ink'], ['--letters', 'letters'],
+    ['--voice-adult', 'adult'], ['--voice-child', 'child'],
+    ['--accent', 'accent'], ['--accent-ink', 'accentInk'],
+    ['--good', 'good'], ['--good-ink', 'goodInk'],
+    ['--sky-top', 'skyTop'], ['--sky-bot', 'skyBot'],
+    /* the old names, kept so nothing in the stylesheet had to be renamed */
+    ['--plum', 'accent'], ['--star', 'accent']
+  ];
+  var DERIVED = ['--ink-soft', '--hill-far', '--hill-mid', '--hill-near'];
+
   function applyPrefs() {
     var pr = store.prefs();
     var fam = pr.font === 'quicksand'
       ? "'Quicksand', 'Trebuchet MS', sans-serif"
       : "'Andika', 'Comic Sans MS', sans-serif";
-    document.documentElement.style.setProperty('--child-font', fam);
-    document.documentElement.setAttribute('data-evening', pr.evening === 'on' ? 'on' : 'off');
+    var root = document.documentElement;
+    root.style.setProperty('--child-font', fam);
+    root.setAttribute('data-evening', pr.evening === 'on' ? 'on' : 'off');
+
+    /* Evening is a palette of its own and must win, so the world's colours
+       come off the element entirely rather than fighting the stylesheet —
+       an inline custom property would beat the [data-evening] rule. */
+    if (pr.evening === 'on') {
+      WORLD_VARS.forEach(function (v) { root.style.removeProperty(v[0]); });
+      DERIVED.forEach(function (n) { root.style.removeProperty(n); });
+      return;
+    }
+
+    var p = store.active();
+    var w = RC.worlds.get(p && p.world), v = w.vars;
+    WORLD_VARS.forEach(function (pair) { root.style.setProperty(pair[0], v[pair[1]]); });
+    /* secondary text has to sit on this world's card, not on a grey guess */
+    root.style.setProperty('--ink-soft',
+      'color-mix(in srgb, ' + v.ink + ' 58%, ' + v.card + ')');
+    (w.hills || []).forEach(function (c, i) {
+      root.style.setProperty(DERIVED[i + 1], c);
+    });
   }
 
   function paintWorld() {
     var p = store.active();
-    var name = p ? (lv.get(p.level) || lv.get(1)).world : 'meadow';
-    worldEl.innerHTML = art.backdrop(name);
+    worldEl.innerHTML = RC.worlds.backdrop(RC.worlds.get(p && p.world));
   }
 
-  var SCREENS = { home: 'home', lesson: 'lesson', map: 'map', sounds: 'sounds', settings: 'settings' };
+  var SCREENS = {
+    home: 'home', lesson: 'lesson', map: 'map',
+    sounds: 'sounds', method: 'method', settings: 'settings'
+  };
 
   function render() {
     var fn = UI[SCREENS[screen] || 'home'];
@@ -175,18 +213,26 @@
     p.lessonNo++;
 
     var before = p.level;
+
+    /* The cast arrives in her world's own order, so the shelf fills up as
+       the creatures of one place rather than as a drawer of animals. */
+    function nextFriend() {
+      var crew = (RC.worlds.get(p.world).creatures || []).concat(art.animals);
+      for (var i = 0; i < crew.length; i++) {
+        if (p.stickers.indexOf(crew[i]) === -1) return crew[i];
+      }
+      return null;
+    }
+
     if (eng.maybeAdvance(p)) {
       s.levelledUp = true;
-      var finishedWorld = art.world((lv.get(before) || {}).world);
-      if (finishedWorld && p.stickers.indexOf(finishedWorld.animal) === -1) {
-        p.stickers.push(finishedWorld.animal);
-        s.newSticker = finishedWorld.animal;
-      }
+      var friend = nextFriend();
+      if (friend) { p.stickers.push(friend); s.newSticker = friend; }
     }
     /* a sticker every ten lessons as well, so there is always something coming */
     if (!s.newSticker && p.lessonNo % 10 === 0) {
-      var left = art.animals.filter(function (a) { return p.stickers.indexOf(a) === -1; });
-      if (left.length) { p.stickers.push(left[0]); s.newSticker = left[0]; }
+      var also = nextFriend();
+      if (also) { p.stickers.push(also); s.newSticker = also; }
     }
 
     p.history.push({
@@ -294,6 +340,23 @@
   /* ---- events --------------------------------------------------------- */
   function onClick(e) {
     var t = e.target.closest('[data-act]');
+
+    /* The world picker. The same control serves the new-child form and
+       Settings: inside the form it sets a hidden field, because no profile
+       exists yet to save it on. */
+    var wp = e.target.closest('.world-pick');
+    if (wp) {
+      e.preventDefault();
+      var id = wp.getAttribute('data-world');
+      var field = view.querySelector('input[name="world"]');
+      view.querySelectorAll('.world-pick').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === wp));
+      });
+      if (field) { field.value = id; return; }
+      var kid = store.active();
+      if (kid) { kid.world = id; store.save(); render(); }
+      return;
+    }
 
     /* the animal pickers are plain buttons inside forms */
     var an = e.target.closest('.seg-animal');
@@ -409,7 +472,8 @@
     var fd = new FormData(form);
     var name = (fd.get('name') || '').toString().trim();
     if (!name) return;
-    store.add(name, (fd.get('avatar') || 'rabbit').toString());
+    store.add(name, (fd.get('avatar') || 'rabbit').toString(),
+      (fd.get('world') || 'oak').toString());
     go('home');
   }
 

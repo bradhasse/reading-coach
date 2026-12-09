@@ -151,75 +151,12 @@
       '<path d="M44 86 l-3 7 M60 86 l3 7" stroke="#E08A3C" stroke-width="3.4" stroke-linecap="round"/>');
   };
 
-  /* ---- worlds ------------------------------------------------------- */
-  var WORLDS = {
-    meadow:   { label: 'The Meadow',   animal: 'rabbit',   sky: ['#CDE8F0', '#EDF5E6'] },
-    woodland: { label: 'The Woodland', animal: 'fox',      sky: ['#C6E3EA', '#F0EFDE'] },
-    river:    { label: 'The River',    animal: 'frog',     sky: ['#BFE1E8', '#E4F1E4'] },
-    forest:   { label: 'The Forest',   animal: 'hedgehog', sky: ['#C2DFD6', '#E9F0DD'] },
-    mountain: { label: 'The Mountain', animal: 'owl',      sky: ['#CBDCEC', '#EAEDF2'] },
-    coast:    { label: 'The Coast',    animal: 'whale',    sky: ['#BEE2EE', '#E8F2F1'] },
-    night:    { label: 'The Night Sky', animal: 'bear',    sky: ['#2E3A52', '#5A6B7E'], dark: true }
-  };
-
-  /* The fixed backdrop: three layers of hills, and a few things on them. */
-  function backdrop(worldName) {
-    var w = WORLDS[worldName] || WORLDS.meadow;
-    var extras = '';
-
-    /* In the evening palette the whole page darkens, so the sky has to come
-       from the theme tokens rather than from the world's own daylight pair.
-       Hills and furniture already read from CSS variables. */
-    var evening = typeof document !== 'undefined' &&
-      document.documentElement.getAttribute('data-evening') === 'on';
-    var skyTop = evening ? 'var(--sky-top)' : w.sky[0];
-    var skyBot = evening ? 'var(--sky-bot)' : w.sky[1];
-
-    var night = w.dark || evening;
-
-    if (night) {
-      for (var i = 0; i < 26; i++) {
-        var sx = (i * 137) % 100, sy = (i * 61) % 46, r = 0.3 + (i % 3) * 0.22;
-        extras += '<circle cx="' + sx + '" cy="' + sy + '" r="' + r + '" fill="#FFF8E0" opacity="' + (0.4 + (i % 4) * 0.15) + '"/>';
-      }
-      extras += '<circle cx="78" cy="20" r="7" fill="#FFF6DC" opacity=".92"/>' +
-                '<circle cx="74.5" cy="17" r="6" fill="#4A5A72" opacity=".55"/>';
-    } else {
-      extras += '<circle cx="80" cy="17" r="6.5" fill="#FDE9A8" opacity=".85"/>';
-      extras += '<ellipse cx="22" cy="18" rx="11" ry="4.6" fill="#fff" opacity=".6"/>' +
-                '<ellipse cx="30" cy="15" rx="7" ry="3.6" fill="#fff" opacity=".5"/>' +
-                '<ellipse cx="58" cy="11" rx="9" ry="3.8" fill="#fff" opacity=".42"/>';
-    }
-
-    /* trees on the near hill, for the wooded worlds */
-    if (worldName === 'woodland' || worldName === 'forest' || worldName === 'night') {
-      [8, 17, 84, 93].forEach(function (x, i) {
-        var h = 11 + (i % 2) * 4;
-        extras += '<path d="M' + x + ' 100 L' + x + ' ' + (100 - h) + '" stroke="#2F4034" stroke-width="1.6"/>' +
-          '<path d="M' + (x - 5) + ' ' + (100 - h * 0.55) + ' L' + x + ' ' + (100 - h - 6) + ' L' + (x + 5) + ' ' + (100 - h * 0.55) + ' z" fill="#39543F"/>';
-      });
-    }
-    if (worldName === 'mountain') {
-      extras += '<path d="M0 74 L18 48 L30 62 L44 40 L62 74 z" fill="' + (night ? '#44525F' : '#8FA3B4') + '"/>' +
-                '<path d="M44 40 L50 48 L38 48 z" fill="#F2F6F8"/>' +
-                '<path d="M18 48 L23 55 L13 55 z" fill="#F2F6F8"/>';
-    }
-    if (worldName === 'coast') {
-      extras += '<path d="M0 78 q25 -5 50 0 t50 0 V100 H0 z" fill="' + (night ? '#2E4752' : '#79AEC0') + '"/>' +
-                '<path d="M0 84 q25 -4 50 0 t50 0 V100 H0 z" fill="' + (night ? '#3A5663' : '#95C4D1') + '" opacity=".8"/>';
-    }
-
-    return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" ' +
-      'aria-hidden="true" style="height:100%">' +
-      '<rect width="100" height="100" fill="url(#sky)"/>' +
-      '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="' + skyTop + '"/><stop offset="1" stop-color="' + skyBot + '"/>' +
-      '</linearGradient></defs>' + extras +
-      '<path d="M0 72 q18 -10 34 -2 q16 8 30 -2 q18 -12 36 -2 V100 H0 z" fill="var(--hill-far)" opacity=".85"/>' +
-      '<path d="M0 82 q22 -9 42 -1 q20 8 34 -3 q14 -8 24 -2 V100 H0 z" fill="var(--hill-mid)" opacity=".9"/>' +
-      '<path d="M0 92 q26 -7 48 -1 q24 6 52 -3 V100 H0 z" fill="var(--hill-near)"/>' +
-      '</svg>';
-  }
+  /* The worlds, and the landscape behind every screen, used to live here.
+     They moved to js/data/worlds.js when a world stopped being a backdrop
+     and became the thing the fifteen levels are a journey through: it now
+     owns the palette, the map and the creatures as one piece. What is left
+     in this file is the cast and the small furniture — the things a world
+     borrows rather than defines. */
 
   /* ---- bits of furniture -------------------------------------------- */
   function star(filled) {
@@ -231,8 +168,8 @@
   function ring(pct, label, sub) {
     var r = 56, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct)));
     return '<div class="ring"><svg viewBox="0 0 132 132" width="132" height="132">' +
-      '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="rgba(87,64,131,.16)" stroke-width="12"/>' +
-      '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="var(--plum)" stroke-width="12" ' +
+      '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="color-mix(in srgb, var(--accent) 16%, transparent)" stroke-width="12"/>' +
+      '<circle cx="66" cy="66" r="' + r + '" fill="none" stroke="var(--accent)" stroke-width="12" ' +
       'stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '"/>' +
       '</svg><span class="ring-label"><b>' + label + '</b><span>' + sub + '</span></span></div>';
   }
@@ -240,9 +177,6 @@
   RC.art = {
     animals: Object.keys(A),
     animal: function (name) { return (A[name] || A.rabbit)(); },
-    worlds: WORLDS,
-    world: function (n) { return WORLDS[n] || WORLDS.meadow; },
-    backdrop: backdrop,
     star: star,
     ring: ring
   };

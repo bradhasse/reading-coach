@@ -592,10 +592,184 @@
   };
 
   /* =================================================================== *
+   * What a world needs beyond its map.                                   *
+   *                                                                      *
+   * Three things the app asks for once a world is actually worn rather    *
+   * than previewed: the hills behind every screen, the creatures that     *
+   * arrive as stickers, and whatever sits on the horizon. They live here  *
+   * in one table rather than inside each world so the offered worlds can  *
+   * be compared down a column — and so a fifth world is a short addition  *
+   * rather than a hunt through four hundred lines.                        *
+   *                                                                      *
+   * hills are far, middle, near. The near one is the ground the child's   *
+   * eye rests on, so it is always the most saturated of the three.        *
+   *                                                                      *
+   * sky is painted behind the hills; ground stands on the near ridge, in  *
+   * front of them. Getting that the wrong way round hides every tree.     *
+   * =================================================================== */
+  var PAGE = {
+
+    oak: {
+      hills: ['#A6C78B', '#7FAC63', '#5B8A45'],
+      sky: sunAndClouds,
+      ground: function () {
+        var s = '';
+        [6, 15, 86, 95].forEach(function (x, i) {
+          var base = 95, h = 13 + (i % 2) * 4;
+          s += '<path d="M' + x + ' ' + base + ' V' + (base - h) + '" stroke="#4A3620" stroke-width="1.2"/>' +
+            blob(x, base - h - 2.5, 4.6, '#3F6B2E', .98) +
+            blob(x - 3.2, base - h + 1.4, 3.6, '#4E7A3A', .98) +
+            blob(x + 3.2, base - h + 2, 3.2, '#6E9B46', .98);
+        });
+        return s;
+      }
+    },
+
+    blossom: {
+      hills: ['#8B6AA6', '#654478', '#46305C'],
+      sky: function () {
+        var s = stars(22, 97, '#FFF3C4', 58) +
+          '<circle cx="79" cy="18" r="6.4" fill="#FFF2DC" opacity=".92"/>' +
+          '<circle cx="76" cy="15.4" r="5.4" fill="#A17FBB" opacity=".45"/>';
+        /* petals on their way down, which is the whole feeling of this one */
+        [[12, 30], [26, 52], [41, 24], [57, 44], [71, 33], [88, 56], [34, 66], [64, 62]]
+          .forEach(function (pt, i) {
+            s += '<ellipse cx="' + pt[0] + '" cy="' + pt[1] + '" rx="1.9" ry="1.1" fill="#FBC9D8" ' +
+              'opacity="' + (.5 + (i % 3) * .16) + '" transform="rotate(' + (i * 37 % 90 - 45) +
+              ' ' + pt[0] + ' ' + pt[1] + ')"/>';
+          });
+        return s;
+      },
+      ground: function () {
+        /* paper lanterns hung along the near ridge */
+        var s = '';
+        [7, 18, 82, 93].forEach(function (x, i) {
+          var y = 87 + (i % 2) * 2.5;
+          s += '<path d="M' + x + ' ' + (y - 8) + ' V' + (y - 3.4) + '" stroke="#2E2142" stroke-width=".7"/>' +
+            '<ellipse cx="' + x + '" cy="' + y + '" rx="7" ry="7.5" fill="#FFD9A8" opacity=".14"/>' +
+            '<ellipse cx="' + x + '" cy="' + y + '" rx="2.3" ry="2.9" fill="#FFD9A8" opacity=".96"/>';
+        });
+        return s;
+      }
+    },
+
+    islands: {
+      /* the three layers are open water, nearer water, then the sand she
+         is standing on — a coast read as hills, which is what it is */
+      hills: ['#7FD4D4', '#49B5BE', '#E8C47A'],
+      sky: sunAndClouds,
+      ground: function () {
+        /* a sail out on the water, and a palm at each end of the sand */
+        /* kept off the centre line, where the buttons sit on every screen */
+        var s = '<path d="M27 80 V72 l5 8 z" fill="#FFFCF2" opacity=".96"/>' +
+          '<path d="M25.4 80.4 h8 l-1.4 1.5 h-5.2 z" fill="#C04C1E" opacity=".92"/>';
+        [9, 92].forEach(function (x, i) {
+          var base = 96, h = 13 + i * 2, lean = i ? 1.4 : -1.4;
+          s += '<path d="M' + x + ' ' + base + ' q' + lean + ' -' + (h / 2) + ' ' +
+            (lean * 0.8) + ' -' + h + '" stroke="#8A6A3C" stroke-width="1.3" fill="none"/>';
+          var tx = x + lean * 0.8, ty = base - h;
+          for (var a = 0; a < 5; a++) {
+            var ang = Math.PI + (a / 4) * Math.PI;
+            s += '<path d="M' + tx.toFixed(1) + ' ' + ty + ' q' + (Math.cos(ang) * 3.4).toFixed(1) +
+              ' ' + (Math.sin(ang) * 2.2 - 1.6).toFixed(1) + ' ' + (Math.cos(ang) * 6.4).toFixed(1) +
+              ' ' + (Math.sin(ang) * 1.4 + 1.2).toFixed(1) +
+              '" stroke="#2E8F72" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
+          }
+        });
+        return s;
+      }
+    },
+
+    garden: {
+      hills: ['#9ECE62', '#79B04E', '#4E8A3E'],
+      sky: function () {
+        return sunAndClouds() +
+          '<g transform="translate(68,52)">' +
+          '<ellipse cx="-2" cy="0" rx="2.6" ry="1.8" fill="#E8A33C" opacity=".9" transform="rotate(-24 -2 0)"/>' +
+          '<ellipse cx="2" cy="0" rx="2.6" ry="1.8" fill="#D4608E" opacity=".9" transform="rotate(24 2 0)"/>' +
+          '<path d="M0 -1.6 V1.6" stroke="#3A2A12" stroke-width=".8"/></g>';
+      },
+      ground: function () {
+        var s = '';
+        [5, 12, 20, 80, 88, 96].forEach(function (x, i) {
+          var base = 96, h = 8 + (i % 3) * 2.5, col = ['#D4608E', '#E8A33C', '#FFF4E2'][i % 3];
+          s += '<path d="M' + x + ' ' + base + ' V' + (base - h) + '" stroke="#3C6B30" stroke-width=".9"/>' +
+            '<path d="M' + x + ' ' + (base - h * .55) + ' q-3 -1.4 -4 1" stroke="#3C6B30" stroke-width=".8" fill="none"/>' +
+            '<circle cx="' + x + '" cy="' + (base - h) + '" r="2" fill="' + col + '"/>' +
+            '<circle cx="' + x + '" cy="' + (base - h) + '" r=".75" fill="#E8A33C"/>';
+        });
+        return s;
+      }
+    }
+  };
+
+  /* The sticker creatures, in the order they arrive. A child meets the one
+     that belongs to where she is, so the shelf fills up as a cast rather
+     than as a random drawer of animals. */
+  var CREATURES = {
+    oak:     ['hedgehog', 'owl', 'fox', 'deer', 'bear', 'rabbit', 'cat', 'frog', 'duck', 'whale'],
+    blossom: ['rabbit', 'deer', 'duck', 'cat', 'owl', 'frog', 'fox', 'hedgehog', 'bear', 'whale'],
+    islands: ['whale', 'duck', 'frog', 'cat', 'fox', 'owl', 'deer', 'rabbit', 'hedgehog', 'bear'],
+    garden:  ['frog', 'hedgehog', 'rabbit', 'duck', 'cat', 'deer', 'owl', 'fox', 'bear', 'whale']
+  };
+
+  function sunAndClouds() {
+    return '<circle cx="80" cy="17" r="6.5" fill="#FDE9A8" opacity=".85"/>' +
+      '<ellipse cx="22" cy="18" rx="11" ry="4.6" fill="#fff" opacity=".6"/>' +
+      '<ellipse cx="30" cy="15" rx="7" ry="3.6" fill="#fff" opacity=".5"/>' +
+      '<ellipse cx="58" cy="11" rx="9" ry="3.8" fill="#fff" opacity=".42"/>';
+  }
+
+  Object.keys(PAGE).forEach(function (k) {
+    W[k].hills = PAGE[k].hills;
+    W[k].pageSky = PAGE[k].sky;
+    W[k].pageGround = PAGE[k].ground;
+    W[k].creatures = CREATURES[k];
+  });
+
+  /* =================================================================== *
+   * The page backdrop: the same world, behind every screen.              *
+   *                                                                      *
+   * Three hill silhouettes and a sky, which is all it can be — anything   *
+   * busier competes with the letters, and the research this app is built  *
+   * on is unambiguous about what happens then. The detail goes on the     *
+   * near ridge, below where any card sits.                               *
+   *                                                                      *
+   * In the evening palette the page darkens, so the colours come from the *
+   * theme tokens instead of from the world's own daylight pair.           *
+   * =================================================================== */
+  function backdrop(world) {
+    var evening = typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-evening') === 'on';
+    var v = world.vars;
+    var skyTop = evening ? 'var(--sky-top)' : v.skyTop;
+    var skyBot = evening ? 'var(--sky-bot)' : v.skyBot;
+    var h = evening
+      ? ['var(--hill-far)', 'var(--hill-mid)', 'var(--hill-near)']
+      : (world.hills || ['#A6C78B', '#7FAC63', '#5B8A45']);
+
+    return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" ' +
+      'xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="height:100%">' +
+      '<defs>' + grad('pagesky', skyTop, skyBot) + '</defs>' +
+      '<rect width="100" height="100" fill="url(#pagesky)"/>' +
+      (evening ? stars(24, 137, '#FFF8E0', 46) +
+        '<circle cx="78" cy="20" r="7" fill="#FFF6DC" opacity=".9"/>' +
+        '<circle cx="74.5" cy="17" r="6" fill="#4A5A72" opacity=".55"/>'
+        : (world.pageSky ? world.pageSky() : sunAndClouds())) +
+      '<path d="M0 72 q18 -10 34 -2 q16 8 30 -2 q18 -12 36 -2 V100 H0 z" fill="' + h[0] + '" opacity=".85"/>' +
+      '<path d="M0 82 q22 -9 42 -1 q20 8 34 -3 q14 -8 24 -2 V100 H0 z" fill="' + h[1] + '" opacity=".9"/>' +
+      '<path d="M0 92 q26 -7 48 -1 q24 6 52 -3 V100 H0 z" fill="' + h[2] + '"/>' +
+      (evening || !world.pageGround ? '' : world.pageGround()) +
+      '</svg>';
+  }
+
+  /* =================================================================== *
    * The shared map renderer.                                             *
    * =================================================================== */
   function map(world, level) {
     var n = world.nodes(), v = world.vars;
+    var evening = typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-evening') === 'on';
     var done = n.slice(0, Math.max(0, level - 1));
     var trail = through(n);
     var doneTrail = done.length > 1 ? through(done.concat([n[level - 1]])) : '';
@@ -641,12 +815,22 @@
     var here = n[level - 1];
     if (here && world.rider) s += world.rider(here.x, here.y);
 
+    /* Dusk, in the evening palette: the same journey, lit for bedtime. */
+    if (evening) s += '<rect width="100" height="170" fill="#141A22" opacity=".55"/>';
+
     return s + '</svg>';
   }
 
+  /* `all` is every world that was drawn, and the gallery in docs/ shows them
+     all. `offered` is the four the app actually puts in front of a parent:
+     the three asked for, plus the Garden. Four is already a lot of choosing
+     to do before a first lesson; the rest stay in the file, one line from
+     being offered again. */
   RC.worlds = {
     all: ['oak', 'blossom', 'river', 'balloon', 'burrow', 'islands', 'garden'].map(function (k) { return W[k]; }),
+    offered: ['blossom', 'islands', 'oak', 'garden'].map(function (k) { return W[k]; }),
     get: function (id) { return W[id] || W.oak; },
-    map: map
+    map: map,
+    backdrop: backdrop
   };
 })(window.RC = window.RC || {});

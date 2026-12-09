@@ -2,11 +2,14 @@
  * Lessons happen in cars, on planes and in waiting rooms. Everything the app
  * needs is cached on first visit; nothing is ever fetched from anywhere else.
  */
-var CACHE = 'reading-coach-v1';
+/* The version is part of the cache name on purpose: this worker answers from
+   the cache first, so without a new name an installed copy would serve the
+   old app for ever. Bump it whenever a file in FILES changes. */
+var CACHE = 'reading-coach-v2';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',
-  'js/data/phonemes.js', 'js/data/levels.js',
+  'js/data/phonemes.js', 'js/data/levels.js', 'js/data/worlds.js', 'js/data/method.js',
   'js/art.js', 'js/storage.js', 'js/audio.js', 'js/engine.js', 'js/screens.js', 'js/app.js',
   'fonts/andika-400.woff2', 'fonts/andika-700.woff2',
   'fonts/nunito-var.woff2', 'fonts/quicksand-var.woff2',
