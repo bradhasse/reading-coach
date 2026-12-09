@@ -230,10 +230,10 @@
       '</details>';
   }
 
-  function playBtn(id) {
-    return RC.audio.hasSound(id)
-      ? '<button class="btn btn-plain" data-act="playsound" data-id="' + id + '">Play my recording</button>' : '';
-  }
+  /* Recording was removed: the adult says the sounds, which is the whole
+     design. Kept as a no-op so the lesson templates that call it do not
+     each need unpicking. */
+  function playBtn() { return ''; }
 
   function rSound(p, act) {
     var g = ph.get(act.id);
@@ -511,25 +511,22 @@
      and the day it is not, it is gone without warning. So: once there are
      lessons worth losing, say so, and make the fix one tap. */
   function backupNudge() {
-    /* Once an iPad is syncing, this card is lying: progress is not kept
-       in this browser only, and nagging about a file is noise. Offer the
-       thing that actually fixes it instead, and only to people who have
-       not already fixed it. */
+    /* One job: offer the fix to people who have not taken it. Shown only
+       when syncing is off, and only once there is enough progress to be
+       worth losing. "Not now" snoozes it for another five lessons rather
+       than asking again every single time. */
     if (RC.sync.on()) return '';
 
     var n = store.unbacked();
     if (n < 5) return '';
-    var last = store.lastBackup();
     return '<div class="card nudge">' +
       '<b>This is only on this device</b>' +
       '<p class="note">' + n + ' lesson' + (n === 1 ? '' : 's') +
-      ' since the last backup. A cleared browser, a new device, or the browser tidying up after ' +
-      'a few unused weeks would take all of it. Turning on syncing is one tap and ' +
-      'fixes it for good; a backup file does the same job by hand.' +
-      (last ? ' Last backup: ' + new Date(last).toLocaleDateString() + '.' : '') + '</p>' +
+      ' so far, and all of it lives in this browser. A cleared browser, a new device, ' +
+      'or the browser tidying up after a few unused weeks would take the lot. ' +
+      'Turning on syncing is one tap and fixes it for good.</p>' +
       '<div class="row" style="justify-content:flex-start">' +
       '<button class="btn btn-good" data-act="go" data-to="settings">Turn on syncing</button>' +
-      '<button class="btn" data-act="export">Save a backup</button>' +
       '<button class="btn btn-plain" data-act="dismissnudge">Not now</button>' +
       '</div></div>';
   }
@@ -648,7 +645,7 @@
     var p = store.active(), m = RC.method;
     var level = p ? p.level : 0;
 
-    return '<div class="wrap-narrow screen" style="gap:18px">' +
+    return '<div class="wrap-narrow screen prose" style="gap:18px">' +
       '<div class="brand"><h1 style="font-size:var(--step-3)">The method</h1>' +
       '<p class="tagline">Why the levels are in this order</p></div>' +
 
@@ -669,7 +666,7 @@
       '<div class="card" style="text-align:left;display:grid;gap:4px">' +
       '<h2 style="font-size:var(--step-1)">The fifteen levels</h2>' +
       '<p class="note" style="margin-bottom:8px">What arrives, and why it arrives there.' +
-      (level ? ' ' + esc(p.name) + ' is on level ' + level + '.' : '') + '</p>' +
+      (level ? ' Your reader is on level ' + level + '.' : '') + '</p>' +
       '<div class="why">' + m.levels.map(function (L) {
         return '<div class="why-row' + (L.n === level ? ' is-now' : '') + '">' +
           '<span class="why-n">' + L.n + '</span>' +
@@ -699,7 +696,6 @@
 
     var detail = '';
     if (g) {
-      var has = RC.audio.hasSound(g.id);
       detail = '<div class="card wrap-narrow" style="text-align:left;display:grid;gap:12px">' +
         '<div style="display:flex;align-items:center;gap:18px">' +
         '<span class="glyph" style="font-size:var(--step-4);padding:0;border:0">' + esc(g.display) + '</span>' +
@@ -711,12 +707,6 @@
         tip('Watch out', '<p>' + g.watch + '</p>') +
         '<p class="note">You hear it in: ' + esc(g.examples) + '</p>' +
         '<div class="row" style="justify-content:flex-start">' +
-        (has ? '<button class="btn" data-act="playsound" data-id="' + g.id + '">Play</button>' : '') +
-        (RC.audio.canRecord
-          ? '<button class="btn btn-primary" data-act="rec" data-id="' + g.id + '">' +
-            (has ? 'Record again' : 'Record this sound') + '</button>'
-          : '') +
-        (has ? '<button class="btn btn-plain" data-act="delsound" data-id="' + g.id + '">Delete</button>' : '') +
         '<button class="btn btn-plain" data-act="closesound">Close</button>' +
         '</div></div>';
     }
@@ -730,8 +720,8 @@
         '<span class="eyebrow">Level ' + n + ' &middot; ' + esc(L.title) + '</span>' +
         '<div class="sound-grid">' + gs.map(function (x) {
           var known = eng.seen(p, 's:' + x.id);
-          return '<button class="sound-tile' + (RC.audio.hasSound(x.id) ? ' has-audio' : '') +
-            (known ? '' : ' not-yet') + '" data-act="opensound" data-id="' + x.id + '">' +
+          return '<button class="sound-tile' + (known ? '' : ' not-yet') +
+            '" data-act="opensound" data-id="' + x.id + '">' +
             '<span class="g">' + esc(x.display) + '</span>' +
             '<span class="s">' + esc(x.say) + '</span>' +
             '<span class="lvl">' + (known ? 'taught' : 'later') + '</span></button>';
@@ -743,13 +733,10 @@
       '<p class="tagline">Every sound, how to say it, and the mistake to avoid</p></div>' +
       detail +
       '<div class="card" style="text-align:left">' +
-      (RC.audio.canRecord
-        ? '<p>Tap any sound to see how to say it, and record it in your own voice. Recordings are stored ' +
-          'on this device only. <b>Pure sounds matter:</b> say ' + q('mmm') + ', never ' + q('muh') + '.</p>'
-        : '<p>Tap any sound to see how to say it and what to avoid. ' +
-          '<b>Recording is not available on this shared link</b> — browsers block microphone access in an ' +
-          'embedded page. Open the app from its own address (or a copy of the files) if you want to record ' +
-          'your voice. You are saying the sounds out loud either way, so nothing is lost from the lesson.</p>') +
+      '<p>Tap any sound to see how to say it and the mistake to avoid. ' +
+      '<b>Pure sounds matter:</b> say ' + q('mmm') + ', never ' + q('muh') + ' \u2014 the extra ' +
+      'vowel is the single commonest reason a child who knows every letter still cannot ' +
+      'read a word.</p>' +
       '</div>' +
       '<div style="display:grid;gap:22px;width:100%">' + groups + '</div>' +
       '</div>';
@@ -847,18 +834,6 @@
       'forked this: <b>worker/</b> and <b>server-vercel/</b> in the repo each deploy in ' +
       'about fifteen minutes. Clearing this box turns syncing off altogether.</p>' +
 
-      '<p class="note"><b>A backup file</b>, if you want one as well as syncing, or ' +
-      'instead of it. It holds the same thing and imports back into any device.' +
-      (store.lastBackup()
-        ? ' Last saved ' + new Date(store.lastBackup()).toLocaleDateString() + '.' : '') +
-      '</p>' +
-      '<div class="row" style="justify-content:flex-start">' +
-      '<button class="btn" data-act="export">Save a backup</button>' +
-      '<label class="btn" style="cursor:pointer">Import a file' +
-      '<input type="file" accept="application/json,.json" data-act="import" ' +
-      'style="display:none"></label>' +
-      '</div>' +
-      '<p class="note" id="io-msg" aria-live="polite"></p>' +
       '<div class="field"><label for="sync-url">Server address</label>' +
       '<input id="sync-url" data-act="syncurl" type="url" inputmode="url" ' +
       'autocomplete="off" spellcheck="false" ' +
@@ -933,21 +908,6 @@
       'loses nothing: they arrive at the same stop on the new map.</p>' +
       '</div>' +
 
-      '<div class="card" style="display:grid;gap:12px;text-align:left">' +
-      '<h2 style="font-size:var(--step-1)">The method, in one minute</h2>' +
-      '<button class="btn btn-plain" data-act="go" data-to="method" style="justify-self:start">' +
-      'Read the long version</button>' +
-      '<p class="note">Sounds, never letter names. Pure sounds with no ' + q('uh') + ' on the end. ' +
-      'Continuous sounds (m, s, f, a) first, because they can be held while blending; stop sounds ' +
-      '(t, p, b) later. Look-alike letters kept far apart — <b>d</b> is the seventh sound and ' +
-      '<b>b</b> the fifteenth, on purpose. Blending taught as its own skill before any word reading. ' +
-      'Nothing new while three things are still shaky. Every sound comes back after a gap, and ' +
-      'anything they miss comes back sooner.</p>' +
-      '<p class="note">The sequence follows Carnine’s Direct Instruction order for the letters, ' +
-      'and the standard structured-literacy progression after that. The correction script — model, ' +
-      'together, your turn — is Engelmann’s.</p>' +
-      '</div>' +
-
       syncCard(prefs) +
 
       '<div class="card" style="display:grid;gap:12px;text-align:left">' +
@@ -988,7 +948,6 @@
           'It is gone for good. Nobody can look it up, including me, and without it ' +
           'there is no way back to what is on the server.</li>'
         : '<li><b>The family code</b>, if one is ever set.</li>') +
-      '<li><b>Your recorded sounds</b>, which only exist on this device.</li>' +
       '<li><b>These settings</b> — font, evening mode, lesson length.</li>' +
       '</ul>' +
 

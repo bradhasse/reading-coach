@@ -878,3 +878,16 @@ html:not([data-screen='home']):not([data-screen='lesson']) .app { padding-top: 4
   border: 2px dashed var(--line, rgba(0, 0, 0, .18));
   user-select: all;
 }
+
+/* Long-read pages: one size for body text, full stop.
+   Elsewhere .note means "smaller aside", which is right beside a button
+   and wrong in six paragraphs of prose — a card that steps through three
+   type sizes reads as three levels of importance that do not exist. The
+   heading carries the hierarchy; the words are all just words. */
+.prose .note,
+.prose .why-row p {
+  font-size: inherit;
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.6;
+}

@@ -70,8 +70,19 @@
      situation the app warns people about. */
   function needsReader(name) { return name !== 'home' && name !== 'method'; }
 
+  var lastScreen = null;
+
   function render() {
     if (needsReader(screen) && !store.active()) screen = 'home';
+
+    /* Arriving at a screen starts at the top. Redrawing the screen you
+       are already on must not move you: tapping Dimmed halfway down
+       Settings rebuilds the page, and throwing the reader back to the top
+       for it makes the app feel like it lost their place \u2014 which it
+       did. */
+    var sameScreen = screen === lastScreen;
+    var keepAt = sameScreen ? (window.pageYOffset || document.documentElement.scrollTop || 0) : 0;
+
     var fn = UI[SCREENS[screen] || 'home'];
     view.innerHTML = fn ? fn() : UI.home();
     document.documentElement.setAttribute('data-screen', screen);
@@ -79,7 +90,9 @@
     paintWorld();
     paintBack();
     afterRender();
-    window.scrollTo(0, 0);
+
+    window.scrollTo(0, keepAt);
+    lastScreen = screen;
   }
 
   /* The way out, on every screen that is not home.
@@ -312,29 +325,6 @@
   }
   function stopFlTicker() { if (flTimer) { clearInterval(flTimer); flTimer = null; } }
 
-  /* ---- recording ------------------------------------------------------ */
-  function recordStart(btn, id) {
-    RC.audio.start().then(function () {
-      btn.textContent = 'Stop and save';
-      btn.setAttribute('data-act', 'recstop');
-      btn.classList.add('btn-retry');
-    }).catch(function (e) {
-      msg(String(e.message || e));
-    });
-  }
-  function recordStop(id) {
-    var r = RC.audio.current();
-    if (!r) return;
-    r.stop().then(function (blob) {
-      return RC.audio.save(id, blob);
-    }).then(function () {
-      return RC.audio.refresh();
-    }).then(function () {
-      render();
-      RC.audio.play(id);
-    }).catch(function (e) { msg('Could not save that recording: ' + e.message); });
-  }
-
   function msg(text) {
     var el = view.querySelector('#io-msg');
     if (el) { el.textContent = text; return; }
@@ -343,51 +333,6 @@
       var p = document.createElement('p');
       p.className = 'note'; p.textContent = text;
       card.appendChild(p);
-    }
-  }
-
-  /* ---- import / export ------------------------------------------------ */
-  function exportFile() {
-    var json = store.exportJSON();
-    try {
-      var blob = new Blob([json], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'reading-coach-progress.json';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-      msg('If no file appeared, this page is not allowed to download — use Copy to clipboard instead, and paste it into a note.');
-    } catch (e) {
-      msg('Downloads are blocked here. Use Copy to clipboard instead.');
-    }
-  }
-
-  function copyProgress() {
-    var json = store.exportJSON();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(json).then(function () {
-        msg('Copied. Paste it somewhere safe, then use Paste a backup on the other device.');
-      }).catch(function () { showPaste(json); });
-    } else { showPaste(json); }
-  }
-
-  function showPaste(json) {
-    var box = view.querySelector('#io-msg');
-    if (!box) return;
-    box.innerHTML = '<label for="io-text">Copy this text by hand:</label>' +
-      '<textarea id="io-text" rows="6" style="width:100%;font-size:.8rem"></textarea>';
-    var ta = box.querySelector('#io-text');
-    ta.value = json; ta.select();
-  }
-
-  function importText(text) {
-    try {
-      var r = store.importJSON(text);
-      msg('Loaded ' + (r.added + r.replaced) + ' reader' + (r.added + r.replaced === 1 ? '' : 's') + '.');
-      setTimeout(function () { go('home'); }, 900);
-    } catch (e) {
-      msg(e.message || 'That file could not be read.');
     }
   }
 
@@ -445,7 +390,6 @@
       case 'soundout': slide(false); break;
       case 'fast': slide(true); break;
       case 'say': RC.audio.speak(t.getAttribute('data-word')); break;
-      case 'playsound': RC.audio.play(t.getAttribute('data-id')); break;
 
       case 'storynext':
         p.session.line = (p.session.line || 0) + 1; store.save(); render(); break;
@@ -477,10 +421,6 @@
 
       case 'opensound': UI.state.sound = t.getAttribute('data-id'); render(); break;
       case 'closesound': UI.state.sound = null; render(); break;
-      case 'rec': recordStart(t, t.getAttribute('data-id')); break;
-      case 'recstop': recordStop(UI.state.sound); break;
-      case 'delsound':
-        RC.audio.remove(t.getAttribute('data-id')).then(RC.audio.refresh).then(render); break;
 
       case 'avatar':
         p.avatar = t.getAttribute('data-animal'); store.save(); render(); break;
@@ -609,9 +549,6 @@
         break;
       }
 
-      case 'export': exportFile(); store.markBackedUp(); break;
-      case 'copy': copyProgress(); store.markBackedUp(); break;
-
       /* Look at any level, and start at any level. The programme has an
          order and says so, but a parent who wants to show their child what
          is coming, re-do a level that did not stick, or skip ahead because
@@ -643,19 +580,6 @@
         go('home');
         break;
       }
-      case 'pasteopen': {
-        var box = view.querySelector('#io-msg');
-        box.innerHTML = '<label for="io-in">Paste the backup text, then tap Load</label>' +
-          '<textarea id="io-in" rows="5" style="width:100%;font-size:.8rem"></textarea>' +
-          '<button class="btn" data-act="pasteload" style="margin-top:8px">Load</button>';
-        break;
-      }
-      case 'pasteload': {
-        var ta = view.querySelector('#io-in');
-        if (ta) importText(ta.value);
-        break;
-      }
-
       case 'delete': {
         if (t.getAttribute('data-sure') === '1') {
           store.remove(p.id);
@@ -696,11 +620,6 @@
       store.setPref('syncCode', RC.sync.tidy(t.value));
       return;
     }
-    if (t.getAttribute && t.getAttribute('data-act') === 'import' && t.files && t.files[0]) {
-      var fr = new FileReader();
-      fr.onload = function () { importText(String(fr.result)); };
-      fr.readAsText(t.files[0]);
-    }
   }
 
   function onKey(e) {
@@ -738,8 +657,6 @@
 
     var h = (location.hash || '').replace('#', '');
     screen = SCREENS[h] && h !== 'lesson' ? h : 'home';
-
-    RC.audio.refresh().catch(function () { }).then(function () { render(); });
 
     /* Draw at once, then re-draw if the mirror turned up progress that
        localStorage had lost. Waiting on IndexedDB before the first paint

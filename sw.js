@@ -5,7 +5,7 @@
 /* The version is part of the cache name on purpose: this worker answers from
    the cache first, so without a new name an installed copy would serve the
    old app for ever. Bump it whenever a file in FILES changes. */
-var CACHE = 'reading-coach-v11';
+var CACHE = 'reading-coach-v12';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',

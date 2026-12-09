@@ -47,7 +47,7 @@
           'blending — and they can only practise that on sounds they already own. ' +
           'The continuous ones come first: mmm and sss can be held while you slide ' +
           'them together, and t cannot.' },
-      { n: 2, title: 'All the Letters', adds: 'o g l h u c b n k v e w j p y x q z',
+      { n: 2, title: 'The Remaining Letters', adds: 'o g l h u c b n k v e w j p y x q z',
         why: 'The rest of the alphabet, deliberately spread out so the look-alikes ' +
           'stay far apart. d is the seventh sound they meet and b the fifteenth, on purpose.' },
       { n: 3, title: 'Double Letters', adds: 'ff ll ss zz',
@@ -104,11 +104,7 @@
           'lesson. The app writes that script for you every time.' },
       { head: 'What comes after the alphabet',
         body: 'The UFLI scope and sequence, the standard structured-literacy ' +
-          'progression used in schools. Levels 3 to 15 follow it closely.' },
-      { head: 'What is not from anywhere',
-        body: 'The fifteen levels, the spacing engine, and the rule that nothing new ' +
-          'arrives while three things are still shaky. Those are this app’s own, and ' +
-          'they are the parts most worth arguing with.' }
+          'progression used in schools. Levels 3 to 15 follow it closely.' }
     ]
   };
 })(window.RC = window.RC || {});

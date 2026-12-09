@@ -1,100 +1,25 @@
 /* Reading Coach — sound.
  *
- * Why a parent records the sounds instead of the computer saying them:
- * speech synthesis cannot say a phoneme. Ask any voice for "m" and it says
- * "em"; ask for "mmm" and you get a hum with a vowel bolted on. A child who
- * hears "muh" learns to say "muh", and then "mat" comes out "muh-a-tuh" and
- * blending never clicks. One minute of a parent recording their own voice
- * beats every synthetic option.
+ * Deliberately small. Speech synthesis is used for WHOLE WORDS only,
+ * where it is fine, and for a two-note chime at the end of a lesson.
  *
- * Speech synthesis is used for WHOLE WORDS only, where it is fine.
+ * It is never used for a single sound, and the app never plays one. No
+ * voice can say a phoneme: ask any of them for "m" and you get "em";
+ * ask for "mmm" and you get a hum with a vowel bolted on. A child who
+ * hears "muh" learns to say "muh", and then "mat" comes out
+ * "muh-a-tuh" and blending never clicks.
  *
- * Recording needs microphone access, which a browser only grants on a real
- * site (or a local file). Inside the sandboxed share link it is blocked, so
- * everything here is feature-detected and the app simply hides what it cannot
- * do — the adult is saying the sounds out loud either way.
+ * Parents used to be able to record the sounds in their own voice. It
+ * was removed: it asked for the microphone, stored audio nobody could
+ * move between devices, and did nothing the adult was not already
+ * doing out loud. The Sound guide now teaches the adult how to say each
+ * sound instead, which is the thing that actually matters.
  */
 (function (RC) {
   'use strict';
 
-  var urls = {};     // graphemeId -> object URL
-  var have = {};     // graphemeId -> true
-  var rec = null;
-
-  var canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia &&
-    window.MediaRecorder);
   var canSpeak = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
 
-  function refresh() {
-    return RC.store.sounds.keys().then(function (keys) {
-      have = {};
-      keys.forEach(function (k) { have[k] = true; });
-      return have;
-    });
-  }
-
-  function hasSound(id) { return !!have[id]; }
-
-  function play(id) {
-    if (!have[id]) return Promise.resolve(false);
-    var go = function (url) {
-      var a = new Audio(url);
-      a.play().catch(function () { });
-      return true;
-    };
-    if (urls[id]) return Promise.resolve(go(urls[id]));
-    return RC.store.sounds.get(id).then(function (blob) {
-      if (!blob) return false;
-      urls[id] = URL.createObjectURL(blob);
-      return go(urls[id]);
-    }).catch(function () { return false; });
-  }
-
-  function start() {
-    if (!canRecord) return Promise.reject(new Error('This browser will not let the page use the microphone.'));
-    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      var chunks = [];
-      var mime = ['audio/webm', 'audio/mp4', 'audio/ogg'].filter(function (m) {
-        return window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(m);
-      })[0];
-      var mr = new window.MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      mr.start();
-      rec = {
-        stop: function () {
-          return new Promise(function (res) {
-            mr.onstop = function () {
-              stream.getTracks().forEach(function (t) { t.stop(); });
-              res(new Blob(chunks, { type: mr.mimeType || 'audio/webm' }));
-            };
-            mr.stop();
-          });
-        },
-        cancel: function () {
-          try { mr.stop(); } catch (e) { }
-          stream.getTracks().forEach(function (t) { t.stop(); });
-        }
-      };
-      return rec;
-    });
-  }
-
-  function save(id, blob) {
-    return RC.store.sounds.put(id, blob).then(function () {
-      have[id] = true;
-      if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; }
-      return true;
-    });
-  }
-
-  function remove(id) {
-    return RC.store.sounds.del(id).then(function () {
-      delete have[id];
-      if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; }
-    });
-  }
-
-  /** Whole words only. Never a single sound. */
   function speak(text) {
     if (!canSpeak) return false;
     try {
@@ -129,10 +54,8 @@
   }
 
   RC.audio = {
-    canRecord: canRecord, canSpeak: canSpeak,
-    refresh: refresh, hasSound: hasSound, play: play,
-    start: start, save: save, remove: remove,
-    speak: speak, chime: chime,
-    current: function () { return rec; }
+    canSpeak: canSpeak,
+    speak: speak,
+    chime: chime
   };
 })(window.RC = window.RC || {});

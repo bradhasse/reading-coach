@@ -37,7 +37,7 @@
 
   /* ================================================================== */
   L({
-    n: 2, title: 'All the Letters',
+    n: 2, title: 'The Remaining Letters',
     goal: 'Every single letter, and the first real sentences.',
     teach: 'Twenty-six sounds is a lot, but blending is already in place, so this level moves faster than Level 1. Keep the daily session at 10–15 minutes even when it is going well — stopping while they still want more is what makes them come back tomorrow.',
     tricky: ['a', 'I', 'the', 'is'],

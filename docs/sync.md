@@ -203,14 +203,6 @@ run its own by repeating the steps.
   has readers gives a different message from starting a new one, which is
   the only way a parent can catch it.
 
-## What this does not fix
-
-Recorded sounds. They are audio blobs in IndexedDB, far bigger than progress,
-and pushing them through a free tier is a different problem. They stay on the
-device they were recorded on, and re-recording eight sounds takes two minutes.
-
----
-
 ## The honest summary
 
 About 200 lines of client, 40 of server, and one table.

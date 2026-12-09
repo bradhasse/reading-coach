@@ -60,17 +60,19 @@ If a whole session is going badly, shorten it. The level will wait.
 
 ---
 
-## Record the sounds in your own voice (recommended)
+## The sounds are yours to say
 
 Computer voices cannot say phonemes. They say "muh" and "duh", which is exactly the
-habit you are trying to prevent. So the app does not use one for sounds.
+habit you are trying to prevent. So the app never plays a sound at you, and never
+will. Text-to-speech is used for whole words only, where it is safe.
 
-Open **Sound guide** → tap any letter → **Record this sound**. It takes about ten
-minutes to do the first two levels. Your recordings stay on that device and are never
-uploaded anywhere. Text-to-speech is used only for whole words, where it is safe.
+**Sound guide** → tap any letter tells you how to make that sound with your own mouth,
+and the specific mistake to avoid. Read it before a level the first time; it takes a
+minute and it is the difference between a child who blends and one who cannot.
 
-(Recording needs a microphone, so it works in Safari/Chrome on your own device but not
-inside an embedded preview link.)
+(There used to be a way to record each sound in your own voice. It was removed: it
+asked for the microphone, stored audio that could not follow a child to another
+device, and did nothing you were not already doing out loud.)
 
 ---
 
@@ -99,8 +101,7 @@ browser reclaiming space after a few unused weeks will take it with no warning.
 Turning on syncing fixes that for good, and is the answer for almost everybody — see
 below. A backup file does the same job by hand, and lives in the fold at the bottom of
 the sync card: **Save a backup**, then **Import a file** anywhere else. Importing
-merges, so the same child is updated and a new one is added. Recorded sounds stay on
-the device they were made on.
+merges, so the same child is updated and a new one is added.
 
 Adding the app to the home screen also helps: iOS treats an installed app's storage
 more carefully than a tab you visited once.
@@ -129,7 +130,7 @@ one-in-6,500 risk across a hundred families at five characters, and a one-in-sev
 risk at three.
 
 **Start over** at the bottom of Settings puts a device back to new: every reader, all
-progress, the family code, the recordings, the settings. It names each of those before
+progress, the family code, the settings. It names each of those before
 it does anything, because there is no account anywhere that can give the code back.
 Other devices on that code are not touched.
 
@@ -184,7 +185,7 @@ the same fifteen levels in the same order.
 | | Level | What it teaches | Milestone |
 |---|---|---|---|
 | 1 | First Sounds | `a m t s i f d r` — and blending | **Blends a first word** |
-| 2 | All the Letters | the other eighteen | **Reads a first sentence** |
+| 2 | The Remaining Letters | the other eighteen | **Reads a first sentence** |
 | 3 | Double Letters | `ff ll ss zz`, s saying "zzz" | |
 | 4 | Two Letters, One Sound | `sh ch th wh ck ng` | **Reads a first little story** |
 | 5 | Sounds in a Row | blends: *stop*, *lamp*, *drink* | |
@@ -248,10 +249,6 @@ Then open `http://localhost:8000`.
 To publish your own copy free: push to GitHub, then **Settings → Pages → Deploy from
 branch → main / (root)**. The `.nojekyll` file is already there. It works offline once
 loaded, and installs to the device home screen as a full-screen app.
-
-Recording sounds in your own voice needs the microphone, which browsers only allow on
-a real `https://` address — so it works on a Pages site like the one above, but not
-from a file opened off your disk.
 
 ```
 index.html              the shell
