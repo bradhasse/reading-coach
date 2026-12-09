@@ -14,7 +14,7 @@ Ten to fifteen minutes a day. Fifteen levels, from the sound `a` to words like
 
 Free, no account, nothing to install. On an iPad, open that link in Safari and tap
 **Share → Add to Home Screen** — it then runs full screen like an app and works with
-no signal at all. Progress is saved on the device; nothing is ever uploaded.
+no signal at all. Progress is saved on the device; nothing is ever uploaded. Back it up (see below).
 
 Fork it, change it, use it with your own children. It is MIT licensed.
 
@@ -25,7 +25,8 @@ Fork it, change it, use it with your own children. It is MIT licensed.
 1. Open it on an iPad. Tap **Share → Add to Home Screen** so it opens full-screen.
 2. Tap **Add another reader** and type your child's name.
 3. Tap **Start lesson 1**.
-4. **Read the blue lines out loud.** The orange lines are what your child says back.
+4. **Read the blue "Teacher says" lines out loud.** The orange line, with your
+   child's name on it, is what they say back.
 5. Tap **Got it** if they got it. Tap **Try again** if they didn't — the app will show
    you the exact words to fix it.
 6. When the lesson ends, tap **Finish for now** — or **Another lesson** if they are
@@ -78,12 +79,32 @@ inside an embedded preview link.)
 Add as many readers as you like on the home screen. Each one keeps their own progress,
 their own stickers, and their own place in the sequence.
 
-To move a child to another iPad: **Settings → Export progress**, send yourself the
-file, then **Import a file** on the other device. Recorded sounds stay on the device
-they were made on.
+---
 
-Everything is stored in your browser on your device. There is no account, no server,
-and nothing leaves the iPad.
+## Where progress lives (read this bit)
+
+**On one device it looks after itself.** Every tap is written immediately, to two
+separate places in the browser, so closing the app, locking the iPad or running out
+of battery mid-lesson loses nothing. If one of the two is cleared, the app restores
+from the other on the next open.
+
+**It does not follow you to another device, and it is not permanent.** There is no
+account and no server — that is what makes this free and private, and it is the
+price. A cleared browser, a replaced iPad, or iOS reclaiming space after a few
+unused weeks will take it with no warning.
+
+So: **Settings → Save a backup**. Put the file in iCloud Drive and any other iPad
+can import it from there. The app reminds you on the home screen once there are
+five lessons riding on it. Importing merges — the same child is updated, a new one
+is added. Recorded sounds stay on the device they were made on.
+
+Adding the app to the home screen also helps: iOS treats an installed app's storage
+more carefully than a tab you visited once.
+
+Levels are never locked. **The map → tap any of the fifteen numbers** to read what
+that level teaches, and start there if you want to — to show your child what is
+coming, to redo one that did not stick, or to skip one they already know. Mastery is
+kept per sound and per word, so moving around erases nothing.
 
 ---
 

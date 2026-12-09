@@ -3,7 +3,7 @@
   'use strict';
 
   var ph = RC.phonemes, lv = RC.levels, eng = RC.engine, store = RC.store, UI = RC.ui, art = RC.art;
-  var view, worldEl;
+  var view, worldEl, backEl;
   var screen = 'home';
 
   /* ---- chrome -------------------------------------------------------- */
@@ -65,10 +65,27 @@
   function render() {
     var fn = UI[SCREENS[screen] || 'home'];
     view.innerHTML = fn ? fn() : UI.home();
+    document.documentElement.setAttribute('data-screen', screen);
     applyPrefs();   /* before paintWorld: the backdrop reads data-evening */
     paintWorld();
+    paintBack();
     afterRender();
     window.scrollTo(0, 0);
+  }
+
+  /* The way out, on every screen that is not home.
+   *
+   * It is fixed to the top-left rather than placed in the page, because
+   * every screen here can be taller than an iPad and a Back button at the
+   * bottom of a long page is a Back button you cannot find. In a lesson it
+   * is the only exit there has ever been, which is a thing an adult needs
+   * at the moment the child has had enough. */
+  function paintBack() {
+    if (!backEl) return;
+    var inLesson = screen === 'lesson';
+    backEl.hidden = screen === 'home';
+    backEl.textContent = inLesson ? 'Leave lesson' : 'Back';
+    backEl.className = 'backfab' + (inLesson ? ' backfab-lesson' : '');
   }
 
   function go(name) {
@@ -441,8 +458,32 @@
       case 'evening':
         store.setPref('evening', t.getAttribute('data-v')); render(); break;
 
-      case 'export': exportFile(); break;
-      case 'copy': copyProgress(); break;
+      case 'export': exportFile(); store.markBackedUp(); break;
+      case 'copy': copyProgress(); store.markBackedUp(); break;
+
+      /* Look at any level, and start at any level. The programme has an
+         order and says so, but a parent who wants to show their child what
+         is coming, re-do a level that did not stick, or skip ahead because
+         the child already knows it, should not have to argue with the app.
+         Nothing is erased by moving: mastery is kept per sound and per
+         word, so coming back finds everything where it was. */
+      case 'pick-level':
+        UI.state.mapLevel = parseInt(t.getAttribute('data-level'), 10) || 1;
+        render();
+        break;
+      case 'jump': {
+        var to = parseInt(t.getAttribute('data-level'), 10) || 1;
+        var pj = store.active();
+        if (pj) {
+          pj.level = Math.max(1, Math.min(15, to));
+          pj.levelSince = pj.lessonNo;
+          pj.session = null;          // a half-done lesson belonged to the old level
+          store.save();
+        }
+        UI.state.mapLevel = null;
+        go('home');
+        break;
+      }
       case 'pasteopen': {
         var box = view.querySelector('#io-msg');
         box.innerHTML = '<label for="io-in">Paste the backup text, then tap Load</label>' +
@@ -510,6 +551,13 @@
   function start() {
     view = document.getElementById('view');
     worldEl = document.getElementById('world');
+    backEl = document.getElementById('backfab');
+    if (backEl) backEl.addEventListener('click', function () {
+      /* A lesson is saved after every tap, so leaving loses nothing and
+         needs no "are you sure". Home offers to carry on or start fresh. */
+      store.save();
+      go('home');
+    });
     view.addEventListener('click', onClick);
     document.addEventListener('submit', onSubmit);
     document.addEventListener('change', onChange);
@@ -525,7 +573,14 @@
     screen = SCREENS[h] && h !== 'lesson' ? h : 'home';
 
     RC.audio.refresh().catch(function () { }).then(function () { render(); });
+
+    /* Draw at once, then re-draw if the mirror turned up progress that
+       localStorage had lost. Waiting on IndexedDB before the first paint
+       would put a blank screen in front of everyone for the sake of the
+       rare case. */
     render();
+    store.recover().then(function (restored) { if (restored) render(); })
+      .catch(function () { });
 
     /* keep a viewer's place across a republish */
     if (window.claude && window.claude.hot && window.claude.hot.snapshot) {

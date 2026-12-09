@@ -198,13 +198,16 @@
       acts.push({ type: 'sound', id: g.id, key: 's:' + g.id });
     });
 
-    /* 2. new sounds: teach, drill twice, and contrast with the letter
-     *    it is most often confused with.
+    /* 2. new sounds: teach, check once, and contrast with the letter
+     *    it is most often confused with. The SECOND check is deliberately
+     *    not here — it goes in after the blending, below. Two identical
+     *    screens back to back read as a bug, and a retest the child can
+     *    answer from short-term echo teaches nothing: the gap is the point.
      *
      *    The very first lesson introduces TWO sounds rather than one. With
      *    a single sound there is nothing to blend, and blending is the only
      *    thing that matters at this stage — a and m give you "am" on day two. */
-    var introduce = [];
+    var introduce = [], retest = [];
     if (newSound) {
       introduce.push(newSound);
       if (taughtSounds(p).length === 0) {
@@ -217,7 +220,7 @@
     introduce.forEach(function (g) {
       acts.push({ type: 'sound-new', id: g.id, key: 's:' + g.id });
       acts.push({ type: 'sound', id: g.id, key: 's:' + g.id, fresh: true });
-      acts.push({ type: 'sound', id: g.id, key: 's:' + g.id, fresh: true });
+      retest.push({ type: 'sound', id: g.id, key: 's:' + g.id, fresh: true });
       var pair = CONFUSE[g.id];
       if (pair && set[pair]) {
         acts.push({ type: 'contrast', id: g.id, other: pair, key: 's:' + g.id });
@@ -249,6 +252,10 @@
     blendPicks.forEach(function (w) {
       acts.push({ type: 'blend', word: w.word, key: 'w:' + w.word });
     });
+
+    /* 4b. the new sound again, now that other work has come between --- *
+     * Model, test, then test again cold. This is the "again cold" one. */
+    retest.forEach(function (a) { acts.push(a); });
 
     /* 5. a tricky word, if one has just unlocked ---------------------- */
     if (tricky) acts.push({ type: 'tricky', word: tricky.word, key: 't:' + tricky.word });

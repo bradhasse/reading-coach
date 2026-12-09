@@ -667,3 +667,116 @@ details.tip[open] > summary::after { transform: rotate(-135deg) translate(-2px, 
   .stop::before { left: 28px; }
   .stop-node { width: 58px; height: 58px; font-size: var(--step-0); border-width: 3px; }
 }
+
+
+/* ===================================================================
+   The fixed way out, the level strip, and the backup nudge
+   =================================================================== */
+
+.backfab {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  left: calc(env(safe-area-inset-left, 0px) + 10px);
+  z-index: 60;
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--step--1);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 2px solid var(--paper-edge);
+  border-radius: 999px;
+  padding: 9px 16px 9px 13px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgb(0 0 0 / .10);
+  min-height: 42px;
+}
+.backfab::before { content: '\2039'; font-size: 1.25em; line-height: 1; margin-right: 6px; }
+.backfab:hover { background: var(--card); }
+.backfab:active { transform: translateY(1px); }
+/* in a lesson it is the only exit, so it reads as one */
+.backfab-lesson { border-color: color-mix(in srgb, var(--accent) 40%, var(--paper-edge)); }
+/* Room for it above the page title. Not on the lesson screen, where the
+   dots row is already short enough to sit beside it, and every vertical
+   pixel there is needed to keep the correction script above the fold. */
+html:not([data-screen='home']):not([data-screen='lesson']) .app { padding-top: 46px; }
+
+/* the lesson's progress dots start to the right of it */
+[data-screen='lesson'] .lesson-top { padding-left: 128px; min-height: 42px; align-items: center; }
+
+/* --- the fifteen levels, left to right ----------------------------- */
+.levelstrip {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 5px;
+}
+.lvchip {
+  position: relative;
+  font: inherit;
+  font-weight: 800;
+  font-size: var(--step--1);
+  aspect-ratio: 1;
+  min-height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid var(--paper-edge);
+  background: var(--paper);
+  color: var(--ink-soft);
+  padding: 0;
+}
+.lvchip.done { background: var(--good); border-color: var(--good); color: var(--good-ink); }
+.lvchip.now { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lvchip.sel { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lvchip:hover { border-color: var(--ink-soft); }
+.lvstar {
+  position: absolute; top: -5px; right: -4px;
+  font-size: 11px; font-style: normal; line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 3px var(--card), 0 0 3px var(--card);
+}
+.lvchip.now .lvstar { color: var(--accent-ink); }
+
+.lvdetail {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  border: 2px solid var(--paper-edge);
+  border-left-width: 6px;
+}
+.lvdetail.done { border-left-color: var(--good); }
+.lvdetail.now { border-left-color: var(--accent); }
+.lvdetail h3 { font-size: var(--step-1); margin: 0; }
+.lvdetail p { margin: 0; }
+.lvdetail-where {
+  font-size: var(--step--1); font-weight: 800; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.lvdetail-goal { font-weight: 600; }
+.lvdetail-adds {
+  font-family: var(--font-letters);
+  font-size: var(--step-1);
+  letter-spacing: .08em;
+  color: var(--letters);
+}
+.lvdetail-star { color: var(--accent); font-weight: 800; }
+.lv-onnow { font-weight: 700; color: var(--ink); margin: 0; }
+
+/* --- back up your progress ----------------------------------------- */
+.nudge {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--paper-edge));
+}
+.nudge > b { font-size: var(--step-1); }
+
+@media (max-width: 560px) {
+  .levelstrip { grid-template-columns: repeat(8, 1fr); }
+  [data-screen='lesson'] .lesson-top { padding-left: 136px; }
+}

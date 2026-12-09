@@ -40,7 +40,11 @@
     });
   }
   function adult(text) {
-    return '<div class="line line-adult"><span class="line-who">You say</span>' +
+    /* "You say" is read aloud by the adult, which makes "you" mean the
+       child half a second later. Teacher and student are unambiguous no
+       matter who is holding the iPad, and a child who learns to read will
+       be able to work out which line is theirs. */
+    return '<div class="line line-adult"><span class="line-who">Teacher says</span>' +
       '<span class="line-what">' + text + '</span></div>';
   }
   function child(text) {
@@ -48,7 +52,7 @@
        sidesteps a guess about the child that the app has no business making:
        half the children using this are not a "she". */
     var p = store.active();
-    var who = p && p.name ? esc(p.name.trim().slice(0, 14)) + ' says' : 'They say';
+    var who = p && p.name ? esc(p.name.trim().slice(0, 14)) + ' says' : 'Student says';
     return '<div class="line line-child"><span class="line-who">' + who + '</span>' +
       '<span class="line-what">' + text + '</span></div>';
   }
@@ -125,6 +129,8 @@
       (resumable ? '<button class="btn btn-plain" data-act="restart">Start a fresh lesson instead</button>' : '') +
       '</div>' +
 
+      backupNudge() +
+
       '<div class="row">' +
       '<button class="btn" data-act="go" data-to="map">The map</button>' +
       '<button class="btn" data-act="go" data-to="sounds">Sound guide</button>' +
@@ -181,8 +187,7 @@
        an iPad screen — the one moment an adult most needs to be told what to
        say, and it was out of sight. */
     return '<div class="wrap screen' + (s.fixing ? ' is-fixing' : '') + '" style="gap:18px">' +
-      '<div class="lesson-top"><div class="dots">' + dots + '</div>' +
-      '<button class="btn btn-plain" data-act="pause">Pause</button></div>' +
+      '<div class="lesson-top"><div class="dots">' + dots + '</div></div>' +
       body +
       (s.fixing ? correction(p, act) : '') +
       '</div>';
@@ -475,10 +480,61 @@
      the whole left column. A child should be able to put a finger on where
      they are; a parent should be able to read, beside it, exactly what that
      stop is teaching and roughly how long it takes. */
+  /* Progress lives in this browser. That is fine until the day it is not,
+     and the day it is not, it is gone without warning. So: once there are
+     lessons worth losing, say so, and make the fix one tap. */
+  function backupNudge() {
+    var n = store.unbacked();
+    if (n < 5) return '';
+    var last = store.lastBackup();
+    return '<div class="card nudge">' +
+      '<b>Save a backup</b>' +
+      '<p class="note">' + n + ' lesson' + (n === 1 ? '' : 's') +
+      ' since the last one. Progress is kept in this browser only &mdash; a cleared ' +
+      'browser, a new iPad, or iOS tidying up after a few unused weeks all lose it. ' +
+      'The file goes to Files or iCloud Drive, where the other iPad can open it.' +
+      (last ? ' Last backup: ' + new Date(last).toLocaleDateString() + '.' : '') + '</p>' +
+      '<div class="row" style="justify-content:flex-start">' +
+      '<button class="btn btn-good" data-act="export">Save a backup</button>' +
+      '<button class="btn btn-plain" data-act="go" data-to="settings">Not now</button>' +
+      '</div></div>';
+  }
+
   UI.map = function () {
     var p = store.active(), pr = eng.progress(p), w = wd(p);
     var byLevel = {};
     lv.milestones.forEach(function (m) { byLevel[m.level] = m; });
+
+    /* Which level the list is SHOWING, which is not which level the child
+       is ON. Tapping a number reads about that level; the button inside
+       then moves there. */
+    var sel = Math.max(1, Math.min(15, UI.state.mapLevel || p.level));
+    var L = lv.get(sel), m = byLevel[sel];
+    /* the plain-English 'why this level is here', written for the method
+       screen; the level's own teach note is adult HTML and belongs there */
+    var mw = (RC.method && RC.method.levels || []).filter(function (x) { return x.n === sel; })[0];
+    var state = sel < p.level ? 'done' : (sel === p.level ? 'now' : 'ahead');
+
+    /* The map climbs and a list reads downwards, so the two disagree about
+       which way is forward. A row of numbers left to right agrees with
+       both: it is the direction we read, and it is not a vertical axis
+       arguing with the picture beside it. */
+    var strip = '<div class="levelstrip" role="tablist" aria-label="The fifteen levels">' +
+      lv.all.map(function (x) {
+        var cls = x.n < p.level ? 'done' : (x.n === p.level ? 'now' : 'ahead');
+        return '<button class="lvchip ' + cls + (x.n === sel ? ' sel' : '') + '"' +
+          ' role="tab" aria-selected="' + (x.n === sel) + '"' +
+          ' data-act="pick-level" data-level="' + x.n + '"' +
+          ' title="' + esc(x.title) + '">' +
+          (x.n < p.level ? '&#10003;' : x.n) +
+          (byLevel[x.n] ? '<i class="lvstar">&#9733;</i>' : '') +
+          '</button>';
+      }).join('') + '</div>';
+
+    var jump = sel === p.level
+      ? '<p class="note lv-onnow">' + esc(p.name) + ' is here now.</p>'
+      : '<button class="btn btn-good" data-act="jump" data-level="' + sel + '">' +
+        (sel < p.level ? 'Go back to level ' + sel : 'Start at level ' + sel) + '</button>';
 
     return '<div class="wrap screen" style="gap:18px">' +
       '<div class="brand"><h1 style="font-size:var(--step-3)">' + esc(w.name) + '</h1>' +
@@ -504,23 +560,26 @@
       '. ' + esc(p.name) + ' has done ' + p.lessonNo + '.</p>' +
       '</div>' +
 
-      '<div class="card map">' + lv.all.map(function (L) {
-        var cls = L.n < p.level ? 'done' : (L.n === p.level ? 'now' : 'locked');
-        var m = byLevel[L.n];
-        return '<div class="stop ' + cls + '">' +
-          '<div class="stop-node">' + (L.n < p.level ? '&#10003;' : L.n) + '</div>' +
-          '<div class="stop-body">' +
-          '<span class="stop-where">' + esc(w.stops[L.n - 1]) + '</span>' +
-          '<h3>' + esc(L.title) + '</h3>' +
-          '<p>' + esc(L.goal) + '</p>' +
-          (m ? '<p style="color:var(--accent);font-weight:800;margin-top:4px">&#9733; ' +
-            esc(m.label) + '</p>' : '') +
-          '</div></div>';
-      }).join('') + '</div>' +
+      '<div class="card lvcard" style="text-align:left;display:grid;gap:12px">' +
+      '<h2 style="font-size:var(--step-1)">The fifteen levels</h2>' +
+      '<p class="note">Tap any one to read it. You can start anywhere ' +
+      '&mdash; nothing is locked, and moving loses no progress.</p>' +
+      strip +
+      '<div class="lvdetail ' + state + '">' +
+      '<span class="lvdetail-where">' + esc(w.stops[sel - 1]) +
+      ' &middot; stop ' + sel + '</span>' +
+      '<h3>' + esc(L.title) + '</h3>' +
+      '<p class="lvdetail-goal">' + esc(L.goal) + '</p>' +
+      (m ? '<p class="lvdetail-star">&#9733; ' + esc(m.label) + '</p>' : '') +
+      '<p class="note">' + esc(mw ? mw.why : '') + '</p>' +
+      (mw && mw.adds ? '<p class="lvdetail-adds">' + esc(mw.adds) + '</p>' : '') +
+      jump +
+      '</div>' +
+      '</div>' +
 
       '<div class="card" style="text-align:left;display:grid;gap:10px">' +
       '<h2 style="font-size:var(--step-1)">Where the time goes</h2>' +
-      '<p class="note">Levels 1 and 2 are the slow ones — blending is the hardest thing they will ' +
+      '<p class="note">Levels 1 and 2 are the slow ones &mdash; blending is the hardest thing they will ' +
       'ever do in reading, and everything after it is easier. Level 5 (four sounds in a row) is the ' +
       'other place children stall. If a level takes three weeks, that is normal and it is not a ' +
       'problem.</p>' +
@@ -529,7 +588,6 @@
       '</div>' +
 
       '</div></div>' +
-      '<button class="btn" data-act="go" data-to="home">Back</button>' +
       '</div>';
   };
 
@@ -581,7 +639,6 @@
       }).join('') +
       '</div>' +
 
-      '<button class="btn" data-act="go" data-to="home">Back</button>' +
       '</div>';
   };
 
@@ -648,7 +705,6 @@
           'your voice. You are saying the sounds out loud either way, so nothing is lost from the lesson.</p>') +
       '</div>' +
       '<div style="display:grid;gap:22px;width:100%">' + groups + '</div>' +
-      '<button class="btn" data-act="go" data-to="home">Back</button>' +
       '</div>';
   };
 
@@ -706,11 +762,24 @@
       '</div>' +
 
       '<div class="card" style="display:grid;gap:14px;text-align:left">' +
-      '<h2 style="font-size:var(--step-1)">Move progress to another device</h2>' +
-      '<p class="note">Progress lives in this browser only. Export it to a file, open the app on the ' +
-      'other iPad, and import it there. Recorded sounds stay on the device they were made on.</p>' +
+      '<h2 style="font-size:var(--step-1)">Keeping progress safe</h2>' +
+      '<p class="note"><b>On this device, it saves itself.</b> Every tap is written straight ' +
+      'away, twice, in two different places in the browser. Closing the app, locking the ' +
+      'iPad or running out of battery mid-lesson loses nothing &mdash; it reopens on the same ' +
+      'screen.</p>' +
+      '<p class="note"><b>It does not follow you to another device.</b> There is no account ' +
+      'and no server &mdash; that is what makes this free and private, and it is the price. ' +
+      'A cleared browser, a replaced iPad, or iOS reclaiming space after a few unused weeks ' +
+      'will take it. Save a backup and that stops being true.</p>' +
+      '<p class="note">The file goes wherever you keep files &mdash; put it in iCloud Drive and ' +
+      'the other iPad can open it from there. Importing merges: the same child is updated, ' +
+      'a new one is added. Recorded sounds stay on the device they were made on.</p>' +
+      (store.lastBackup()
+        ? '<p class="note"><b>Last backup:</b> ' + new Date(store.lastBackup()).toLocaleString() +
+          ', ' + store.unbacked() + ' lesson' + (store.unbacked() === 1 ? '' : 's') + ' ago.</p>'
+        : '<p class="note"><b>No backup saved yet.</b></p>') +
       '<div class="row" style="justify-content:flex-start">' +
-      '<button class="btn" data-act="export">Export progress</button>' +
+      '<button class="btn btn-good" data-act="export">Save a backup</button>' +
       '<button class="btn" data-act="copy">Copy to clipboard</button>' +
       '<label class="btn" style="cursor:pointer">Import a file' +
       '<input type="file" accept="application/json,.json" data-act="import" style="display:none"></label>' +
@@ -737,7 +806,6 @@
       '<div class="card" style="display:grid;gap:12px;text-align:left">' +
       '<button class="btn btn-retry" data-act="delete">Delete ' + esc(p.name) + '’s progress</button>' +
       '</div>' +
-      '<button class="btn" data-act="go" data-to="home">Back</button>' +
       '</div>';
   };
 

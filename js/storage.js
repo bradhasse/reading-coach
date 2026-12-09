@@ -20,7 +20,7 @@
   var warned = false;
 
   function blank() {
-    return { profiles: [], activeId: null, prefs: { font: 'andika', evening: 'off', minutes: 12 } };
+    return { profiles: [], activeId: null, prefs: { font: 'andika', evening: 'off', minutes: 12, lastBackup: 0 } };
   }
 
   function read() {
@@ -40,11 +40,64 @@
   }
 
   function write() {
-    try { window.localStorage.setItem(KEY, JSON.stringify(mem)); return true; }
+    var json;
+    try { json = JSON.stringify(mem); } catch (e) { return false; }
+    var ok = true;
+    try { window.localStorage.setItem(KEY, json); }
     catch (e) {
+      ok = false;
       if (!warned) { console.warn('Reading Coach: cannot save progress', e); warned = true; }
-      return false;
     }
+    /* Second copy, in IndexedDB. Not belt and braces for its own sake:
+       iOS clears localStorage for a site you have not opened in seven days,
+       and a browser under storage pressure drops it first. IndexedDB is
+       evicted later and separately, so when one goes the other usually
+       survives, and boot restores from whichever is newer. */
+    mirror(json);
+    return ok;
+  }
+
+  /* ---- the IndexedDB mirror ----------------------------------------- */
+  var MDB = 'reading-coach-state', MSTORE = 'snapshot';
+  var mdbp = null;
+  function mdb() {
+    if (mdbp) return mdbp;
+    mdbp = new Promise(function (res, rej) {
+      if (!window.indexedDB) return rej(new Error('no indexedDB'));
+      var r = window.indexedDB.open(MDB, 1);
+      r.onupgradeneeded = function () {
+        if (!r.result.objectStoreNames.contains(MSTORE)) r.result.createObjectStore(MSTORE);
+      };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+    return mdbp;
+  }
+  var mirrorTimer = null, mirrorPending = null;
+  function mirror(json) {
+    /* Coalesced: a lesson saves after every tap, and we do not need a
+       database write for each one. The last state within a second wins. */
+    mirrorPending = json;
+    if (mirrorTimer) return;
+    mirrorTimer = setTimeout(function () {
+      mirrorTimer = null;
+      var payload = mirrorPending; mirrorPending = null;
+      mdb().then(function (d) {
+        var t = d.transaction(MSTORE, 'readwrite');
+        t.objectStore(MSTORE).put({ json: payload, at: Date.now() }, 'state');
+      }).catch(function () { /* no mirror available; localStorage still has it */ });
+    }, 1000);
+  }
+
+  /** Read the mirror. Resolves to {json, at} or null. */
+  function readMirror() {
+    return mdb().then(function (d) {
+      return new Promise(function (res) {
+        var r = d.transaction(MSTORE, 'readonly').objectStore(MSTORE).get('state');
+        r.onsuccess = function () { res(r.result || null); };
+        r.onerror = function () { res(null); };
+      });
+    }).catch(function () { return null; });
   }
 
   function uid() {
@@ -91,6 +144,54 @@
     },
 
     save: function () { return write(); },
+
+    /* ---- not losing the thing -------------------------------------- */
+
+    /** How many lessons have been finished since the last backup. */
+    unbacked: function () {
+      var d = read(), done = 0;
+      d.profiles.forEach(function (p) { done += (p.lessonNo || 0); });
+      return Math.max(0, done - (d.prefs.backedUpAt || 0));
+    },
+    markBackedUp: function () {
+      var d = read(), done = 0;
+      d.profiles.forEach(function (p) { done += (p.lessonNo || 0); });
+      d.prefs.backedUpAt = done;
+      d.prefs.lastBackup = Date.now();
+      write();
+    },
+    lastBackup: function () { return read().prefs.lastBackup || 0; },
+
+    /**
+     * Called once at boot, before the first screen is drawn.
+     *
+     * If localStorage came back empty but the IndexedDB mirror has
+     * something, the browser dropped one and not the other — so restore.
+     * Also asks for persistent storage, which on iOS is what stops a
+     * home-screen app being swept up in a routine cleanup.
+     */
+    recover: function () {
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persisted().then(function (already) {
+            if (!already) navigator.storage.persist();
+          }).catch(function () {});
+        }
+      } catch (e) {}
+      var d = read();
+      if (d.profiles.length) return Promise.resolve(false);
+      return readMirror().then(function (snap) {
+        if (!snap || !snap.json) return false;
+        var parsed;
+        try { parsed = JSON.parse(snap.json); } catch (e) { return false; }
+        if (!parsed || !Array.isArray(parsed.profiles) || !parsed.profiles.length) return false;
+        mem = parsed;
+        if (!mem.prefs) mem.prefs = blank().prefs;
+        mem.profiles.forEach(function (q) { if (q && !q.world) q.world = 'oak'; });
+        try { window.localStorage.setItem(KEY, snap.json); } catch (e) {}
+        return true;
+      });
+    },
 
     remove: function (id) {
       var d = read();
