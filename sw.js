@@ -5,7 +5,7 @@
 /* The version is part of the cache name on purpose: this worker answers from
    the cache first, so without a new name an installed copy would serve the
    old app for ever. Bump it whenever a file in FILES changes. */
-var CACHE = 'reading-coach-v14';
+var CACHE = 'reading-coach-v15';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css',
@@ -21,7 +21,12 @@ var FILES = [
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(FILES.map(function (f) {
-      return c.add(f).catch(function () { /* one missing file must not break install */ });
+      /* cache: 'reload' is the whole point. Without it c.add() is allowed
+         to answer from the browser's HTTP cache, and Pages sends
+         max-age=600 — so a worker bumped to pick up new files could
+         quietly re-cache the old ones and nothing would change. */
+      return c.add(new Request(f, { cache: 'reload' }))
+        .catch(function () { /* one missing file must not break install */ });
     }));
   }).then(function () { return self.skipWaiting(); }));
 });

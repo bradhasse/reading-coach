@@ -54,8 +54,21 @@
 var embedded = true;
 try { embedded = window.top !== window.self; } catch (e) { embedded = true; }
 if (!embedded && 'serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  /* Was there already a worker when this page loaded? If not, this is a
+     first visit: the worker claiming the page is normal and must not
+     trigger a reload. If there was, a NEW worker taking over means the
+     files changed under us, and the page is running the old app. */
+  var hadWorker = !!navigator.serviceWorker.controller;
+  var reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadWorker || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      reg.update();   /* ask now rather than whenever the browser feels like it */
+    }).catch(function () {});
   });
 }
 </script>
