@@ -792,17 +792,25 @@
 
       : hasCode
       ? '<p class="note">This device is syncing. To add another, whether a tablet, a phone or a ' +
-        'laptop, open this app on it ' +
-        'and type this code into <b>Use a code</b>.</p>' +
+        'laptop, open this app on it, tap <b>Sync</b>, then ' +
+        '<b>I already have a code</b>, and type this in.</p>' +
 
         '<div class="famcode">' + esc(S.pretty(code)) + '</div>' +
+
+        /* Nobody can be expected to retype this URL off a screen, so the
+           button hands over the link and the code together, worded as a
+           message you can send as it is. */
+        '<div class="row" style="justify-content:flex-start">' +
+        '<button class="btn btn-good" data-act="copyinvite">Copy link and code</button>' +
+        '<button class="btn" data-act="copycode">Copy code only</button>' +
+        '</div>' +
 
         '<p class="note">Write it down. It is the only way back to this family\u2019s ' +
         'progress. There is no account to recover it from, and nobody can look it ' +
         'up for you, including me.</p>' +
 
         '<div class="row" style="justify-content:flex-start">' +
-        '<button class="btn btn-good" data-act="syncnow">Sync now</button>' +
+        '<button class="btn" data-act="syncnow">Sync now</button>' +
         '<button class="btn" data-act="usecode">Use a different code</button>' +
         '</div>'
 
@@ -917,11 +925,7 @@
       'loses nothing: they arrive at the same stop on the new map.</p>' +
       '</div>' +
 
-      '<div class="card" style="display:grid;gap:12px;text-align:left">' +
-      '<button class="btn btn-retry" data-act="delete">Delete ' + esc(p.name) + '’s progress</button>' +
-      '</div>' +
-
-      startOver(prefs) +
+      startOver(prefs, p.name) +
       '</div>';
   };
 
@@ -931,15 +935,28 @@
    * gentler than it is — the family code goes with it, and there is no
    * account anywhere that can give it back.
    */
-  function startOver(prefs) {
+  function startOver(prefs, name) {
     var synced = RC.sync.valid(prefs.syncCode || '');
 
     if (!UI.state.confirmWipe) {
-      return '<div class="card" style="display:grid;gap:10px;text-align:left">' +
-        '<h2 style="font-size:var(--step-1)">Start over</h2>' +
-        '<p class="note">Put this device back to how it was before anybody used it.</p>' +
-        '<button class="btn btn-plain" data-act="startover" ' +
-        'style="justify-self:start">Start over…</button></div>';
+      /* Two different sizes of undoing, which is why they now sit in one
+         card saying plainly how they differ. Apart, a red "Delete Chloe's
+         progress" button above a card headed "Start over" read as the
+         same thing said twice. */
+      return '<div class="card" style="display:grid;gap:14px;text-align:left">' +
+        '<h2 style="font-size:var(--step-1)">Undoing things</h2>' +
+
+        '<div style="display:grid;gap:6px;justify-items:start">' +
+        '<button class="btn btn-retry" data-act="delete">Delete ' + esc(name) + '’s progress</button>' +
+        '<p class="note">Clears this reader back to level 1. Any other reader, ' +
+        'the family code and these settings all stay.</p>' +
+        '</div>' +
+
+        '<div style="display:grid;gap:6px;justify-items:start">' +
+        '<button class="btn btn-plain" data-act="startover">Erase this device…</button>' +
+        '<p class="note">Everything: every reader, the family code, these settings. ' +
+        'Like the app had never been opened here.</p>' +
+        '</div></div>';
     }
 
     return '<div class="card" style="display:grid;gap:12px;text-align:left;' +

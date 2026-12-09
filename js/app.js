@@ -119,6 +119,69 @@
     backEl.className = 'backfab' + (inLesson ? ' backfab-lesson' : '');
   }
 
+  /* ---- clipboard --------------------------------------------------- */
+
+  /* Nobody is going to retype a URL off a screen to invite someone, so
+     the sync card hands over the link and the code already worded as a
+     message. navigator.clipboard needs a secure context, which the live
+     app has and a file opened off disk does not, hence the fallback. */
+  function copyText(text) {
+    /* Try the modern API, then fall back on REJECTION, not just on the
+       API being absent. Present-but-denied is the common case: an iframe
+       without allow="clipboard-write" has navigator.clipboard and throws
+       NotAllowedError from it, and the old execCommand path still works
+       there. */
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return legacyCopy(text);
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (ok, no) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var done = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (done) ok(); else no(new Error('refused'));
+      } catch (e) { no(e); }
+    });
+  }
+
+  /* Say so on the button itself. A message elsewhere on the page is a
+     message nobody looks at, and this needs no re-render to show. */
+  function flash(btn, word) {
+    if (!btn) return;
+    var was = btn.getAttribute('data-was') || btn.textContent;
+    btn.setAttribute('data-was', was);
+    btn.textContent = word;
+    setTimeout(function () {
+      if (btn.getAttribute('data-was')) {
+        btn.textContent = btn.getAttribute('data-was');
+        btn.removeAttribute('data-was');
+      }
+    }, 1700);
+  }
+
+  function appUrl() {
+    return (location.origin + location.pathname).replace(/index\.html$/, '');
+  }
+
+  function invite(code) {
+    return 'Reading Coach, a free reading app. No account to make.\n' +
+      appUrl() + '\n' +
+      'Open it, tap Sync, choose "I already have a code", then type: ' + code;
+  }
+
   function go(name, focus) {
     /* Leaving a screen disarms whatever was armed on it: the red confirm
        card and the one-off sync message both belong to the visit that
@@ -525,6 +588,17 @@
               'the other device exactly, or this starts a new family.';
           }
           render();
+        });
+        break;
+      }
+      case 'copyinvite':
+      case 'copycode': {
+        var theCode = RC.sync.pretty(store.prefs().syncCode || '');
+        var payload = act === 'copycode' ? theCode : invite(theCode);
+        copyText(payload).then(function () {
+          flash(t, 'Copied');
+        }).catch(function () {
+          flash(t, 'Could not copy');
         });
         break;
       }
