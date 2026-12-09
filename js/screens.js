@@ -76,7 +76,7 @@
         '<p class="tagline">Ten minutes a day. You are the teacher; the app is the script.</p></div>' +
         '<div class="card" style="text-align:left;display:grid;gap:14px">' +
         '<h2 style="font-size:var(--step-2)">How this works</h2>' +
-        '<p>Sit beside your child with the iPad between you. The app shows you exactly what to say, ' +
+        '<p>Sit beside your child with the screen between you. The app shows you exactly what to say, ' +
         'in <b style="color:var(--voice-adult)">blue</b>, and what to listen for, in ' +
         '<b style="color:var(--voice-child)">orange</b>. You tap <b>Got it</b> or <b>Try again</b>. ' +
         'It keeps track of every sound and decides what comes next.</p>' +
@@ -521,9 +521,9 @@
     if (n < 5) return '';
     var last = store.lastBackup();
     return '<div class="card nudge">' +
-      '<b>This is only on this iPad</b>' +
+      '<b>This is only on this device</b>' +
       '<p class="note">' + n + ' lesson' + (n === 1 ? '' : 's') +
-      ' since the last backup. A cleared browser, a new iPad, or iOS tidying up after ' +
+      ' since the last backup. A cleared browser, a new device, or the browser tidying up after ' +
       'a few unused weeks would take all of it. Turning on syncing is one tap and ' +
       'fixes it for good; a backup file does the same job by hand.' +
       (last ? ' Last backup: ' + new Date(last).toLocaleDateString() + '.' : '') + '</p>' +
@@ -758,8 +758,9 @@
   /* =================================================================== */
   /* SETTINGS                                                            */
   /* =================================================================== */
-  /* Two iPads, one child. Off until a server address is pasted in, which
-     keeps the default build a folder of files with nothing behind it. */
+  /* One child, any number of devices. A server ships as the default, so
+     a family needs a code and nothing else; clearing the address in the
+     fold turns syncing off entirely. */
   function syncCard(prefs) {
     var S = RC.sync;
     var code = prefs.syncCode || '';
@@ -770,7 +771,7 @@
 
     if (!S.available()) {
       return '<div class="card" style="display:grid;gap:10px;text-align:left">' +
-        '<h2 style="font-size:var(--step-1)">Same child, two iPads</h2>' +
+        '<h2 style="font-size:var(--step-1)">Same child, any device</h2>' +
         '<p class="note">Not available here. Syncing scrambles everything on the device ' +
         'before it is sent, and browsers only allow that over https \u2014 which the live ' +
         'app has and a file opened from disk does not.</p></div>';
@@ -781,7 +782,7 @@
        typing one in gets a field and nothing else. No addresses, no
        accounts, nothing to explain to another family. */
     var body = UI.state.askCode
-      ? '<p class="note">Type the code from the iPad that already has this ' +
+      ? '<p class="note">Type the code from the device that already has this ' +
         'child on it. Capitals do not matter.</p>' +
 
         '<div class="field"><label for="sync-code">Family code</label>' +
@@ -791,11 +792,16 @@
 
         '<div class="row" style="justify-content:flex-start">' +
         '<button class="btn btn-good" data-act="joincode">Join</button>' +
-        '<button class="btn" data-act="cancelcode">Cancel</button>' +
-        '</div>'
+        '<button class="btn" data-act="newcode">Make a new code instead</button>' +
+        '<button class="btn btn-plain" data-act="cancelcode">Cancel</button>' +
+        '</div>' +
+        '<p class="note">A new code starts a fresh family copy from what is on this ' +
+        'device. Whatever was under the old code stays where it is \u2014 it is just no ' +
+        'longer where this device looks.</p>'
 
       : hasCode
-      ? '<p class="note">This iPad is syncing. To add another one, open this app on it ' +
+      ? '<p class="note">This device is syncing. To add another \u2014 a tablet, a phone, a ' +
+        'laptop \u2014 open this app on it ' +
         'and type this code into <b>Use a code</b>.</p>' +
 
         '<div class="famcode">' + esc(S.pretty(code)) + '</div>' +
@@ -809,8 +815,9 @@
         '<button class="btn" data-act="usecode">Use a different code</button>' +
         '</div>'
 
-      : '<p class="note">Progress lives on this iPad. Turn this on and it follows the ' +
-        'child to any other iPad \u2014 no account, no password, no setting anything up.</p>' +
+      : '<p class="note">Progress lives on this device. Turn this on and it follows the ' +
+        'child to any other one \u2014 tablet, phone or computer, no account, no password, ' +
+        'nothing to set up.</p>' +
 
         '<div class="row" style="justify-content:flex-start">' +
         '<button class="btn btn-good" data-act="newcode">Turn on syncing</button>' +
@@ -818,7 +825,7 @@
         '</div>';
 
     return '<div class="card" style="display:grid;gap:14px;text-align:left">' +
-      '<h2 style="font-size:var(--step-1)">Same child, two iPads</h2>' +
+      '<h2 style="font-size:var(--step-1)">Same child, any device</h2>' +
       body +
 
       '<p class="note" id="sync-msg" aria-live="polite">' +
@@ -828,17 +835,30 @@
 
       '<details class="note"><summary>What the server can and cannot see</summary>' +
       '<p class="note">What is sent is scrambled with a key made from the code, and the ' +
-      'code itself never leaves this iPad. But it is only four characters, so somebody ' +
+      'code itself never leaves this device. But it is only five characters, so somebody ' +
       'determined could try every one of them and read what is there. That is the trade ' +
       'for a code you can read out loud, and it is exactly why this app holds a first ' +
       'name, a level number and nothing else. Keep it that way: no surname, no school, ' +
       'no birthday.</p>' +
-      '<p class="note">It does not carry recorded sounds, which stay on the iPad they were ' +
-      'made on, or this screen\u2019s settings \u2014 an iPad at bedtime wants different ones ' +
-      'from an iPad at the kitchen table.</p>' +
+      '<p class="note">It does not carry recorded sounds, which stay on the device they ' +
+      'were made on, or this screen\u2019s settings \u2014 a tablet at bedtime wants different ' +
+      'ones from a laptop at the kitchen table.</p>' +
       '<p class="note">Not needed, but if you would rather not use my server, or you have ' +
       'forked this: <b>worker/</b> and <b>server-vercel/</b> in the repo each deploy in ' +
       'about fifteen minutes. Clearing this box turns syncing off altogether.</p>' +
+
+      '<p class="note"><b>A backup file</b>, if you want one as well as syncing, or ' +
+      'instead of it. It holds the same thing and imports back into any device.' +
+      (store.lastBackup()
+        ? ' Last saved ' + new Date(store.lastBackup()).toLocaleDateString() + '.' : '') +
+      '</p>' +
+      '<div class="row" style="justify-content:flex-start">' +
+      '<button class="btn" data-act="export">Save a backup</button>' +
+      '<label class="btn" style="cursor:pointer">Import a file' +
+      '<input type="file" accept="application/json,.json" data-act="import" ' +
+      'style="display:none"></label>' +
+      '</div>' +
+      '<p class="note" id="io-msg" aria-live="polite"></p>' +
       '<div class="field"><label for="sync-url">Server address</label>' +
       '<input id="sync-url" data-act="syncurl" type="url" inputmode="url" ' +
       'autocomplete="off" spellcheck="false" ' +
@@ -906,40 +926,11 @@
       '<div class="card" style="display:grid;gap:14px;text-align:left">' +
       '<h2 style="font-size:var(--step-1)">' + esc(p.name) + '\u2019s world</h2>' +
       '<p class="note">The fifteen levels drawn as one journey, bottom to top. Each child ' +
-      'has their own, so two readers on the same iPad never share a map. The teaching is ' +
+      'has their own, so two readers on the same device never share a map. The teaching is ' +
       'identical in all four \u2014 this is colour, scenery and the shape of the climb.</p>' +
       worldPicker(p.world, p.level) +
       '<p class="note">Progress is kept per level, not per world, so changing this ' +
       'loses nothing: they arrive at the same stop on the new map.</p>' +
-      '</div>' +
-
-      '<div class="card" style="display:grid;gap:14px;text-align:left">' +
-      '<h2 style="font-size:var(--step-1)">Keeping progress safe</h2>' +
-      '<p class="note">Saved on this iPad as you go. A backup is the spare copy, ' +
-      'for if the iPad is replaced or the browser is cleared.</p>' +
-      (store.lastBackup()
-        ? '<p class="note"><b>Last backup:</b> ' + new Date(store.lastBackup()).toLocaleString() +
-          ', ' + store.unbacked() + ' lesson' + (store.unbacked() === 1 ? '' : 's') + ' ago.</p>'
-        : '<p class="note"><b>No backup saved yet.</b></p>') +
-      '<div class="row" style="justify-content:flex-start">' +
-      '<button class="btn btn-good" data-act="export">Save a backup</button>' +
-      '<button class="btn" data-act="copy">Copy to clipboard</button>' +
-      '<label class="btn" style="cursor:pointer">Import a file' +
-      '<input type="file" accept="application/json,.json" data-act="import" style="display:none"></label>' +
-      '<button class="btn btn-plain" data-act="pasteopen">Paste a backup</button>' +
-      '</div>' +
-      '<p class="note" id="io-msg" aria-live="polite"></p>' +
-      '<details class="note"><summary>What is saved, and where</summary>' +
-      '<p class="note">Every tap is written straight away, twice, in two places in the ' +
-      'browser, so closing the app or a flat battery mid-lesson loses nothing. What can ' +
-      'take it: a cleared browser, a replaced iPad, or iOS reclaiming space after a few ' +
-      'unused weeks. Syncing or a backup file both stop that mattering.</p>' +
-      '<p class="note">The file goes wherever you keep files \u2014 put it in iCloud Drive and ' +
-      'another iPad can open it from there. Importing merges: the same child is updated, a ' +
-      'new one is added. Recorded sounds stay on the iPad they were made on.</p>' +
-      '<p class="note">This app holds a first name, a level number and a list of which ' +
-      'letters are solid. That is all it should ever hold \u2014 no surname, no school, no ' +
-      'birthday.</p></details>' +
       '</div>' +
 
       '<div class="card" style="display:grid;gap:12px;text-align:left">' +
@@ -979,25 +970,25 @@
     if (!UI.state.confirmWipe) {
       return '<div class="card" style="display:grid;gap:10px;text-align:left">' +
         '<h2 style="font-size:var(--step-1)">Start over</h2>' +
-        '<p class="note">Put this iPad back to how it was before anybody used it.</p>' +
+        '<p class="note">Put this device back to how it was before anybody used it.</p>' +
         '<button class="btn btn-plain" data-act="startover" ' +
         'style="justify-self:start">Start over…</button></div>';
     }
 
     return '<div class="card" style="display:grid;gap:12px;text-align:left;' +
       'border:2px solid var(--bad,#b3261e)">' +
-      '<h2 style="font-size:var(--step-1)">Erase everything on this iPad?</h2>' +
+      '<h2 style="font-size:var(--step-1)">Erase everything on this device?</h2>' +
 
       '<p class="note">This cannot be undone. It erases:</p>' +
       '<ul class="note" style="margin:0;padding-left:1.2em;display:grid;gap:4px">' +
-      '<li><b>Every reader</b> on this iPad, and all of their progress — every level, ' +
+      '<li><b>Every reader</b> on this device, and all of their progress — every level, ' +
       'every sound, every lesson.</li>' +
       (synced
         ? '<li><b>The family code ' + esc(RC.sync.pretty(prefs.syncCode)) + '.</b> ' +
           'It is gone for good. Nobody can look it up, including me, and without it ' +
           'there is no way back to what is on the server.</li>'
         : '<li><b>The family code</b>, if one is ever set.</li>') +
-      '<li><b>Your recorded sounds</b>, which only exist on this iPad.</li>' +
+      '<li><b>Your recorded sounds</b>, which only exist on this device.</li>' +
       '<li><b>These settings</b> — font, evening mode, lesson length.</li>' +
       '</ul>' +
 
@@ -1005,10 +996,10 @@
       'no code.</p>' +
 
       (synced
-        ? '<p class="note"><b>Other iPads are not touched.</b> Any iPad still on ' +
+        ? '<p class="note"><b>Other devices are not touched.</b> Anything still on ' +
           'that code keeps its copy and the server keeps its own — erasing this one ' +
           'is not permission to erase theirs. If you want a genuinely clean slate, ' +
-          'start over on each iPad.</p>'
+          'start over on each one.</p>'
         : '') +
 
       '<p class="note">If you only want to keep the progress, <b>save a backup first</b> ' +

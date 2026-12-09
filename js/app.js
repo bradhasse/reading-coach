@@ -566,13 +566,13 @@
         RC.sync.sync().then(function (r) {
           if (!r.ok) {
             UI.state.syncMsg = 'Could not reach the server. Nothing was lost \u2014 this ' +
-              'iPad carries on from its own copy.';
+              'device carries on from its own copy.';
           } else if (r.found) {
             UI.state.syncMsg = 'Found ' + r.found + ' reader' + (r.found === 1 ? '' : 's') +
-              ' under that code. They are on this iPad now.';
+              ' under that code. They are on this device now.';
           } else {
             UI.state.syncMsg = 'Nothing was saved under that code yet. Check it matches ' +
-              'the other iPad exactly \u2014 otherwise this starts a new family.';
+              'the other device exactly \u2014 otherwise this starts a new family.';
           }
           render();
         });
@@ -589,17 +589,17 @@
           if (!r.ok) {
             m.textContent = r.reason === 'unreadable'
               ? 'Found something but could not read it. Check the family code is ' +
-                'exactly the same on both iPads.'
+                'exactly the same on both devices.'
               : 'Could not reach the server (' + r.reason + '). Nothing was lost \u2014 ' +
-                'this iPad carries on from its own copy.';
+                'this device carries on from its own copy.';
           } else if (r.found) {
             m.textContent = 'Synced. Found ' + r.found + ' reader' +
               (r.found === 1 ? '' : 's') + ' already saved under this code; ' +
               r.count + ' here now.';
           } else if (r.count) {
-            m.textContent = 'Nothing was saved under this code yet, so this iPad\u2019s ' +
+            m.textContent = 'Nothing was saved under this code yet, so this device\u2019s ' +
               r.count + ' reader' + (r.count === 1 ? ' is' : 's are') + ' now the family copy. ' +
-              'If you expected to find somebody here, check the code matches the other iPad.';
+              'If you expected to find somebody here, check the code matches the other device.';
           } else {
             m.textContent = 'Nothing to sync yet \u2014 add a reader first.';
           }

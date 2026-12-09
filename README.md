@@ -12,7 +12,7 @@ Ten to fifteen minutes a day. Fifteen levels, from the sound `a` to words like
 
 ### 👉 [Open Reading Coach](https://bradhasse.github.io/reading-coach/)
 
-Free, no account, nothing to install. On an iPad, open that link in Safari and tap
+Free, no account, nothing to install. On a device, open that link in Safari and tap
 **Share → Add to Home Screen** — it then runs full screen like an app and works with
 no signal at all. Progress is saved on the device; nothing is ever uploaded. Back it up (see below).
 
@@ -22,7 +22,7 @@ Fork it, change it, use it with your own children. It is MIT licensed.
 
 ## How to use it
 
-1. Open it on an iPad. Tap **Share → Add to Home Screen** so it opens full-screen.
+1. Open it on a device. Tap **Share → Add to Home Screen** so it opens full-screen.
 2. Tap **Add another reader** and type your child's name.
 3. Tap **Start lesson 1**.
 4. **Read the blue "Teacher says" lines out loud.** The orange line, with your
@@ -89,19 +89,18 @@ from. Both can be turned off in Settings.
 ## Where progress lives (read this bit)
 
 **On one device it looks after itself.** Every tap is written immediately, to two
-separate places in the browser, so closing the app, locking the iPad or running out
+separate places in the browser, so closing the app, locking the device or running out
 of battery mid-lesson loses nothing. If one of the two is cleared, the app restores
 from the other on the next open.
 
-**It does not follow you to another device, and it is not permanent.** There is no
-account and no server — that is what makes this free and private, and it is the
-price. A cleared browser, a replaced iPad, or iOS reclaiming space after a few
-unused weeks will take it with no warning.
+**On its own it is not permanent.** A cleared browser, a replaced machine, or the
+browser reclaiming space after a few unused weeks will take it with no warning.
 
-So: **Settings → Save a backup**. Put the file in iCloud Drive and any other iPad
-can import it from there. The app reminds you on the home screen once there are
-five lessons riding on it. Importing merges — the same child is updated, a new one
-is added. Recorded sounds stay on the device they were made on.
+Turning on syncing fixes that for good, and is the answer for almost everybody — see
+below. A backup file does the same job by hand, and lives in the fold at the bottom of
+the sync card: **Save a backup**, then **Import a file** anywhere else. Importing
+merges, so the same child is updated and a new one is added. Recorded sounds stay on
+the device they were made on.
 
 Adding the app to the home screen also helps: iOS treats an installed app's storage
 more carefully than a tab you visited once.
@@ -109,10 +108,10 @@ more carefully than a tab you visited once.
 **Keep what it holds boring.** A first name, a level number, a list of which letters are
 solid. That is all it should ever hold — no surname, no school, no birthday, no photo.
 
-### Two iPads, one child
+### Same child, any device
 
-Open **Settings → Same child, two iPads** and tap **Turn on syncing**. You get a
-five-character family code, like `7KQ2W`. On the other iPad, tap **I already have a
+Open **Settings → Same child, any device** and tap **Turn on syncing**. You get a
+five-character family code, like `7KQ2W`. On the other device, tap **I already have a
 code** and type it in. That is the whole thing — no account, no password, no sign-up,
 nothing to install, nothing to pay for.
 
@@ -129,10 +128,10 @@ families landing on the same code would see each other's children, which is abou
 one-in-6,500 risk across a hundred families at five characters, and a one-in-seven
 risk at three.
 
-**Start over** at the bottom of Settings puts an iPad back to new: every reader, all
+**Start over** at the bottom of Settings puts a device back to new: every reader, all
 progress, the family code, the recordings, the settings. It names each of those before
 it does anything, because there is no account anywhere that can give the code back.
-Other iPads on that code are not touched.
+Other devices on that code are not touched.
 
 A server is already running at the address the app ships with, so a family setting this
 up has nothing to deploy. Families cannot see each other: the storage key and the
@@ -159,7 +158,7 @@ kept per sound and per word, so moving around erases nothing.
 
 The fifteen levels are drawn as one journey, climbed from the bottom of the screen to
 the top. There are four to choose from, and **each child has their own** — two readers on
-the same iPad never share a map. It is set when you add a child and can be changed any
+the same device never share a map. It is set when you add a child and can be changed any
 time in **Settings**; progress is kept per level, not per world, so changing it loses
 nothing. They simply arrive at the same stop on a different map.
 
@@ -222,7 +221,7 @@ week beats seven days a week for three weeks and then nothing.
 **In the app: Home → The method.** Why there are fifteen levels and not a hundred
 lessons, what arrives at each one and why it arrives *there*, the three things that
 matter more than the order, and where each part of the sequence comes from. Written for
-the person holding the iPad — it is worth five minutes before you start, and it makes
+the person holding the device — it is worth five minutes before you start, and it makes
 the slow levels much easier to sit through.
 
 The short version: English is a code, about ninety spellings cover nearly everything a
@@ -248,7 +247,7 @@ Then open `http://localhost:8000`.
 
 To publish your own copy free: push to GitHub, then **Settings → Pages → Deploy from
 branch → main / (root)**. The `.nojekyll` file is already there. It works offline once
-loaded, and installs to the iPad home screen as a full-screen app.
+loaded, and installs to the device home screen as a full-screen app.
 
 Recording sounds in your own voice needs the microphone, which browsers only allow on
 a real `https://` address — so it works on a Pages site like the one above, but not
