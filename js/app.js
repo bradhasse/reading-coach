@@ -179,7 +179,7 @@
   function invite(code) {
     return 'Reading Coach, a free reading app. No account to make.\n' +
       appUrl() + '\n' +
-      'Open it, tap Sync, choose "I already have a code", then type: ' + code;
+      'Open it, tap "I already have a code", then type: ' + code;
   }
 
   function go(name, focus) {
@@ -561,6 +561,7 @@
 
       case 'cancelcode':
         UI.state.askCode = false;
+        UI.state.syncMsg = '';
         render();
         break;
 
@@ -568,13 +569,19 @@
         var typed = view.querySelector('#sync-code');
         var want = RC.sync.tidy(typed ? typed.value : '');
         if (!RC.sync.valid(want)) {
-          UI.state.syncMsg = 'That code is not quite right. It is four letters ' +
+          UI.state.syncMsg = 'That code is not quite right. It is five letters ' +
             'and numbers, with no I, O, zero or one in it.';
           render();
           break;
         }
         store.setPref('syncCode', want);
-        UI.state.askCode = false;
+        /* On a device with no readers the code field IS the screen, so it
+           has to stay up until somebody arrives on it. Closing it would
+           drop the parent back to "who is reading?" with no sign of what
+           happened to the code they just typed. */
+        var blankDevice = !store.all().length;
+        if (!blankDevice) UI.state.askCode = false;
+        UI.state.syncMsg = 'Looking for that family\u2026';
         render();
         RC.sync.sync().then(function (r) {
           if (!r.ok) {
@@ -583,6 +590,7 @@
           } else if (r.found) {
             UI.state.syncMsg = 'Found ' + r.found + ' reader' + (r.found === 1 ? '' : 's') +
               ' under that code. They are on this device now.';
+            UI.state.askCode = false;
           } else {
             UI.state.syncMsg = 'Nothing was saved under that code yet. Check it matches ' +
               'the other device exactly, or this starts a new family.';

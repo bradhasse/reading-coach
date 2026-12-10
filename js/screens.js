@@ -86,7 +86,15 @@
         '<p>Progress is saved on this device as you go. Settings can turn on syncing, which ' +
         'carries it to any other device you use.</p>' +
         '</div>' +
-        addKidForm() +
+
+        /* Two ways in, and the second one is the whole point of syncing.
+           A grandparent sent a code gets this screen, so if the only
+           thing on it is "who is reading?" they will type the child in
+           again and start a second, empty copy of a child who is already
+           four levels along. The code has to be offered here, before
+           that, not buried in Settings behind a reader they do not have
+           yet. */
+        (UI.state.askCode ? joinFirstCard() : addKidForm() + joinOffer()) +
         '</div>';
     }
 
@@ -144,6 +152,43 @@
       '</div>' +
       '</div>';
   };
+
+  /* Shown under the new-reader form, not above it: starting fresh is
+     still the common case. */
+  function joinOffer() {
+    if (!RC.sync.available()) return '';
+    return '<div class="card" style="display:grid;gap:10px;text-align:left">' +
+      '<h2 style="font-size:var(--step-1)">Has somebody sent you a code?</h2>' +
+      '<p class="note">If another device in your family already has this child on it, ' +
+      'do not add them again. Type the family code and everything they have done so ' +
+      'far comes down to this device.</p>' +
+      '<div class="row" style="justify-content:flex-start">' +
+      '<button class="btn" data-act="usecode">I already have a code</button>' +
+      '</div></div>';
+  }
+
+  function joinFirstCard() {
+    var S = RC.sync;
+    var code = store.prefs().syncCode || '';
+    return '<div class="card" style="display:grid;gap:14px;text-align:left">' +
+      '<h2 style="font-size:var(--step-2)">Type the family code</h2>' +
+      '<p class="note">It is five letters and numbers. You will find it on the device ' +
+      'that already has this child on it, under <b>Sync</b>. Capitals do not matter.</p>' +
+
+      '<div class="field"><label for="sync-code">Family code</label>' +
+      '<input id="sync-code" data-act="synccode" autocomplete="off" ' +
+      'spellcheck="false" autocapitalize="characters" maxlength="14" ' +
+      'placeholder="7KQ2M" value="' + esc(S.pretty(code)) + '"></div>' +
+
+      '<div class="row" style="justify-content:flex-start">' +
+      '<button class="btn btn-primary" data-act="joincode">Join</button>' +
+      '<button class="btn btn-plain" data-act="cancelcode">Add a new reader instead</button>' +
+      '</div>' +
+
+      '<p class="note" id="sync-msg" aria-live="polite">' +
+      (UI.state.syncMsg ? esc(UI.state.syncMsg) : '') + '</p>' +
+      '</div>';
+  }
 
   function addKidForm() {
     return '<form class="card" data-act="addkid" style="display:grid;gap:16px;text-align:left">' +
@@ -530,7 +575,7 @@
       'or the browser tidying up after a few unused weeks would take the lot. ' +
       'Turning on syncing is one tap and fixes it for good.</p>' +
       '<div class="row" style="justify-content:flex-start">' +
-      '<button class="btn btn-good" data-act="go" data-to="settings">Turn on syncing</button>' +
+      '<button class="btn btn-good" data-act="go" data-to="settings" data-focus="sync">Turn on syncing</button>' +
       '<button class="btn btn-plain" data-act="dismissnudge">Not now</button>' +
       '</div></div>';
   }
@@ -779,7 +824,7 @@
         '<div class="field"><label for="sync-code">Family code</label>' +
         '<input id="sync-code" data-act="synccode" autocomplete="off" ' +
         'spellcheck="false" autocapitalize="characters" maxlength="14" ' +
-        'placeholder="7KQ2" value="' + esc(S.pretty(code)) + '"></div>' +
+        'placeholder="7KQ2M" value="' + esc(S.pretty(code)) + '"></div>' +
 
         '<div class="row" style="justify-content:flex-start">' +
         '<button class="btn btn-good" data-act="joincode">Join</button>' +
@@ -792,8 +837,9 @@
 
       : hasCode
       ? '<p class="note">This device is syncing. To add another, whether a tablet, a phone or a ' +
-        'laptop, open this app on it, tap <b>Sync</b>, then ' +
-        '<b>I already have a code</b>, and type this in.</p>' +
+        'laptop, open this app on it, tap <b>I already have a code</b> on the first ' +
+        'screen, and type this in. Do not add the child again over there: joining ' +
+        'brings them across already.</p>' +
 
         '<div class="famcode">' + esc(S.pretty(code)) + '</div>' +
 
